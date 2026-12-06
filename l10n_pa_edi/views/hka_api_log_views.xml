@@ -5,11 +5,12 @@
         <field name="name">hka.api.log.list</field>
         <field name="model">hka.api.log</field>
         <field name="arch" type="xml">
-            <list string="HKA API Logs" create="false" edit="false">
+            <list string="HKA API Logs" create="false" edit="false" decoration-warning="status == 'pending'">
                 <field name="create_date" string="Date/Time" />
                 <field name="api_method" />
-                <field name="move_id" />
-                <field name="status" decoration-success="status == 'success'" decoration-danger="status == 'error'" />
+                <field name="document_number" />
+                <field name="status" decoration-success="status == 'success'" decoration-danger="status == 'error'"
+                       decoration-warning="status == 'pending'" />
                 <field name="http_status_code" />
                 <field name="duration_ms" />
                 <field name="company_id" groups="base.group_multi_company" />
@@ -27,6 +28,7 @@
 
                     <widget name="web_ribbon" title="Success" bg_color="bg-success" invisible="status != 'success'" />
                     <widget name="web_ribbon" title="Error" bg_color="bg-danger" invisible="status != 'error'" />
+                    <widget name="web_ribbon" title="No Answer" bg_color="bg-warning" invisible="status != 'pending'" />
                     <group>
                         <group name="api_info">
                             <field name="api_method" />
@@ -36,7 +38,8 @@
                             <field name="duration_ms" />
                         </group>
                         <group name="relations">
-                            <field name="move_id" />
+                            <field name="document_number" />
+                            <field name="move_id" invisible="not move_id" />
                             <field name="company_id" groups="base.group_multi_company" />
                         </group>
                     </group>
@@ -68,7 +71,7 @@
         <field name="model">hka.api.log</field>
         <field name="arch" type="xml">
             <search string="Search HKA API Logs">
-                <field name="move_id" />
+                <field name="document_number" />
                 <field name="api_method" />
                 <separator />
                 <filter string="Success" name="filter_success" domain="[('status', '=', 'success')]" />
@@ -84,7 +87,7 @@
                 <group expand="0" string="Group By">
                     <filter string="API Method" name="group_api_method" context="{'group_by': 'api_method'}" />
                     <filter string="Status" name="group_status" context="{'group_by': 'status'}" />
-                    <filter string="Invoice" name="group_move" context="{'group_by': 'move_id'}" />
+                    <filter string="Document Number" name="group_move" context="{'group_by': 'document_number'}" />
                     <filter string="Date" name="group_date" context="{'group_by': 'create_date:day'}" />
                 </group>
             </search>

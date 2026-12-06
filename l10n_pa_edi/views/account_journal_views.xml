@@ -6,7 +6,7 @@
         <field name="inherit_id" ref="account.view_account_journal_form" />
         <field name="arch" type="xml">
             <xpath expr="//notebook" position="inside">
-                <page string="DGI Panama" name="dgi_panama">
+                <page string="DGI Panama" name="dgi_panama" invisible="type != 'sale'">
                     <group>
                         <group string="Electronic Invoicing Configuration">
                             <field name="use_dgi_electronic_invoicing" widget="boolean" />

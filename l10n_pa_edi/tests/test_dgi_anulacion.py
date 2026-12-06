@@ -59,7 +59,9 @@ class TestL10nPaEdiAnulacion(L10nPaEdiTestCommon):
         ):
             wizard.action_anular()
 
-        self.assertEqual(order, ["hka", "odoo"])
+        # The Odoo cancel is tried first in a rolled-back savepoint, then HKA
+        # is called, then Odoo cancels for real.
+        self.assertEqual(order, ["odoo", "hka", "odoo"])
         self.assertEqual(invoice.dgi_status, "anulado")
 
     def test_anular_hka_failure_leaves_invoice_posted(self):
@@ -138,3 +140,53 @@ class TestL10nPaEdiAnulacion(L10nPaEdiTestCommon):
         self.assertIn("182", str(error.exception))
         self.assertEqual(invoice.state, "posted")
         self.assertEqual(invoice.dgi_status, "procesado")
+
+    def test_anular_stops_before_hka_when_odoo_cannot_cancel(self):
+        """A lock date would make Odoo refuse the cancel after DGI accepted it."""
+        invoice = self._sent_invoice()
+        wizard = self._wizard(invoice)
+        self.company.fiscalyear_lock_date = fields.Date.today()
+
+        with patch.object(
+            type(self.env["l10n_pa_edi.hka_api"]), "anular"
+        ) as anular:
+            with self.assertRaises(UserError) as error:
+                wizard.action_anular()
+
+        anular.assert_not_called()
+        self.assertIn("nothing was sent to DGI", str(error.exception))
+        self.assertEqual(invoice.state, "posted")
+        self.assertEqual(invoice.dgi_status, "procesado")
+        self.assertEqual(invoice.edi_state, "sent")
+
+    def test_dry_run_leaves_the_invoice_untouched(self):
+        invoice = self._sent_invoice()
+        invoice._dgi_check_odoo_can_cancel()
+        self.assertEqual(invoice.state, "posted")
+        self.assertEqual(invoice.dgi_status, "procesado")
+        self.assertEqual(invoice.edi_state, "sent")
+        self.assertTrue(invoice.dgi_sent)
+
+    def test_anular_finishes_from_receipt_without_calling_hka_again(self):
+        """HKA accepted the anulación, the Odoo transaction was lost."""
+        invoice = self._sent_invoice(invoice_date="2026-03-15")
+        self.env["hka.api.log"].log_api_call(
+            api_method="anular",
+            request_data={"motivoAnulacion": "x" * 20},
+            response_data={"codigo": "200", "resultado": "Anulado"},
+            status="success",
+            move_id=invoice.id,
+        )
+        self.assertTrue(invoice._dgi_anulacion_receipt())
+        wizard = self._wizard(invoice)
+
+        with patch.object(
+            type(self.env["l10n_pa_edi.hka_api"]), "anular"
+        ) as anular:
+            # Past the 182-hour window: irrelevant, DGI already canceled it.
+            wizard.action_anular()
+
+        anular.assert_not_called()
+        self.assertEqual(invoice.dgi_status, "anulado")
+        self.assertEqual(invoice.state, "cancel")
+        self.assertEqual(invoice.edi_state, "cancelled")

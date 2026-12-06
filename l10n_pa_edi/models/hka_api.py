@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 
+import json
 import logging
 import time
 from datetime import datetime, timedelta
@@ -9,6 +10,14 @@ from odoo import _, api, models
 from odoo.exceptions import AccessError, UserError
 
 _logger = logging.getLogger(__name__)
+
+
+class HkaReplyLostError(UserError):
+    """The request left for HKA but no usable reply came back.
+
+    HKA may or may not have processed it, so the outcome is unknown. Raised
+    instead of a plain UserError so Enviar can log the attempt as unanswered.
+    """
 
 
 class HkaApi(models.AbstractModel):
@@ -74,7 +83,7 @@ class HkaApi(models.AbstractModel):
                 _(
                     "HKA electronic invoicing is not configured for company "
                     "%(company)s. Missing: %(fields)s. Set them under "
-                    "Accounting > Configuration > Settings > Panama DGI."
+                    "Settings > Panama Electronic Invoicing."
                 )
                 % {
                     "company": config.get("company_name") or "",
@@ -249,32 +258,50 @@ class HkaApi(models.AbstractModel):
 
         try:
             response = self._http_request(method, url, headers, data, config)
-            _logger.info("HKA API Response: HTTP %s", response.status_code)
-            if response.status_code == 401 and not _retried:
-                _logger.info("HKA token rejected (401); refreshing and retrying")
-                self._clear_access_token(company)
-                return self._make_request(
-                    endpoint,
-                    method=method,
-                    data=data,
-                    company=company,
-                    _retried=True,
-                )
-            response.raise_for_status()
-
-            if response.content:
-                return response.status_code, response.json()
-            return response.status_code, {}
-
-        except requests.exceptions.HTTPError as exc:
-            status_code = response.status_code if "response" in locals() else None
-            error_msg = _("HKA API request failed (HTTP %s)") % (status_code or "?")
+        except requests.exceptions.ConnectTimeout as exc:
+            # The connection was never opened: HKA did not get the request.
+            error_msg = _("HKA API request error: %s") % str(exc)
             _logger.error(error_msg)
             raise UserError(error_msg) from exc
+        except requests.exceptions.RequestException as exc:
+            error_msg = _("HKA API request error: %s") % str(exc)
+            _logger.exception(error_msg)
+            raise HkaReplyLostError(error_msg) from exc
         except Exception as exc:
             error_msg = _("HKA API request error: %s") % str(exc)
             _logger.exception(error_msg)
             raise UserError(error_msg) from exc
+
+        status_code = response.status_code
+        _logger.info("HKA API Response: HTTP %s", status_code)
+        if status_code == 401 and not _retried:
+            _logger.info("HKA token rejected (401); refreshing and retrying")
+            self._clear_access_token(company)
+            return self._make_request(
+                endpoint,
+                method=method,
+                data=data,
+                company=company,
+                _retried=True,
+            )
+        if status_code >= 400:
+            error_msg = _("HKA API request failed (HTTP %s)") % status_code
+            body = (response.text or "").strip()[:1000] if response.content else ""
+            if body:
+                error_msg = "%s: %s" % (error_msg, body)
+            _logger.error(error_msg)
+            if status_code >= 500:
+                # A server error can come after HKA processed the request.
+                raise HkaReplyLostError(error_msg)
+            raise UserError(error_msg)
+        if not response.content:
+            return status_code, {}
+        try:
+            return status_code, response.json()
+        except ValueError as exc:
+            error_msg = _("HKA API request error: %s") % str(exc)
+            _logger.error(error_msg)
+            raise HkaReplyLostError(error_msg) from exc
 
     @api.model
     @api.private
@@ -478,10 +505,21 @@ class HkaApi(models.AbstractModel):
                     document_data, company, move_id=move_id
                 )
                 if recovered:
-                    parsed = recovered
                     log_note = _(
                         "HKA 102 (duplicate): CUFE recovered from HKA API log #%s."
                     ) % recovered["recovered_from_log_id"]
+                else:
+                    recovered = self._recover_enviar_from_duplicate(
+                        response, document_data, company, move_id=move_id
+                    )
+                    if recovered:
+                        log_note = _(
+                            "HKA 102 (duplicate): HKA already holds this document "
+                            "from the unanswered attempt in HKA API log #%s. "
+                            "CUFE taken from the duplicate reply."
+                        ) % recovered["recovered_from_log_id"]
+                if recovered:
+                    parsed = recovered
             status = "success" if parsed["success"] else "error"
             error_message = parsed["error_message"] or None
             result = parsed
@@ -489,6 +527,10 @@ class HkaApi(models.AbstractModel):
         except Exception as exc:
             _logger.exception("Failed to send electronic document")
             error_message = str(exc)
+            if isinstance(exc, HkaReplyLostError):
+                # Outcome unknown: HKA may hold the document. A later 102 for
+                # the same document is then recovered from its reply.
+                status = "pending"
             result = {
                 "success": False,
                 "status": "Exception",
@@ -533,8 +575,8 @@ class HkaApi(models.AbstractModel):
 
         This happens when the transaction that received code 200 was rolled
         back after the call (the detached log row is the only trace left).
-        Only recovers when the receipt is for the same document key, the same
-        totalFactura, and no other invoice already holds that CUFE.
+        Only recovers when the receipt is for the same document key and the
+        identical document, and no other invoice already holds that CUFE.
         Returns a result dict like ``_parse_enviar_response`` or None.
         """
         Log = self.env["hka.api.log"]
@@ -543,11 +585,14 @@ class HkaApi(models.AbstractModel):
         if not receipt:
             return None
         sent_request, sent_response = receipt._enviar_receipt_payloads()
-        if self._enviar_payload_total(sent_request) != self._enviar_payload_total(
-            document_data
-        ):
+        # The CUFE belongs to the document HKA accepted, not to an invoice
+        # that was edited afterwards, even with the same total.
+        current_request = json.loads(
+            json.dumps(Log._redact_payload(document_data), ensure_ascii=False)
+        )
+        if sent_request != current_request:
             _logger.warning(
-                "HKA 102 for %s but receipt log #%s has a different total; not recovering",
+                "HKA 102 for %s but receipt log #%s is for a different document; not recovering",
                 document_key,
                 receipt.id,
             )
@@ -555,10 +600,7 @@ class HkaApi(models.AbstractModel):
         cufe = sent_response.get("cufe") or receipt.dgi_cufe
         if not cufe:
             return None
-        other_domain = [("company_id", "=", company.id), ("dgi_cufe", "=", cufe)]
-        if move_id:
-            other_domain.append(("id", "!=", move_id))
-        if self.env["account.move"].sudo().search_count(other_domain):
+        if self._cufe_held_by_other_move(cufe, company, move_id):
             _logger.warning(
                 "HKA 102 for %s: CUFE from receipt log #%s belongs to another invoice",
                 document_key,
@@ -582,6 +624,97 @@ class HkaApi(models.AbstractModel):
             "codigo": "102",
             "mensaje": sent_response.get("mensaje") or "",
             "recovered_from_log_id": receipt.id,
+        }
+
+    @api.model
+    def _cufe_held_by_other_move(self, cufe, company, move_id=None):
+        domain = [("company_id", "=", company.id), ("dgi_cufe", "=", cufe)]
+        if move_id:
+            domain.append(("id", "!=", move_id))
+        return bool(self.env["account.move"].sudo().search_count(domain))
+
+    @api.model
+    def _cufe_matches_document(self, cufe, document_data):
+        """A CUFE embeds the emission date (YYYYMMDD) followed by the 10-digit
+        document number. Check that this one was issued for this payload."""
+        documento = (document_data or {}).get("documento") or {}
+        datos = documento.get("datosTransaccion") or {}
+        number = str(datos.get("numeroDocumentoFiscal") or "").strip()
+        emitted = str(datos.get("fechaEmision") or "")[:10].replace("-", "")
+        if len(cufe or "") != 66 or len(number) != 10 or len(emitted) != 8:
+            return False
+        return (emitted + number) in cufe
+
+    @api.model
+    def _recover_enviar_from_duplicate(
+        self, response, document_data, company, move_id=None
+    ):
+        """HKA 102 (duplicate) after an Enviar whose reply never arrived.
+
+        A timeout or a dropped connection leaves no receipt, yet HKA may have
+        authorised the document. The 102 reply carries the CUFE of the document
+        HKA holds. It is adopted only when all of this is true:
+
+        * an earlier Enviar for the same document key is logged as unanswered
+          (status ``pending``) and sent exactly this document,
+        * the CUFE was issued for this document number and emission date,
+        * no other invoice holds that CUFE.
+
+        Without an unanswered attempt the duplicate may be someone else's
+        document with the same number, so it stays an error.
+        Returns a result dict like ``_parse_enviar_response`` or None.
+        """
+        response = response or {}
+        cufe = str(response.get("cufe") or "").strip()
+        Log = self.env["hka.api.log"]
+        document_key = Log._document_key_from_payload(document_data)
+        if not cufe or not document_key:
+            return None
+        attempt = Log._find_enviar_unanswered(company, document_key)
+        if not attempt:
+            return None
+        sent_request, _sent_response = attempt._enviar_receipt_payloads()
+        # The whole document must be the one that went unanswered: an invoice
+        # edited since then is not what HKA holds, even with the same total.
+        current_request = json.loads(
+            json.dumps(Log._redact_payload(document_data), ensure_ascii=False)
+        )
+        if sent_request != current_request:
+            _logger.warning(
+                "HKA 102 for %s but unanswered log #%s sent a different document; not recovering",
+                document_key,
+                attempt.id,
+            )
+            return None
+        if not self._cufe_matches_document(cufe, document_data):
+            _logger.warning(
+                "HKA 102 for %s: CUFE in the reply is not for this document; not recovering",
+                document_key,
+            )
+            return None
+        if self._cufe_held_by_other_move(cufe, company, move_id):
+            _logger.warning(
+                "HKA 102 for %s: CUFE in the reply belongs to another invoice",
+                document_key,
+            )
+            return None
+        _logger.info(
+            "HKA 102 for %s: adopting CUFE after unanswered attempt log #%s",
+            document_key,
+            attempt.id,
+        )
+        return {
+            "success": True,
+            "status": "procesado",
+            "error_message": False,
+            "dgi_cufe": cufe,
+            "dgi_qr": response.get("qr") or False,
+            "dgi_fecha_recepcion": response.get("fechaRecepcionDGI") or False,
+            "dgi_protocolo_autorizacion": response.get("nroProtocoloAutorizacion")
+            or False,
+            "codigo": "102",
+            "mensaje": response.get("mensaje") or "",
+            "recovered_from_log_id": attempt.id,
         }
 
     @api.model
@@ -672,6 +805,10 @@ class HkaApi(models.AbstractModel):
         except Exception as exc:
             _logger.exception("Failed to cancel electronic document")
             error_message = str(exc)
+            if isinstance(exc, HkaReplyLostError):
+                # Outcome unknown: DGI may have canceled the document. The
+                # cancel wizard then lets a manager confirm it from the portal.
+                status = "pending"
             result = {
                 "success": False,
                 "status": "Exception",

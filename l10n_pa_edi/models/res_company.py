@@ -2,7 +2,11 @@
 
 from odoo import fields, models
 
-from odoo.addons.l10n_pa_edi.models.hka_combinations import HKA_FORMA_PAGO_SELECTION
+from odoo.addons.l10n_pa_edi.models.hka_combinations import (
+    HKA_FORMA_PAGO_SELECTION,
+    HKA_MERGE_STRATEGY_DEFAULT,
+    HKA_MERGE_STRATEGY_SELECTION,
+)
 
 
 class ResCompany(models.Model):
@@ -43,11 +47,34 @@ class ResCompany(models.Model):
         default=True,
     )
     hka_merge_same_dgi_code = fields.Boolean(
-        string="Merge Same DGI Code Lines",
+        string="Merge DGI Lines",
         default=True,
-        help="Default for new invoices: group e-factura lines that share the "
-        "same DGI product/service code (and the same ITBMS/ISC) into one line "
+        help="Default for new invoices: merge invoice lines into fewer "
+        "e-factura lines, grouped as chosen in Merge Strategy. A merged line is "
         "sent as quantity 1 with the net total as unit price.",
+    )
+    hka_merge_strategy = fields.Selection(
+        HKA_MERGE_STRATEGY_SELECTION,
+        string="Merge Strategy",
+        default=HKA_MERGE_STRATEGY_DEFAULT,
+        required=True,
+        help="Default for new invoices: which lines are merged into one "
+        "e-factura line when line merging is on. A merged line is always sent "
+        "as quantity 1 with the net total as unit price. The two 'any unit' "
+        "strategies send merged lines with the generic unit.",
+    )
+    hka_rename_merged_lines = fields.Boolean(
+        string="Rename Merged Lines",
+        help="Default for new invoices: let the user replace the text of each "
+        "merged e-factura line, which is otherwise the names of its invoice "
+        "lines, in the DGI Lines tab of the invoice.",
+    )
+    hka_generic_uom_id = fields.Many2one(
+        "dgi.code.mapping",
+        string="Generic Unit for Merged Lines",
+        domain=[("mapping_type", "=", "unit_of_measure")],
+        help="DGI unit sent on lines merged with an 'any unit' strategy. "
+        "Empty: und (Unidad).",
     )
     hka_forma_pago = fields.Selection(
         HKA_FORMA_PAGO_SELECTION,
@@ -55,6 +82,19 @@ class ResCompany(models.Model):
         default="01",
         help="Default DGI payment method for new invoices. Credit (01) means "
         "the sale is on account; plazos come from the payment term.",
+    )
+    dgi_send_mode = fields.Selection(
+        [
+            ("auto", "Automatically when the invoice is confirmed"),
+            ("manual", "Manually with the Send to DGI button"),
+        ],
+        string="Send Invoices to DGI",
+        default="auto",
+        required=True,
+        help="Automatically: every confirmed invoice of a DGI journal is queued "
+        "and sent by the electronic invoicing cron. Manually: confirmed invoices "
+        "wait until a user clicks Send to DGI on the invoice. Changing this "
+        "only affects invoices confirmed afterwards.",
     )
     hka_auth_token = fields.Char(
         string="HKA Auth Token",

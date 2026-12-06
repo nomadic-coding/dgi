@@ -7,7 +7,9 @@ def _auto_map_standard_records(env):
     def _map_record(record, xmlid):
         if not record or record.dgi_code_id:
             return
-        mapping = env.ref(xmlid, raise_if_not_found=False)
+        mapping = env.ref(
+            "l10n_pa_dgi_code_mapping.%s" % xmlid, raise_if_not_found=False
+        )
         if mapping:
             record.sudo().dgi_code_id = mapping
 

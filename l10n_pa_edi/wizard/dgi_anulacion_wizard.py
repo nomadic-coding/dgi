@@ -46,6 +46,27 @@ class DgiAnulacionWizard(models.TransientModel):
         readonly=True,
     )
 
+    anulacion_unanswered = fields.Boolean(
+        string="Earlier Request Unanswered",
+        compute="_compute_anulacion_unanswered",
+    )
+    confirmed_in_dgi = fields.Boolean(
+        string="DGI already shows this invoice as canceled",
+        help="An earlier cancellation request got no answer from HKA. Tick "
+        "this only after checking in the HKA portal that the document is "
+        "canceled: Odoo then cancels the invoice without calling HKA again.",
+    )
+
+    @api.depends("move_id")
+    def _compute_anulacion_unanswered(self):
+        for wizard in self:
+            move = wizard.move_id
+            wizard.anulacion_unanswered = bool(
+                move
+                and not move._dgi_anulacion_receipt()
+                and move._dgi_anulacion_unanswered()
+            )
+
     @api.constrains("motivo_anulacion")
     def _check_motivo_anulacion_length(self):
         """Validate motivoAnulacion length according to API requirements"""
@@ -109,8 +130,21 @@ class DgiAnulacionWizard(models.TransientModel):
                 )
             )
 
+        # Nothing is sent to HKA again when it already accepted the anulación.
+        already_canceled_in_dgi = bool(move._dgi_anulacion_receipt())
+        confirm_from_portal = self.confirmed_in_dgi and not already_canceled_in_dgi
+        if confirm_from_portal:
+            unanswered = move._dgi_anulacion_unanswered()
+            if not unanswered:
+                raise UserError(
+                    _(
+                        "There is no unanswered cancellation request for this "
+                        "invoice, so the cancellation has to be sent to DGI."
+                    )
+                )
+            already_canceled_in_dgi = True
         window_error = move._dgi_anulacion_window_error()
-        if window_error:
+        if window_error and not already_canceled_in_dgi:
             raise UserError(window_error)
 
         if not self.motivo_anulacion:
@@ -135,7 +169,36 @@ class DgiAnulacionWizard(models.TransientModel):
                 % motivo_length
             )
 
+        # Before HKA is called: a DGI anulación cannot be undone.
+        move._dgi_check_odoo_can_cancel()
+
         move.write({"hka_motivo_anulacion": motivo_anulacion_clean})
+
+        if confirm_from_portal:
+            # Recorded as the receipt the cancel flow finishes from. It lives
+            # in this transaction: if Odoo fails to cancel, it is gone too.
+            self.env["hka.api.log"].log_api_call(
+                api_method="anular",
+                request_data={
+                    "motivoAnulacion": motivo_anulacion_clean,
+                    "unansweredLogId": unanswered.id,
+                },
+                response_data={
+                    "resultado": "confirmed in the HKA portal",
+                    "confirmedBy": self.env.user.name,
+                },
+                status="success",
+                move_id=move.id,
+                auto_commit=False,
+            )
+            move.message_post(
+                body=_(
+                    "%(user)s confirmed from the HKA portal that DGI canceled "
+                    "this invoice (unanswered request: HKA API log #%(log)s)."
+                )
+                % {"user": self.env.user.name, "log": unanswered.id},
+                message_type="notification",
+            )
 
         edi_docs = move._l10n_pa_hka_edi_documents().filtered(
             lambda doc: doc.state == "sent"

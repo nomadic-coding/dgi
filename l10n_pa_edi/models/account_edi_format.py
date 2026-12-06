@@ -2,7 +2,7 @@
 
 import json
 
-from odoo import _, models
+from odoo import SUPERUSER_ID, _, models
 from odoo.exceptions import UserError
 
 
@@ -42,6 +42,11 @@ class AccountEdiFormat(models.Model):
         return None
 
     def _l10n_pa_edi_json_content(self, move):
+        # ``edi_content`` is computed as superuser and EDI documents are
+        # readable by every internal user: only show the customer data to
+        # someone who may read the invoice itself.
+        if not move.sudo(False).has_access("read"):
+            return b""
         return json.dumps(
             move._prepare_dgi_document_data(),
             ensure_ascii=False,
@@ -50,9 +55,19 @@ class AccountEdiFormat(models.Model):
     def _l10n_pa_edi_post_invoice(self, moves):
         return {move: self._l10n_pa_edi_post_invoice_one(move) for move in moves}
 
+    def _l10n_pa_edi_user_lang(self, move):
+        """The cron runs as the system user, in English. Its errors are read
+        by the people of the company, so use their language."""
+        if self.env.uid != SUPERUSER_ID:
+            return move
+        lang = move.invoice_user_id.lang or move.company_id.partner_id.lang
+        return move.with_context(lang=lang) if lang else move
+
     def _l10n_pa_edi_post_invoice_one(self, move):
         if move.dgi_cufe and move._dgi_status_is("procesado", "anulado"):
             return {"success": True}
+
+        move = self._l10n_pa_edi_user_lang(move)
 
         try:
             move._validate_before_send_to_dgi()
@@ -85,6 +100,25 @@ class AccountEdiFormat(models.Model):
 
     def _l10n_pa_edi_cancel_invoice_one(self, move):
         if move._dgi_status_is("anulado"):
+            return {"success": True}
+
+        # HKA already accepted this anulación but the Odoo transaction was
+        # lost afterwards (the detached log row survived). Asking again would
+        # be rejected, so finish in Odoo from the receipt.
+        receipt = move._dgi_anulacion_receipt()
+        if receipt:
+            move._dgi_commit_api_fields({
+                "dgi_status": "anulado",
+                "dgi_error_message": False,
+            })
+            move.message_post(
+                body=_(
+                    "DGI had already canceled this invoice (HKA API log #%s). "
+                    "Cancellation completed in Odoo."
+                )
+                % receipt.id,
+                message_type="notification",
+            )
             return {"success": True}
 
         motivo = (move.hka_motivo_anulacion or "").strip()

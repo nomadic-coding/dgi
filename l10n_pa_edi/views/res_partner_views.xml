@@ -31,6 +31,7 @@
                             <field name="dgi_ruc" placeholder="Enter RUC number" />
                             <field name="dgi_dv" placeholder="DV" />
                             <button name="action_validate_ruc" string="Validate RUC" type="object" class="btn-primary"
+                                    groups="account.group_account_invoice"
                                     invisible="not dgi_ruc" help="Validate RUC with DGI Panama" />
                         </group>
                         <group>
@@ -52,8 +53,8 @@
                     <!-- For Foreign Customers (04) -->
                     <group string="Foreign Customer Information" invisible="dgi_tipo_cliente_fe != '04'">
                         <group>
-                            <field name="dgi_tipo_identificacion_extranjero" required="dgi_tipo_cliente_fe == '04'"/>
-                            <field name="vat" string="Identification Number" required="dgi_tipo_cliente_fe == '04'"/>
+                            <field name="dgi_tipo_identificacion_extranjero"/>
+                            <field name="vat" string="Identification Number"/>
                         </group>
                         <group>
                             <field name="country_id"/>

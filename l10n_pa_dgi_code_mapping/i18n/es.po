@@ -17,6 +17,191 @@ msgid "Panama DGI Code Mapping"
 msgstr "Mapeo de códigos DGI de Panamá"
 
 #. module: l10n_pa_dgi_code_mapping
-#: model:ir.model.fields,field_description:l10n_pa_dgi_code_mapping.field_dgi_code_mapping__mapping_type
+#: model:ir.model.fields,field_description:l10n_pa_dgi_code_mapping.field_dgi_code_mapping__mapping_type model_terms:ir.ui.view,arch_db:l10n_pa_dgi_code_mapping.view_dgi_code_mapping_search
 msgid "Mapping Type"
 msgstr "Tipo de mapeo"
+
+#. module: l10n_pa_dgi_code_mapping
+#: model:ir.model.fields,field_description:l10n_pa_dgi_code_mapping.field_dgi_code_mapping__code
+msgid "Code"
+msgstr "Código"
+
+#. module: l10n_pa_dgi_code_mapping
+#: model:ir.model,name:l10n_pa_dgi_code_mapping.model_res_country model:ir.model.fields.selection,name:l10n_pa_dgi_code_mapping.selection__dgi_code_mapping__mapping_type__country model_terms:ir.ui.view,arch_db:l10n_pa_dgi_code_mapping.view_dgi_code_mapping_search
+msgid "Country"
+msgstr "País"
+
+#. module: l10n_pa_dgi_code_mapping
+#: model_terms:ir.actions.act_window,help:l10n_pa_dgi_code_mapping.action_dgi_code_mapping
+msgid "Create your first DGI Code Mapping"
+msgstr "Cree su primer mapeo de código DGI"
+
+#. module: l10n_pa_dgi_code_mapping
+#: model:ir.model.fields,field_description:l10n_pa_dgi_code_mapping.field_dgi_code_mapping__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: l10n_pa_dgi_code_mapping
+#: model:ir.model.fields,field_description:l10n_pa_dgi_code_mapping.field_dgi_code_mapping__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: l10n_pa_dgi_code_mapping
+#: model:ir.model,name:l10n_pa_dgi_code_mapping.model_res_currency model:ir.model.fields.selection,name:l10n_pa_dgi_code_mapping.selection__dgi_code_mapping__mapping_type__currency model_terms:ir.ui.view,arch_db:l10n_pa_dgi_code_mapping.view_dgi_code_mapping_search
+msgid "Currency"
+msgstr "Moneda"
+
+#. module: l10n_pa_dgi_code_mapping
+#: model_terms:ir.ui.view,arch_db:l10n_pa_dgi_code_mapping.view_dgi_code_mapping_form
+msgid "DGI Code Mapping"
+msgstr "Mapeo de código DGI"
+
+#. module: l10n_pa_dgi_code_mapping
+#: model:ir.actions.act_window,name:l10n_pa_dgi_code_mapping.action_dgi_code_mapping model:ir.ui.menu,name:l10n_pa_dgi_code_mapping.menu_dgi_code_mapping model_terms:ir.ui.view,arch_db:l10n_pa_dgi_code_mapping.view_dgi_code_mapping_list
+msgid "DGI Code Mappings"
+msgstr "Mapeos de códigos DGI"
+
+#. module: l10n_pa_dgi_code_mapping
+#: model_terms:ir.actions.act_window,help:l10n_pa_dgi_code_mapping.action_dgi_code_mapping
+msgid "DGI Code Mappings are used to map Odoo records to Panama DGI codes for electronic invoicing."
+msgstr "Los mapeos de códigos DGI relacionan los registros de Odoo con los códigos de la DGI de Panamá para la facturación electrónica."
+
+#. module: l10n_pa_dgi_code_mapping
+#: model:ir.model.fields,field_description:l10n_pa_dgi_code_mapping.field_res_country__dgi_code_id
+msgid "DGI Country Code"
+msgstr "Código DGI de país"
+
+#. module: l10n_pa_dgi_code_mapping
+#: model:ir.model.fields,field_description:l10n_pa_dgi_code_mapping.field_res_currency__dgi_code_id
+msgid "DGI Currency Code"
+msgstr "Código DGI de moneda"
+
+#. module: l10n_pa_dgi_code_mapping
+#: model:ir.model.fields,field_description:l10n_pa_dgi_code_mapping.field_account_incoterms__dgi_code_id
+msgid "DGI Incoterm Code"
+msgstr "Código DGI de incoterm"
+
+#. module: l10n_pa_dgi_code_mapping
+#: model:ir.model.fields,field_description:l10n_pa_dgi_code_mapping.field_product_product__dgi_code_id model:ir.model.fields,field_description:l10n_pa_dgi_code_mapping.field_product_template__dgi_code_id
+msgid "DGI Product/Service Code"
+msgstr "Código DGI de producto/servicio"
+
+#. module: l10n_pa_dgi_code_mapping
+#: model:ir.model.fields,field_description:l10n_pa_dgi_code_mapping.field_uom_uom__dgi_code_id
+msgid "DGI Unit of Measure Code"
+msgstr "Código DGI de unidad de medida"
+
+#. module: l10n_pa_dgi_code_mapping
+#: model:ir.model.fields,help:l10n_pa_dgi_code_mapping.field_product_product__dgi_code_id model:ir.model.fields,help:l10n_pa_dgi_code_mapping.field_product_template__dgi_code_id
+msgid "DGI code for product or service classification in Panama"
+msgstr "Código DGI para la clasificación de productos o servicios en Panamá"
+
+#. module: l10n_pa_dgi_code_mapping
+#: model:ir.model.fields,help:l10n_pa_dgi_code_mapping.field_res_country__dgi_code_id
+msgid "DGI country code for Panama electronic invoicing"
+msgstr "Código DGI de país para la facturación electrónica de Panamá"
+
+#. module: l10n_pa_dgi_code_mapping
+#: model:ir.model.fields,help:l10n_pa_dgi_code_mapping.field_res_currency__dgi_code_id
+msgid "DGI currency code for Panama electronic invoicing"
+msgstr "Código DGI de moneda para la facturación electrónica de Panamá"
+
+#. module: l10n_pa_dgi_code_mapping
+#: model:ir.model.fields,help:l10n_pa_dgi_code_mapping.field_account_incoterms__dgi_code_id
+msgid "DGI incoterm code for Panama electronic invoicing"
+msgstr "Código DGI de incoterm para la facturación electrónica de Panamá"
+
+#. module: l10n_pa_dgi_code_mapping
+#: model:ir.model.fields,help:l10n_pa_dgi_code_mapping.field_uom_uom__dgi_code_id
+msgid "DGI unit of measure code for Panama electronic invoicing"
+msgstr "Código DGI de unidad de medida para la facturación electrónica de Panamá"
+
+#. module: l10n_pa_dgi_code_mapping
+#: model:ir.model.fields,field_description:l10n_pa_dgi_code_mapping.field_dgi_code_mapping__description
+msgid "Description"
+msgstr "Descripción"
+
+#. module: l10n_pa_dgi_code_mapping
+#: model:ir.model.fields,help:l10n_pa_dgi_code_mapping.field_dgi_code_mapping__description
+msgid "Description of the code."
+msgstr "Descripción del código."
+
+#. module: l10n_pa_dgi_code_mapping
+#: model:ir.model.fields,field_description:l10n_pa_dgi_code_mapping.field_dgi_code_mapping__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: l10n_pa_dgi_code_mapping
+#: model_terms:ir.ui.view,arch_db:l10n_pa_dgi_code_mapping.view_dgi_code_mapping_search
+msgid "Group By"
+msgstr "Agrupar por"
+
+#. module: l10n_pa_dgi_code_mapping
+#: model:ir.model.fields,field_description:l10n_pa_dgi_code_mapping.field_dgi_code_mapping__id
+msgid "ID"
+msgstr "ID"
+
+#. module: l10n_pa_dgi_code_mapping
+#: model:ir.model.fields.selection,name:l10n_pa_dgi_code_mapping.selection__dgi_code_mapping__mapping_type__incoterm model_terms:ir.ui.view,arch_db:l10n_pa_dgi_code_mapping.view_dgi_code_mapping_search
+msgid "Incoterm"
+msgstr "Incoterm"
+
+#. module: l10n_pa_dgi_code_mapping
+#: model:ir.model,name:l10n_pa_dgi_code_mapping.model_account_incoterms
+msgid "Incoterms"
+msgstr "Incoterms"
+
+#. module: l10n_pa_dgi_code_mapping
+#: model:ir.model.fields,field_description:l10n_pa_dgi_code_mapping.field_dgi_code_mapping__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: l10n_pa_dgi_code_mapping
+#: model:ir.model.fields,field_description:l10n_pa_dgi_code_mapping.field_dgi_code_mapping__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: l10n_pa_dgi_code_mapping
+#: model:ir.model.fields,field_description:l10n_pa_dgi_code_mapping.field_dgi_code_mapping__name
+msgid "Name"
+msgstr "Nombre"
+
+#. module: l10n_pa_dgi_code_mapping
+#: model_terms:ir.ui.view,arch_db:l10n_pa_dgi_code_mapping.product_template_form_view_dgi
+msgid "Panama DGI"
+msgstr "DGI Panamá"
+
+#. module: l10n_pa_dgi_code_mapping
+#: model:ir.model,name:l10n_pa_dgi_code_mapping.model_product_template
+msgid "Product"
+msgstr "Producto"
+
+#. module: l10n_pa_dgi_code_mapping
+#: model:ir.model.fields.selection,name:l10n_pa_dgi_code_mapping.selection__dgi_code_mapping__mapping_type__product_service
+msgid "Product Service"
+msgstr "Producto o servicio"
+
+#. module: l10n_pa_dgi_code_mapping
+#: model:ir.model,name:l10n_pa_dgi_code_mapping.model_uom_uom
+msgid "Product Unit of Measure"
+msgstr "Unidad de medida del producto"
+
+#. module: l10n_pa_dgi_code_mapping
+#: model_terms:ir.ui.view,arch_db:l10n_pa_dgi_code_mapping.view_dgi_code_mapping_search
+msgid "Product/Service"
+msgstr "Producto/servicio"
+
+#. module: l10n_pa_dgi_code_mapping
+#: model_terms:ir.ui.view,arch_db:l10n_pa_dgi_code_mapping.view_dgi_code_mapping_search
+msgid "Search DGI Codes"
+msgstr "Buscar códigos DGI"
+
+#. module: l10n_pa_dgi_code_mapping
+#: model:ir.model.constraint,message:l10n_pa_dgi_code_mapping.constraint_dgi_code_mapping_code_uniq
+msgid "The code must be unique for each mapping type."
+msgstr "El código debe ser único para cada tipo de mapeo."
+
+#. module: l10n_pa_dgi_code_mapping
+#: model:ir.model.fields.selection,name:l10n_pa_dgi_code_mapping.selection__dgi_code_mapping__mapping_type__unit_of_measure model_terms:ir.ui.view,arch_db:l10n_pa_dgi_code_mapping.view_dgi_code_mapping_search
+msgid "Unit of Measure"
+msgstr "Unidad de medida"

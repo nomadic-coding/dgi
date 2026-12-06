@@ -4,7 +4,6 @@ import os
 import unittest
 from urllib.parse import urlsplit
 
-from odoo.exceptions import UserError
 from odoo.tests import tagged
 from odoo.tests.common import _super_send
 
@@ -171,9 +170,10 @@ class TestL10nPaEdiLiveHka(L10nPaEdiTestCommon):
                 for index in range(7)
             ],
         )
-        with self.assertRaises(UserError) as error:
-            pennies._prepare_dgi_document_data()
-        self.assertIn("Merge same DGI code", error.exception.args[0])
+        # One merged row would be two cents off the books, so the lines are
+        # sent one by one instead of being rejected.
+        items = pennies._prepare_dgi_document_data()["documento"]["listaItems"]
+        self.assertEqual(len(items), 7)
 
     @unittest.skipUnless(
         os.environ.get("HKA_LIVE_ZERO"),

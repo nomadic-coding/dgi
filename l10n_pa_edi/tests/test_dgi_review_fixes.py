@@ -3,6 +3,8 @@
 import base64
 from unittest.mock import patch
 
+import requests
+
 from odoo.exceptions import UserError, ValidationError
 from odoo.tests import tagged
 
@@ -89,6 +91,22 @@ class TestL10nPaEdiReviewFixes(L10nPaEdiTestCommon):
         payload = self._assert_hka_payload_matches_move(invoice)
         item = payload["documento"]["listaItems"][0]
         self.assertEqual(item["cantidad"], "1.00")
+
+    def test_line_without_product_gets_a_unit(self):
+        invoice = self._create_dgi_invoice(
+            partner=self.partner_contribuyente,
+            line_vals=[
+                self._default_invoice_line_vals(),
+                {
+                    "name": "Free text line",
+                    "quantity": 1,
+                    "price_unit": 10.0,
+                    "tax_ids": self._default_invoice_line_vals()["tax_ids"],
+                },
+            ],
+        )
+        items = invoice._prepare_dgi_document_data()["documento"]["listaItems"]
+        self.assertEqual([item["unidadMedida"] for item in items], ["und", "und"])
 
     # ------------------------------------------------------------------
     # Contingency timestamp
@@ -213,6 +231,129 @@ class TestL10nPaEdiReviewFixes(L10nPaEdiTestCommon):
             invoice.action_process_edi_web_services(with_commit=False)
         self.assertFalse(invoice.dgi_cufe)
         self.assertEqual(invoice.edi_state, "to_send")
+
+    # ------------------------------------------------------------------
+    # Enviar accepted by HKA, reply lost (timeout)
+    # ------------------------------------------------------------------
+    def _duplicate_reply_for(self, invoice, cufe=None):
+        """102 reply carrying the CUFE HKA issued for this invoice."""
+        if cufe is None:
+            stamp = invoice.invoice_date.strftime("%Y%m%d") + invoice.name
+            cufe = ("FE01200000000155712345-2-2020" + "0" * 40)[:32] + stamp
+            cufe = (cufe + "0010111234567891" + "0" * 20)[:66]
+        return dict(HKA_DUPLICATE, cufe=cufe)
+
+    def _send_with_lost_reply(self, invoice):
+        api = self.env["l10n_pa_edi.hka_api"]
+        with patch.object(
+            type(api), "_get_access_token", return_value="token"
+        ), patch.object(
+            type(api),
+            "_http_request",
+            side_effect=requests.exceptions.ReadTimeout("read timed out"),
+        ):
+            invoice.action_process_edi_web_services(with_commit=False)
+
+    def test_lost_reply_is_logged_as_pending(self):
+        invoice = self._create_dgi_invoice(partner=self.partner_contribuyente)
+        self._send_with_lost_reply(invoice)
+        self.assertFalse(invoice.dgi_sent)
+        self.assertEqual(invoice.edi_state, "to_send")
+        Log = self.env["hka.api.log"]
+        attempt = Log._find_enviar_unanswered(
+            invoice.company_id, Log._document_key_from_move(invoice)
+        )
+        self.assertEqual(len(attempt), 1)
+        self.assertEqual(attempt.status, "pending")
+
+    def test_connect_timeout_is_a_plain_error(self):
+        """The connection never opened, so HKA cannot hold the document."""
+        invoice = self._create_dgi_invoice(partner=self.partner_contribuyente)
+        api = self.env["l10n_pa_edi.hka_api"]
+        with patch.object(
+            type(api), "_get_access_token", return_value="token"
+        ), patch.object(
+            type(api),
+            "_http_request",
+            side_effect=requests.exceptions.ConnectTimeout("no route"),
+        ):
+            invoice.action_process_edi_web_services(with_commit=False)
+        logs = self.env["hka.api.log"].search(invoice._hka_api_log_domain())
+        self.assertEqual(logs.mapped("status"), ["error"])
+
+    def test_duplicate_after_lost_reply_adopts_cufe(self):
+        invoice = self._create_dgi_invoice(partner=self.partner_contribuyente)
+        self._send_with_lost_reply(invoice)
+        reply = self._duplicate_reply_for(invoice)
+        api = self.env["l10n_pa_edi.hka_api"]
+        invoice.edi_document_ids.write({"error": False, "blocking_level": False})
+        with patch.object(type(api), "_make_request", return_value=(200, reply)):
+            invoice.action_process_edi_web_services(with_commit=False)
+
+        self.assertTrue(invoice.dgi_sent)
+        self.assertEqual(invoice.dgi_cufe, reply["cufe"])
+        self.assertEqual(invoice.dgi_status, "procesado")
+        self.assertEqual(invoice.edi_state, "sent")
+        self.assertEqual(invoice.dgi_qr, "QR-DUP")
+
+    def test_duplicate_after_lost_reply_rejects_foreign_cufe(self):
+        """Same number, but the CUFE was issued for another date."""
+        invoice = self._create_dgi_invoice(partner=self.partner_contribuyente)
+        self._send_with_lost_reply(invoice)
+        reply = self._duplicate_reply_for(invoice)
+        reply["cufe"] = reply["cufe"].replace(
+            invoice.invoice_date.strftime("%Y%m%d") + invoice.name,
+            "20250101" + invoice.name,
+        )
+        api = self.env["l10n_pa_edi.hka_api"]
+        invoice.edi_document_ids.write({"error": False, "blocking_level": False})
+        with patch.object(type(api), "_make_request", return_value=(200, reply)):
+            invoice.action_process_edi_web_services(with_commit=False)
+        self.assertFalse(invoice.dgi_cufe)
+        self.assertEqual(invoice.edi_state, "to_send")
+
+    def test_duplicate_after_lost_reply_rejects_edited_invoice(self):
+        """Same total, other content: not the document HKA holds."""
+        invoice = self._create_dgi_invoice(partner=self.partner_contribuyente)
+        self._send_with_lost_reply(invoice)
+        invoice.invoice_line_ids.with_context(check_move_validity=False).name = (
+            "Edited after the lost reply"
+        )
+        reply = self._duplicate_reply_for(invoice)
+        api = self.env["l10n_pa_edi.hka_api"]
+        invoice.edi_document_ids.write({"error": False, "blocking_level": False})
+        with patch.object(type(api), "_make_request", return_value=(200, reply)):
+            invoice.action_process_edi_web_services(with_commit=False)
+        self.assertFalse(invoice.dgi_cufe)
+        self.assertEqual(invoice.edi_state, "to_send")
+
+    def test_duplicate_with_matching_cufe_but_no_lost_attempt_stays_error(self):
+        invoice = self._create_dgi_invoice(partner=self.partner_contribuyente)
+        reply = self._duplicate_reply_for(invoice)
+        api = self.env["l10n_pa_edi.hka_api"]
+        with patch.object(type(api), "_make_request", return_value=(200, reply)):
+            invoice.action_process_edi_web_services(with_commit=False)
+        self.assertFalse(invoice.dgi_cufe)
+        self.assertIn("102", invoice.dgi_error_message)
+
+    def test_server_error_counts_as_lost_reply(self):
+        api = self.env["l10n_pa_edi.hka_api"]
+        from odoo.addons.l10n_pa_edi.models.hka_api import HkaReplyLostError
+
+        broken = type("Resp", (), {})()
+        broken.status_code = 502
+        broken.content = b""
+        rejected = type("Resp", (), {})()
+        rejected.status_code = 400
+        rejected.content = b""
+        with patch.object(type(api), "_get_access_token", return_value="token"):
+            with patch.object(type(api), "_http_request", return_value=broken):
+                with self.assertRaises(HkaReplyLostError):
+                    api._make_request("api/Enviar", data={}, company=self.company)
+            with patch.object(type(api), "_http_request", return_value=rejected):
+                with self.assertRaises(UserError) as error:
+                    api._make_request("api/Enviar", data={}, company=self.company)
+        self.assertNotIsInstance(error.exception, HkaReplyLostError)
 
     def test_anular_failure_keeps_its_log(self):
         invoice = self._create_dgi_invoice(partner=self.partner_contribuyente)

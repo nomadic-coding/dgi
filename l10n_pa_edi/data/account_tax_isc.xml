@@ -12,8 +12,7 @@
         <field name="rate">0.035</field>
     </record>
     <record id="account_tax_isc_005_gaseosas_varios" model="account.tax.isc">
-        <field name="name">ISC 5.0% Gaseosas, Joyas y Armas de Fuego, Televisión por cable, microondas y satelital,
-            Telefonía móvil</field>
+        <field name="name">ISC 5.0% Gaseosas, Joyas y Armas de Fuego, Televisión por cable, microondas y satelital, Telefonía móvil</field>
         <field name="rate">0.05</field>
     </record>
     <record id="account_tax_isc_005_bebidas_alcoholicas" model="account.tax.isc">

@@ -3,7 +3,7 @@
 from datetime import datetime, time, timedelta, timezone
 
 from odoo import _, api, fields, models
-from odoo.exceptions import UserError, ValidationError
+from odoo.exceptions import AccessError, UserError, ValidationError
 
 from odoo.addons.l10n_pa_edi.models.hka_combinations import (
     HKA_ANULACION_MAX_HOURS,
@@ -11,6 +11,8 @@ from odoo.addons.l10n_pa_edi.models.hka_combinations import (
     HKA_DESTINO_BY_DOCUMENT,
     HKA_DGI_TAB_FIELDS,
     HKA_FORMA_PAGO_SELECTION,
+    HKA_MERGE_STRATEGY_DEFAULT,
+    HKA_MERGE_STRATEGY_SELECTION,
     HKA_MOTIVO_CONTINGENCIA_MIN,
     HKA_NATURALEZA_BY_DOCUMENT,
     HKA_POSTERIOR_EMISSION,
@@ -111,6 +113,8 @@ class AccountMove(models.Model):
     def _onchange_company_hka_defaults(self):
         if self.company_id:
             self.hka_merge_same_dgi_code = self.company_id.hka_merge_same_dgi_code
+            self.hka_merge_strategy = self.company_id.hka_merge_strategy
+            self.hka_rename_merged_lines = self.company_id.hka_rename_merged_lines
             self.hka_forma_pago = self.company_id.hka_forma_pago or "01"
 
     @api.onchange(
@@ -239,11 +243,36 @@ class AccountMove(models.Model):
     # Static default: reading env.company here runs during _auto_init, before
     # res_company.hka_merge_same_dgi_code exists. create() copies the company.
     hka_merge_same_dgi_code = fields.Boolean(
-        string="Merge Same DGI Code Lines",
+        string="Merge DGI Lines",
         default=True,
-        help="Group e-factura lines that share the same DGI product/service code "
-        "(and the same ITBMS/ISC) into one line sent as quantity 1 with the "
-        "net total as unit price. Defaults from the company setting.",
+        help="Merge invoice lines into fewer e-factura lines, grouped as chosen "
+        "in Merge Strategy and sent as quantity 1 with the net total as unit "
+        "price. Defaults from the company setting.",
+    )
+
+    # Static default for the same reason; create() copies the company value.
+    hka_merge_strategy = fields.Selection(
+        HKA_MERGE_STRATEGY_SELECTION,
+        string="Merge Strategy",
+        default=HKA_MERGE_STRATEGY_DEFAULT,
+        help="Which lines are merged into one e-factura line when line merging "
+        "is on. Defaults from the company setting.",
+    )
+
+    # Static default as above; create() copies the company value.
+    hka_rename_merged_lines = fields.Boolean(
+        string="Rename Merged Lines",
+        default=False,
+        help="Replace the text of each merged e-factura line, which is "
+        "otherwise the names of its invoice lines, with a text of your own. "
+        "Edit it in the DGI Lines tab after saving the invoice.",
+    )
+
+    dgi_line_ids = fields.One2many(
+        "account.move.dgi.line",
+        "move_id",
+        string="DGI Lines",
+        copy=False,
     )
 
     hka_motivo_anulacion = fields.Text(
@@ -258,6 +287,22 @@ class AccountMove(models.Model):
         store=True,
         readonly=True,
         copy=False,
+    )
+
+    use_dgi_electronic_invoicing = fields.Boolean(
+        related="journal_id.use_dgi_electronic_invoicing",
+        string="Journal Sends to DGI",
+    )
+
+    dgi_manual_send_pending = fields.Boolean(
+        string="Waiting for Manual Send to DGI",
+        compute="_compute_dgi_manual_send_pending",
+    )
+
+    dgi_items_preview = fields.Html(
+        string="DGI Lines Preview",
+        compute="_compute_dgi_items_preview",
+        sanitize=False,
     )
 
     dgi_sent_date = fields.Datetime(string="Sent Date", readonly=True, copy=False)
@@ -442,8 +487,14 @@ class AccountMove(models.Model):
     @api.model
     def default_get(self, fields_list):
         defaults = super().default_get(fields_list)
-        if "hka_forma_pago" in fields_list:
+        if "hka_forma_pago" in fields_list and not self.env.context.get(
+            "default_hka_forma_pago"
+        ):
             defaults["hka_forma_pago"] = self.env.company.hka_forma_pago or "01"
+        # Only HKA sets these: a ``default_dgi_cufe`` in the context must not
+        # create an invoice that already looks accepted by DGI.
+        for name in self._DGI_API_FIELDS:
+            defaults.pop(name, None)
         return defaults
 
     @api.model_create_multi
@@ -456,6 +507,10 @@ class AccountMove(models.Model):
             )
             if "hka_merge_same_dgi_code" not in vals:
                 vals["hka_merge_same_dgi_code"] = company.hka_merge_same_dgi_code
+            if "hka_merge_strategy" not in vals:
+                vals["hka_merge_strategy"] = company.hka_merge_strategy
+            if "hka_rename_merged_lines" not in vals:
+                vals["hka_rename_merged_lines"] = company.hka_rename_merged_lines
             if "hka_forma_pago" not in vals:
                 vals["hka_forma_pago"] = company.hka_forma_pago or "01"
             move_type = vals.get("move_type") or self.env.context.get(
@@ -476,7 +531,7 @@ class AccountMove(models.Model):
             raise UserError(_("DGI settings cannot be changed after the invoice is sent."))
         if not (HKA_COMBO_WRITE_FIELDS & set(vals)):
             return super().write(vals)
-        if len(self) > 1:
+        if len(self) != 1:
             for record in self:
                 record.write(vals)
             return True
@@ -635,6 +690,63 @@ class AccountMove(models.Model):
             }
         return False
 
+    def _dgi_anulacion_receipt(self):
+        """Log of an Anulación HKA accepted for this invoice while Odoo still
+        shows it as valid, i.e. the transaction that received it was lost."""
+        self.ensure_one()
+        Log = self.env["hka.api.log"]
+        if self._is_dgi_anulado():
+            return Log.browse()
+        return Log._find_anular_receipt(
+            self.company_id, Log._document_key_from_move(self)
+        )
+
+    def _dgi_anulacion_unanswered(self):
+        """Log of an Anulación that got no answer from HKA: DGI may or may
+        not have canceled this invoice."""
+        self.ensure_one()
+        Log = self.env["hka.api.log"]
+        if self._is_dgi_anulado():
+            return Log.browse()
+        return Log._find_anular_unanswered(
+            self.company_id, Log._document_key_from_move(self)
+        )
+
+    def _dgi_check_odoo_can_cancel(self):
+        """Fail before calling HKA when Odoo will refuse to cancel the invoice.
+
+        A DGI anulación cannot be undone. If Odoo then refused the reset to
+        draft or the cancel (lock date, secured journal, ...), the invoice
+        would stay valid in Odoo while DGI has it canceled. So the Odoo side
+        is run first inside a savepoint that is always rolled back.
+        """
+        self.ensure_one()
+
+        class _DryRunDone(Exception):
+            pass
+
+        try:
+            with self.env.cr.savepoint():
+                self._l10n_pa_hka_edi_documents().sudo().write({
+                    "state": "cancelled",
+                    "error": False,
+                    "blocking_level": False,
+                })
+                self._dgi_write_api_fields({"dgi_status": "anulado"})
+                self.button_draft()
+                self.button_cancel()
+                raise _DryRunDone()
+        except _DryRunDone:
+            pass
+        except (UserError, ValidationError, AccessError) as err:
+            raise UserError(
+                _(
+                    "Odoo cannot cancel invoice %(invoice)s, so nothing was "
+                    "sent to DGI. Fix this first: %(reason)s"
+                )
+                % {"invoice": self.display_name, "reason": err.args[0]}
+            ) from err
+
     @api.depends("dgi_status")
     def _compute_show_reset_to_draft_button(self):
         """Hide reset to draft button if invoice is canceled in DGI"""
@@ -653,6 +765,37 @@ class AccountMove(models.Model):
             )
             if move._is_dgi_anulado():
                 move.show_credit_note_button = False
+
+    @api.depends(
+        "state",
+        "edi_document_ids.state",
+        "edi_document_ids.dgi_manual_send",
+        "edi_document_ids.edi_format_id",
+    )
+    def _compute_dgi_manual_send_pending(self):
+        for move in self:
+            move.dgi_manual_send_pending = move.state == "posted" and any(
+                doc._dgi_is_waiting_manual_send() for doc in move.edi_document_ids
+            )
+
+    @api.depends("edi_document_ids.dgi_manual_send")
+    def _compute_edi_web_services_to_process(self):
+        """Hide the Process now banner for documents that wait for Send to DGI."""
+        super()._compute_edi_web_services_to_process()
+        for move in self:
+            waiting = move.edi_document_ids.filtered(
+                lambda doc: doc._dgi_is_waiting_manual_send()
+            )
+            if not waiting:
+                continue
+            to_process = (move.edi_document_ids - waiting).filtered(
+                lambda doc: doc.state in ("to_send", "to_cancel")
+                and doc.blocking_level != "error"
+            )
+            formats = to_process.edi_format_id.filtered(
+                lambda edi_format: edi_format._needs_web_services()
+            )
+            move.edi_web_services_to_process = ", ".join(formats.mapped("name"))
 
     @api.depends("dgi_status", "dgi_sent")
     def _compute_need_cancel_request(self):

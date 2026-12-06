@@ -43,6 +43,16 @@
                     </block>
                     <block title="E-Factura Defaults">
                         <setting>
+                            <label for="dgi_send_mode"/>
+                            <field name="dgi_send_mode" widget="radio"/>
+                            <div class="text-muted">
+                                Automatically: every confirmed invoice of a DGI journal
+                                is sent to DGI. Manually: a confirmed invoice is only
+                                sent when a user clicks Send to DGI on it. Applies to
+                                invoices confirmed after the change.
+                            </div>
+                        </setting>
+                        <setting>
                             <label for="hka_forma_pago"/>
                             <field name="hka_forma_pago"/>
                             <div class="text-muted">
@@ -55,12 +65,20 @@
                         <setting>
                             <field name="hka_merge_same_dgi_code" class="oe_inline"/>
                             <label for="hka_merge_same_dgi_code"/>
-                            <div class="text-muted">
-                                Default for new invoices: send one e-factura line per DGI
-                                product/service code (same ITBMS/ISC) as quantity 1 with
-                                the net total as unit price. Can be overridden on each
-                                invoice.
-                            </div>
+                            <div class="text-muted">Default for new invoices: merge invoice lines into fewer e-factura lines, sent as quantity 1 with the net total as unit price. Can be overridden on each invoice.</div>
+                        </setting>
+                        <setting>
+                            <field name="hka_rename_merged_lines" class="oe_inline"/>
+                            <label for="hka_rename_merged_lines"/>
+                            <div class="text-muted">Default for new invoices: type your own text for each merged e-factura line in the DGI Lines tab, instead of the names of its invoice lines. Can be switched on or off on each invoice.</div>
+                        </setting>
+                        <setting invisible="not hka_merge_same_dgi_code">
+                            <label for="hka_merge_strategy"/>
+                            <field name="hka_merge_strategy" widget="radio"/>
+                            <div class="text-muted">Default for new invoices: which lines are merged into one e-factura line. Can be overridden on each invoice.</div>
+                            <label for="hka_generic_uom_id" class="mt-3" invisible="hka_merge_strategy in ('code_tax_unit', 'none')"/>
+                            <field name="hka_generic_uom_id" placeholder="[und] Unidad" options="{'no_create': True}" invisible="hka_merge_strategy in ('code_tax_unit', 'none')"/>
+                            <div class="text-muted" invisible="hka_merge_strategy in ('code_tax_unit', 'none')">Unit sent on lines merged with an "any unit" strategy. It must be a unit of the DGI catalog.</div>
                         </setting>
                     </block>
                 </app>

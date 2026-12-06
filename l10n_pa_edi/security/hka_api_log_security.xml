@@ -5,4 +5,9 @@
         <field name="model_id" ref="model_hka_api_log"/>
         <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
     </record>
+    <record id="account_move_dgi_line_comp_rule" model="ir.rule">
+        <field name="name">DGI Line of an Invoice: multi-company</field>
+        <field name="model_id" ref="model_account_move_dgi_line"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
 </odoo>

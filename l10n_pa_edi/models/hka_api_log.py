@@ -26,6 +26,7 @@ class HkaApiLog(models.Model):
     STATUS = [
         ("success", "Success"),
         ("error", "Error"),
+        # Request sent, no reply received: HKA may or may not have processed it.
         ("pending", "Pending"),
     ]
 
@@ -278,6 +279,7 @@ class HkaApiLog(models.Model):
             )
             return None
 
+    @api.private
     def log_api_call(
         self,
         api_method,
@@ -349,6 +351,81 @@ class HkaApiLog(models.Model):
                 ("company_id", "=", company.id),
                 ("document_key", "=", document_key),
                 ("dgi_cufe", "!=", False),
+            ],
+            order="create_date desc, id desc",
+            limit=1,
+        )
+
+    @api.model
+    def _find_enviar_unanswered(self, company, document_key):
+        """Latest Enviar for this HKA document whose reply never arrived.
+
+        Logged with status ``pending``: the request left, the outcome is
+        unknown. See ``l10n_pa_edi.hka_api._recover_enviar_from_duplicate``.
+        """
+        if not document_key or not company:
+            return self.browse()
+        return self.sudo().search(
+            [
+                ("api_method", "=", "enviar"),
+                ("status", "=", "pending"),
+                ("company_id", "=", company.id),
+                ("document_key", "=", document_key),
+            ],
+            order="create_date desc, id desc",
+            limit=1,
+        )
+
+    @api.model
+    def _find_anular_receipt(self, company, document_key):
+        """Latest accepted Anulación for this HKA document in this company."""
+        if not document_key or not company:
+            return self.browse()
+        return self.sudo().search(
+            [
+                ("api_method", "=", "anular"),
+                ("status", "=", "success"),
+                ("company_id", "=", company.id),
+                ("document_key", "=", document_key),
+            ],
+            order="create_date desc, id desc",
+            limit=1,
+        )
+
+    @api.model
+    def _enviar_outcome_unknown(self, company, document_key):
+        """Log that says HKA holds, or may hold, this document.
+
+        Either an accepted Enviar, or a latest Enviar that got no answer. A
+        later attempt HKA answered with an error settles an unanswered one.
+        """
+        receipt = self._find_enviar_receipt(company, document_key)
+        if receipt:
+            return receipt
+        if not document_key or not company:
+            return self.browse()
+        latest = self.sudo().search(
+            [
+                ("api_method", "=", "enviar"),
+                ("company_id", "=", company.id),
+                ("document_key", "=", document_key),
+            ],
+            order="create_date desc, id desc",
+            limit=1,
+        )
+        return latest if latest.status == "pending" else self.browse()
+
+    @api.model
+    def _find_anular_unanswered(self, company, document_key):
+        """Latest Anulación for this HKA document whose reply never arrived."""
+        if not document_key or not company:
+            return self.browse()
+        return self.sudo().search(
+            [
+                ("api_method", "=", "anular"),
+                ("status", "=", "pending"),
+                ("company_id", "=", company.id),
+                ("document_key", "=", document_key),
             ],
             order="create_date desc, id desc",
             limit=1,

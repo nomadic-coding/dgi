@@ -5,6 +5,18 @@
         <field name="model">dgi.anulacion.wizard</field>
         <field name="arch" type="xml">
             <form string="Cancel Invoice in DGI">
+                <field name="anulacion_unanswered" invisible="1" />
+                <div class="alert alert-warning" role="alert" invisible="not anulacion_unanswered">
+                    An earlier cancellation request for this invoice got no answer from HKA,
+                    so DGI may already have canceled it. Check the document in the HKA portal.
+                    If it is canceled there, tick the box below and Odoo finishes the
+                    cancellation without calling HKA again. Otherwise leave it empty and
+                    the request is sent again.
+                    <div class="mt-2">
+                        <field name="confirmed_in_dgi" class="oe_inline" />
+                        <label for="confirmed_in_dgi" />
+                    </div>
+                </div>
                 <group>
                     <group>
                         <field name="move_id" invisible="1" />

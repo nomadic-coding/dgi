@@ -11,12 +11,16 @@ from odoo.tools.mail import html2plaintext
 
 from odoo.addons.l10n_pa_edi.models.hka_combinations import (
     HKA_CONTINGENCY_EMISSION,
+    HKA_MERGE_STRATEGY_DEFAULT,
     HKA_TIPO_VENTA_DOCUMENTS,
 )
 
 _logger = logging.getLogger(__name__)
 
 PANAMA_TZ = timezone(timedelta(hours=-5))
+
+# Fallback generic unit for rows merged regardless of unit (company setting).
+HKA_GENERIC_UOM = "und"
 
 HKA_ITBMS_RATES = {
     "00": 0.0,
@@ -157,59 +161,59 @@ class L10nPaEdiPayload(models.AbstractModel):
         isc = float(item.get('valorISC') or 0)
         item['valorTotal'] = '{:.2f}'.format(move.currency_id.round(base + itbms + isc))
 
-    def _hka_parse_tax_totals_for_hka(self, move, tax_totals_dict):
-        """Read Odoo tax_totals: merge groups by ITBMS tasa (00–03) / ISC rate, signed amounts.
+    def _hka_parse_tax_totals_for_hka(self, move):
+        """Book base and tax of the invoice per ITBMS tasa (00–03) and per ISC rate.
 
-        ITBMS: merged by tasa. ISC (04): merged by ``hka_tax_isc_id.rate`` (same tasaISC on HKA),
-        so multiple taxes pointing at the same rate share one consolidated row.
+        Taken per tax, with the same rounding as the invoice totals. Odoo's
+        ``tax_totals`` adds taxes up per tax group, and one group often holds
+        several rates (the stock chart has a single "ITBMS 7%" group), so it
+        cannot tell which part of a group belongs to which rate.
+        ISC (04) taxes pointing at the same rate share one row.
         """
         move.ensure_one()
+        cur = move.currency_id
         itbms_acc = defaultdict(lambda: [0.0, 0.0])
         isc_acc = defaultdict(lambda: [0.0, 0.0])
         unmapped = []
-        if not isinstance(tax_totals_dict, dict) or not tax_totals_dict:
-            return {'itbms_rows': [], 'isc_rows': [], 'total_itbms': 0.0, 'total_isc': 0.0}
-        for subtotal in tax_totals_dict.get('subtotals') or []:
-            for tg in subtotal.get('tax_groups') or []:
-                involved = tg.get('involved_tax_ids') or []
-                base = float(tg.get('base_amount_currency') or 0.0)
-                tax_amt = float(tg.get('tax_amount_currency') or 0.0)
-                if move.currency_id.is_zero(base) and move.currency_id.is_zero(tax_amt):
+        empty = {'itbms_rows': [], 'isc_rows': [], 'total_itbms': 0.0, 'total_isc': 0.0}
+        if not move.is_invoice(include_receipts=True):
+            return empty
+        AccountTax = self.env['account.tax']
+        base_lines, _tax_lines = move._get_rounded_base_and_tax_lines()
+        per_tax = AccountTax._aggregate_base_lines_aggregated_values(
+            AccountTax._aggregate_base_lines_tax_details(
+                base_lines,
+                lambda base_line, tax_data: tax_data['tax'] if tax_data else None,
+            )
+        )
+        for tax, values in per_tax.items():
+            if not tax:
+                continue
+            base = float(values['base_amount_currency'] or 0.0)
+            tax_amt = float(values['tax_amount_currency'] or 0.0)
+            if cur.is_zero(base) and cur.is_zero(tax_amt):
+                continue
+            code = tax.hka_tax_code
+            if not code:
+                unmapped.append(_("Tax '%(tax)s' has no HKA code (base=%(base).2f, tax=%(amount).2f)") % {'tax': tax.display_name, 'base': base, 'amount': tax_amt})
+            elif code in ('00', '01', '02', '03'):
+                itbms_acc[code][0] += base
+                itbms_acc[code][1] += tax_amt
+            elif code == '04':
+                if not tax.hka_tax_isc_id:
+                    unmapped.append(_("ISC tax '%s' is missing HKA ISC rate configuration") % tax.display_name)
                     continue
-                tax = None
-                for tid in involved:
-                    t = self.env['account.tax'].browse(tid)
-                    if t and t.exists() and t.hka_tax_code:
-                        tax = t
-                        break
-                if not tax:
-                    label = tg.get('group_name') or tg.get('tax_group_name') or _('Unknown tax group')
-                    unmapped.append(_("Tax group '%(label)s' has no tax with an HKA code (base=%(base).2f, tax=%(tax).2f)") % {'label': label, 'base': base, 'tax': tax_amt})
-                    continue
-                code = tax.hka_tax_code
-                if code in ('00', '01', '02', '03'):
-                    itbms_acc[code][0] += base
-                    itbms_acc[code][1] += tax_amt
-                elif code == '04':
-                    if not tax.hka_tax_isc_id:
-                        unmapped.append(_("ISC tax '%s' is missing HKA ISC rate configuration") % tax.display_name)
-                        continue
-                    base_isc = float(tg.get('base_amount_currency') or 0.0)
-                    if move.currency_id.is_zero(base_isc):
-                        disp_base = tg.get('display_base_amount_currency')
-                        if disp_base is not False and disp_base is not None:
-                            base_isc = float(disp_base or 0.0)
-                    rate_key = round(float(tax.hka_tax_isc_id.rate), 6)
-                    isc_acc[rate_key][0] += base_isc
-                    isc_acc[rate_key][1] += tax_amt
-                else:
-                    unmapped.append(_("Tax '%s' uses unsupported HKA code '%s'") % (tax.display_name, code))
+                rate_key = round(float(tax.hka_tax_isc_id.rate), 6)
+                isc_acc[rate_key][0] += base
+                isc_acc[rate_key][1] += tax_amt
+            else:
+                unmapped.append(_("Tax '%s' uses unsupported HKA code '%s'") % (tax.display_name, code))
         if unmapped:
             raise UserError(_('Cannot build HKA payload — fix tax mapping:\n%s') % '\n'.join(('- %s' % m for m in unmapped)))
-        itbms_rows = [(tasa, move.currency_id.round(pair[0]), move.currency_id.round(pair[1])) for tasa, pair in sorted(itbms_acc.items())]
-        isc_rows = [(rate_key, move.currency_id.round(pair[0]), move.currency_id.round(pair[1])) for rate_key, pair in sorted(isc_acc.items(), key=lambda kv: kv[0])]
-        total_itbms = move.currency_id.round(sum((t for _, _, t in itbms_rows)))
-        total_isc = move.currency_id.round(sum((t for _, _, t in isc_rows)))
+        itbms_rows = [(tasa, cur.round(pair[0]), cur.round(pair[1])) for tasa, pair in sorted(itbms_acc.items())]
+        isc_rows = [(rate_key, cur.round(pair[0]), cur.round(pair[1])) for rate_key, pair in sorted(isc_acc.items(), key=lambda kv: kv[0])]
+        total_itbms = cur.round(sum((t for _, _, t in itbms_rows)))
+        total_isc = cur.round(sum((t for _, _, t in isc_rows)))
         return {'itbms_rows': itbms_rows, 'isc_rows': isc_rows, 'total_itbms': total_itbms, 'total_isc': total_isc}
 
     def _hka_validate_merged_items_match_books(self, move, items, tax_parsed):
@@ -233,13 +237,30 @@ class L10nPaEdiPayload(models.AbstractModel):
                     _(
                         "Merged HKA payload does not match invoice %(label)s: "
                         "payload=%(payload).2f, move=%(move_amount).2f. "
-                        "Turn off Merge same DGI code for this invoice."
+                        "Turn off Merge DGI Lines for this invoice."
                     )
                     % {
                         'label': label,
                         'payload': payload_amount,
                         'move_amount': move_amount,
                     }
+                )
+
+    def _hka_validate_line_items_match_books(self, move, items, tax_parsed):
+        """One row per invoice line: the rows must add up to the header."""
+        cur = move.currency_id
+        checks = [
+            (sum(float(item.get('valorITBMS') or 0.0) for item in items), tax_parsed['total_itbms'], _('ITBMS')),
+            (sum(float(item.get('valorISC') or 0.0) for item in items), tax_parsed['total_isc'], _('ISC')),
+        ]
+        for payload_amount, move_amount, label in checks:
+            if not cur.is_zero(cur.round(payload_amount - move_amount)):
+                raise UserError(
+                    _(
+                        "The e-factura lines do not add up to the invoice %(label)s: "
+                        "lines=%(payload).2f, invoice=%(move_amount).2f."
+                    )
+                    % {'label': label, 'payload': payload_amount, 'move_amount': move_amount}
                 )
 
     def _hka_validate_consolidated_items(self, move, items, tax_parsed):
@@ -263,65 +284,55 @@ class L10nPaEdiPayload(models.AbstractModel):
             if float_compare(a, b, precision_rounding=rnd) != 0:
                 raise UserError(_('HKA consolidated payload does not match invoice %(label)s: payload=%(a).2f, move=%(b).2f') % {'label': label, 'a': a, 'b': b})
 
-    def _hka_itbms_net_per_tasa_from_lines(self, move, product_lines):
-        """Signed net ITBMS per HKA tasa (00–03) across all product lines (+ and - qty)."""
-        move.ensure_one()
-        per_tasa = defaultdict(float)
-        for line in product_lines:
-            if not line.tax_ids:
-                continue
-            base_line = move._prepare_product_base_line_for_taxes_computation(line)
-            self.env['account.tax']._add_tax_details_in_base_line(base_line, move.company_id)
-            for tax_data in base_line.get('tax_details', {}).get('taxes_data', []):
-                tax = tax_data.get('tax')
-                if tax and tax.hka_tax_code in ('00', '01', '02', '03'):
-                    per_tasa[tax.hka_tax_code] += tax_data.get('raw_tax_amount_currency', 0.0)
-        return dict(per_tasa)
+    def _hka_reconcile_lista_items_itbms(self, move, lista_items, tax_parsed):
+        """Bring the valorITBMS of each rate to the invoice's tax for that rate.
 
-    def _hka_reconcile_lista_items_itbms(self, move, lista_items, product_lines, total_itbms_invoice):
-        """Per tasaITBMS: spread valorITBMS so each group matches net ITBMS on the move."""
+        With "round per line" every row already carries the tax Odoo booked
+        for its line and nothing changes. With "round globally" (or a tax
+        amount edited by hand) the rows of a rate can be cents away from the
+        books; the difference is then spread over the rows of that same rate,
+        never over another rate.
+        """
         move.ensure_one()
-        net_per_tasa = self._hka_itbms_net_per_tasa_from_lines(move, product_lines)
+        cur = move.currency_id
+        targets = {tasa: tax for tasa, _base, tax in tax_parsed['itbms_rows']}
         by_tasa = defaultdict(list)
         for it in lista_items:
             if 'valorITBMS' in it and 'tasaITBMS' in it:
                 by_tasa[it['tasaITBMS']].append(it)
         for tasa, items_g in by_tasa.items():
-            target = move.currency_id.round(net_per_tasa.get(tasa, 0.0))
+            target = cur.round(targets.get(tasa, 0.0))
             sum_g = sum((float(it['valorITBMS']) for it in items_g))
-            if abs(move.currency_id.round(sum_g - target)) <= 0.005:
-                for it in items_g:
-                    self._hka_sync_item_valor_total(move, it)
-                continue
-            if abs(target) <= 0.005:
-                for it in items_g:
-                    it['valorITBMS'] = '{:.2f}'.format(0.0)
-                    self._hka_sync_item_valor_total(move, it)
-                continue
-            if sum_g <= 0:
-                for it in items_g:
-                    self._hka_sync_item_valor_total(move, it)
-                continue
-            acc = 0.0
-            for idx, it in enumerate(items_g):
-                t = float(it['valorITBMS'])
-                if idx == len(items_g) - 1:
-                    v = move.currency_id.round(target - acc)
-                else:
-                    v = move.currency_id.round(t * target / sum_g)
-                    acc += v
-                it['valorITBMS'] = '{:.2f}'.format(v)
+            if not cur.is_zero(cur.round(sum_g - target)):
+                if cur.is_zero(target):
+                    for it in items_g:
+                        it['valorITBMS'] = '{:.2f}'.format(0.0)
+                elif cur.is_zero(sum_g):
+                    # Every row rounds to zero but the books do not (many
+                    # tiny lines, round globally): one cent per row, biggest
+                    # rows first, keeps each row closest to its rate.
+                    unit = cur.rounding or 0.01
+                    ranked = sorted(items_g, key=lambda it: -float(it['precioItem']))
+                    extra = defaultdict(float)
+                    left = target
+                    index = 0
+                    while left > unit / 2.0:
+                        extra[index % len(ranked)] += unit
+                        left -= unit
+                        index += 1
+                    for position, amount in extra.items():
+                        ranked[position]['valorITBMS'] = '{:.2f}'.format(cur.round(amount))
+                elif sum_g > 0:
+                    acc = 0.0
+                    for idx, it in enumerate(items_g):
+                        if idx == len(items_g) - 1:
+                            v = cur.round(target - acc)
+                        else:
+                            v = cur.round(float(it['valorITBMS']) * target / sum_g)
+                            acc += v
+                        it['valorITBMS'] = '{:.2f}'.format(v)
             for it in items_g:
                 self._hka_sync_item_valor_total(move, it)
-        items_with = [it for it in lista_items if 'valorITBMS' in it]
-        if not items_with:
-            return
-        sum_lines = sum((float(it['valorITBMS']) for it in items_with))
-        rem = move.currency_id.round(sum_lines - total_itbms_invoice)
-        if abs(rem) > 0.005:
-            last = items_with[-1]
-            last['valorITBMS'] = '{:.2f}'.format(move.currency_id.round(float(last['valorITBMS']) - rem))
-            self._hka_sync_item_valor_total(move, last)
 
     def _hka_itbms_tasa_for_line(self, move, line):
         """First ITBMS HKA tasa (00–03) on the line's taxes; default 00 if none."""
@@ -571,20 +582,42 @@ class L10nPaEdiPayload(models.AbstractModel):
         if plazo_errors:
             raise UserError('\n'.join(plazo_errors))
 
+    def _hka_merge_strategy(self, move):
+        """Grouping used for this invoice.
+
+        Government receivers need one CPBS code per line, so "everything with
+        the same tax" falls back to grouping by DGI code for them.
+        """
+        strategy = move.hka_merge_strategy or HKA_MERGE_STRATEGY_DEFAULT
+        if strategy == 'tax' and move.partner_id.dgi_tipo_cliente_fe == '03':
+            return 'code_tax'
+        return strategy
+
+    def _hka_generic_uom_code(self, move):
+        """Unit sent on a line merged regardless of unit."""
+        return move.company_id.hka_generic_uom_id.code or HKA_GENERIC_UOM
+
     def _hka_dgi_code_merge_key(self, move, line):
-        """Group key for same-code merge. Unmapped products stay on their own line."""
+        """Group key for merging. Unmapped products stay on their own line,
+        except with the "same tax" strategy, which ignores the product."""
         move.ensure_one()
-        product = line.product_id
-        dgi = product.dgi_code_id if product else False
-        if not dgi:
-            return ('line', line.id)
+        strategy = self._hka_merge_strategy(move)
         isc_rate = None
         for tax in line.tax_ids:
             if tax.hka_tax_code == '04' and tax.hka_tax_isc_id:
                 isc_rate = round(float(tax.hka_tax_isc_id.rate), 6)
                 break
+        tasa = self._hka_itbms_tasa_for_line(move, line)
+        if strategy == 'tax':
+            return ('tax', tasa, isc_rate)
+        product = line.product_id
+        dgi = product.dgi_code_id if product else False
+        if not dgi:
+            return ('line', line.id)
+        if strategy == 'code_tax':
+            return ('code', dgi.id, tasa, isc_rate, 0)
         uom_id = line.product_uom_id.id if line.product_uom_id else 0
-        return ('code', dgi.id, self._hka_itbms_tasa_for_line(move, line), isc_rate, uom_id)
+        return ('code', dgi.id, tasa, isc_rate, uom_id)
 
     def _hka_line_tax_amounts(self, move, line):
         """Signed ITBMS/ISC amounts for one product line."""
@@ -619,7 +652,8 @@ class L10nPaEdiPayload(models.AbstractModel):
             item['precioUnitarioDescuento'] = '{:.2f}'.format(discount_amount)
         if line.product_id and line.product_id.default_code:
             item['codigo'] = line.product_id.default_code[:20]
-        item['unidadMedida'] = line.product_uom_id.dgi_code_id.code
+        # A line without product has no unit of measure in Odoo.
+        item['unidadMedida'] = line.product_uom_id.dgi_code_id.code or HKA_GENERIC_UOM
         if getattr(line, 'is_downpayment', False):
             item['unidadMedida'] = 'und'
         item.update(self._hka_cpbs_fields(move, line.product_id, item.get('unidadMedida')))
@@ -631,7 +665,9 @@ class L10nPaEdiPayload(models.AbstractModel):
                 tax = tax_data.get('tax')
                 if tax and tax.hka_tax_code:
                     mapped_hka = True
-                    tax_amount = abs(tax_data.get('raw_tax_amount_currency', 0.0))
+                    tax_amount = move.currency_id.round(
+                        abs(tax_data.get('raw_tax_amount_currency', 0.0))
+                    )
                     if tax.hka_tax_code in ('00', '01', '02', '03'):
                         item['tasaITBMS'] = tax.hka_tax_code
                         item['valorITBMS'] = '{:.2f}'.format(tax_amount)
@@ -705,13 +741,21 @@ class L10nPaEdiPayload(models.AbstractModel):
         fallback = ref.name or ref.product_id.name or _('Invoice')
         total_str = '{:.2f}'.format(precio_item)
         item = {'descripcion': self._hka_join_descriptions_for_lines(move, lines, fallback), 'cantidad': '1.00', 'precioUnitario': total_str, 'precioItem': total_str, 'valorTotal': total_str}
+        strategy = self._hka_merge_strategy(move)
         codes = {product.default_code for product in lines.mapped('product_id') if product.default_code}
         if len(codes) == 1:
             item['codigo'] = codes.pop()[:20]
+        elif strategy == 'tax':
+            # Different products in one row: no single internal code applies.
+            pass
         elif ref.product_id and ref.product_id.default_code:
             item['codigo'] = ref.product_id.default_code[:20]
         if any((getattr(line, 'is_downpayment', False) for line in lines)):
             item['unidadMedida'] = 'und'
+        elif strategy != 'code_tax_unit' and len(lines) > 1:
+            # Quantity is 1 for the whole group, so the lines' own units no
+            # longer describe it: send the configured generic unit.
+            item['unidadMedida'] = self._hka_generic_uom_code(move)
         else:
             uoms = {line.product_uom_id.dgi_code_id.code for line in pos_lines if line.product_uom_id.dgi_code_id}
             if len(uoms) == 1:
@@ -740,15 +784,202 @@ class L10nPaEdiPayload(models.AbstractModel):
         self._hka_sync_item_valor_total(move, item)
         return item
 
-    def _hka_prepare_merged_items_by_dgi_code(self, move, product_lines):
-        """One listaItems row per DGI code (+ tax). None if a group cannot be sent as-is."""
-        move.ensure_one()
+    def _hka_merge_groups(self, move, product_lines):
+        """Invoice lines grouped by the merge strategy, in invoice order."""
         groups = defaultdict(lambda: self.env['account.move.line'])
         for line in product_lines:
             groups[self._hka_dgi_code_merge_key(move, line)] |= line
+        return [lines for _key, lines in sorted(groups.items(), key=lambda kv: min(kv[1].ids))]
+
+    def _hka_merge_group_text_key(self, move, lines):
+        """Stable name of the merge group of ``lines``; a custom text of the
+        invoice is attached to it (see ``account.move.dgi.line``)."""
+        key = self._hka_dgi_code_merge_key(move, lines[:1])
+        return '|'.join(str(part) for part in key)
+
+    def _hka_item_text_keys(self, move, items, mode, groups=None):
+        """Per listaItems row: the merge group it was built from, or None for
+        a row that is a single invoice line."""
+        if mode == 'merged':
+            # A group split for tax rounding gives several rows: the first
+            # keeps the group's key, the others get a numbered one, so each
+            # row has a text of its own.
+            keys = []
+            seen = defaultdict(int)
+            for lines in groups:
+                if self._hka_group_is_single_line_item(lines):
+                    keys.append(None)
+                    continue
+                key = self._hka_merge_group_text_key(move, lines)
+                seen[key] += 1
+                keys.append(key if seen[key] == 1 else '%s#%s' % (key, seen[key]))
+            return keys
+        if mode == 'consolidated':
+            return [
+                'tax|isc|%s' % item['tasaISC'] if item.get('tasaISC')
+                else 'tax|itbms|%s' % (item.get('tasaITBMS') or '00')
+                for item in items
+            ]
+        return [None] * len(items)
+
+    def _hka_apply_custom_item_texts(self, move, items, item_keys):
+        """Replace the description of merged rows the user renamed."""
+        if not move.hka_rename_merged_lines or self.env.context.get('dgi_default_texts'):
+            return
+        texts = {
+            line.group_key: line.custom_text.strip()
+            for line in move.dgi_line_ids
+            if line.group_key and (line.custom_text or '').strip()
+        }
+        for item, key in zip(items, item_keys):
+            if key and key in texts:
+                item['descripcion'] = self._hka_normalize_lista_item_descripcion(texts[key])
+
+    def _hka_group_is_single_line_item(self, lines):
+        return len(lines) == 1 and (not self._hka_line_requires_consolidated_payload(lines))
+
+    def _hka_group_can_split(self, move, lines):
+        """Only plain groups are split: positive lines without ISC."""
+        if len(lines) < 2:
+            return False
+        if any(self._hka_line_requires_consolidated_payload(line) for line in lines):
+            return False
+        return not any(tax.hka_tax_code == '04' for tax in lines.tax_ids)
+
+    def _hka_split_merge_groups_for_books(self, move, groups, tax_parsed):
+        """Split merged groups until their ITBMS adds up to the invoice.
+
+        HKA wants ``valorITBMS = precioItem * rate`` on every row, while Odoo
+        rounds the tax per invoice line. One merged row can therefore be a
+        cent away from the sum of its lines (12.5 h x 75 + 8 h x 75 ...).
+        A group is split in two where that moves the total towards the books;
+        when no single split helps, the groups of that tax are sent line by
+        line. A tax rate that cannot be brought to the books keeps its groups
+        as they were, and :meth:`_hka_validate_merged_items_match_books`
+        reports it. Returns ``(groups, changed)``.
+        """
+        cur = move.currency_id
+        half_unit = (cur.rounding or 0.01) / 2.0
+        # Tax details are computed once per line; the search below is plain
+        # arithmetic on these figures.
+        line_tasa = {}
+        line_tax = {}
+        subtotal = {}
+        for line in groups and self.env['account.move.line'].union(*groups):
+            tasa, itbms, _isc_rate, _isc = self._hka_line_tax_amounts(move, line)
+            line_tasa[line.id] = tasa or self._hka_itbms_tasa_for_line(move, line)
+            line_tax[line.id] = cur.round(itbms)
+            subtotal[line.id] = line.price_subtotal
+
+        def chunk_itbms(ids, single_line_item):
+            """valorITBMS of the row built from these lines."""
+            if single_line_item:
+                return abs(line_tax[ids[0]])
+            base = cur.round(sum(subtotal[line_id] for line_id in ids))
+            return self._hka_itbms_amount_from_base(move, base, line_tasa[ids[0]])
+
+        # Book ITBMS per rate, from the lines. It is only trusted when it adds
+        # up to the invoice (it does not under "round globally").
+        target = defaultdict(float)
+        for line_id, tax in line_tax.items():
+            target[line_tasa[line_id]] += tax
+        if not cur.is_zero(cur.round(sum(target.values()) - tax_parsed['total_itbms'])):
+            return (groups, False)
+
+        chunks = {}
+        by_tasa = defaultdict(list)
+        for position, lines in enumerate(groups):
+            ids = tuple(lines.sorted('id').ids)
+            chunks[position] = [(
+                ids,
+                self._hka_group_is_single_line_item(lines),
+                self._hka_group_can_split(move, lines),
+            )]
+            by_tasa[line_tasa[ids[0]]].append(position)
+
+        def total(candidate, positions):
+            return sum(
+                chunk_itbms(ids, single)
+                for position in positions
+                for ids, single, _can_split in candidate[position]
+            )
+
+        def best_split(ids, remaining):
+            """Two pieces whose ITBMS moves one cent towards the books."""
+            whole = chunk_itbms(ids, False)
+            count = len(ids)
+            cuts = [(ids[:size], ids[size:]) for size in sorted(
+                range(1, count), key=lambda size: min(size, count - size)
+            )]
+            cuts += [((line_id,), tuple(i for i in ids if i != line_id)) for line_id in ids[1:-1]]
+            for first, second in cuts:
+                delta = cur.round(
+                    chunk_itbms(first, len(first) == 1)
+                    + chunk_itbms(second, len(second) == 1)
+                    - whole
+                )
+                if cur.is_zero(delta) or (delta > 0) != (remaining > 0):
+                    continue
+                if abs(delta) <= abs(remaining) + half_unit:
+                    return (first, second)
+            return None
+
+        changed = False
+        for tasa, positions in by_tasa.items():
+            goal = cur.round(target[tasa])
+            trial = {position: list(chunks[position]) for position in positions}
+            remaining = cur.round(goal - total(trial, positions))
+            while not cur.is_zero(remaining):
+                found = False
+                for position in positions:
+                    for index, (ids, _single, can_split) in enumerate(trial[position]):
+                        pieces = can_split and len(ids) > 1 and best_split(ids, remaining)
+                        if pieces:
+                            trial[position][index:index + 1] = [
+                                (piece, len(piece) == 1, True) for piece in pieces
+                            ]
+                            found = True
+                            break
+                    if found:
+                        break
+                if not found:
+                    break
+                # Every split moves the total by at least one cent, so this ends.
+                remaining = cur.round(goal - total(trial, positions))
+            if not cur.is_zero(remaining):
+                # No combination of splits fits: try these groups line by line.
+                trial = {
+                    position: [
+                        piece
+                        for ids, single, can_split in chunks[position]
+                        for piece in (
+                            [((line_id,), True, True) for line_id in ids]
+                            if can_split else [(ids, single, can_split)]
+                        )
+                    ]
+                    for position in positions
+                }
+                if not cur.is_zero(cur.round(goal - total(trial, positions))):
+                    continue
+            if any(len(trial[position]) > 1 for position in positions):
+                chunks.update(trial)
+                changed = True
+        Line = self.env['account.move.line']
+        split_groups = [
+            Line.browse(ids)
+            for position in sorted(chunks)
+            for ids, _single, _can_split in chunks[position]
+        ]
+        return (split_groups, changed)
+
+    def _hka_prepare_merged_items_by_dgi_code(self, move, product_lines, groups=None):
+        """One listaItems row per merge group. None if a group cannot be sent as-is."""
+        move.ensure_one()
+        if groups is None:
+            groups = self._hka_merge_groups(move, product_lines)
         items = []
-        for _key, lines in sorted(groups.items(), key=lambda kv: min(kv[1].ids)):
-            if len(lines) == 1 and (not self._hka_line_requires_consolidated_payload(lines)):
+        for lines in groups:
+            if self._hka_group_is_single_line_item(lines):
                 items.append(self._hka_prepare_line_item(move, lines))
                 continue
             item = self._hka_prepare_merged_item_from_lines(move, lines)
@@ -766,6 +997,83 @@ class L10nPaEdiPayload(models.AbstractModel):
         return float_compare(line.price_subtotal, 0.0, precision_rounding=rnd) < 0
 
     @api.model
+    def _hka_prepare_lista_items(self, move):
+        """Build ``listaItems`` and the totals that depend on how it was built.
+
+        Shared by :meth:`prepare` and the invoice preview so both always show
+        the same lines. ``mode`` tells which path produced them: ``merged``
+        (one row per DGI code), ``consolidated`` (one row per tax, used when a
+        line is negative) or ``lines`` (one row per invoice line).
+        """
+        move.ensure_one()
+        product_lines = move.invoice_line_ids.filtered(lambda l: l.display_type == 'product')
+        item_lines = product_lines.filtered(lambda l: l.quantity > 0)
+        consolidate_lines = product_lines.filtered(lambda l: self._hka_line_requires_consolidated_payload(l))
+        if consolidate_lines and (not item_lines):
+            raise UserError(_('Cannot send to DGI: invoice has no product line with positive quantity. At least one such line is required when other lines have negative quantity or negative subtotal.'))
+        if consolidate_lines and any(
+            len(line.tax_ids.filtered('hka_tax_code')) > 1
+            and any(tax.hka_tax_code == '04' for tax in line.tax_ids)
+            for line in product_lines
+        ):
+            # One row per tax would count the net of such a line twice.
+            raise UserError(_(
+                'Cannot send to DGI: this invoice has a negative line and a line '
+                'that carries both ISC and ITBMS. Replace the negative line by a '
+                'discount on the invoice lines, or put it on a credit note.'
+            ))
+        tax_parsed = self._hka_parse_tax_totals_for_hka(move)
+        total_itbms = tax_parsed['total_itbms']
+        total_isc = tax_parsed['total_isc']
+        lista_items = []
+        merged_items = None
+        merge_split = False
+        groups = None
+        mode = 'lines'
+        # Strategy "none" sends every line on its own. HKA takes no negative
+        # line, so an invoice that has one still goes out consolidated per tax.
+        if move.hka_merge_same_dgi_code and self._hka_merge_strategy(move) != 'none':
+            groups, merge_split = self._hka_split_merge_groups_for_books(
+                move, self._hka_merge_groups(move, product_lines), tax_parsed
+            )
+            merged_items = self._hka_prepare_merged_items_by_dgi_code(
+                move, product_lines, groups=groups
+            )
+        if merged_items:
+            lista_items = merged_items
+            mode = 'merged'
+            self._hka_validate_merged_items_match_books(move, lista_items, tax_parsed)
+        elif consolidate_lines:
+            lista_items = self._hka_prepare_consolidated_invoice_items(move, item_lines, tax_parsed)
+            mode = 'consolidated'
+        else:
+            lista_items = [self._hka_prepare_line_item(move, line) for line in item_lines]
+            self._hka_reconcile_lista_items_itbms(move, lista_items, tax_parsed)
+            self._hka_validate_line_items_match_books(move, lista_items, tax_parsed)
+        if not lista_items:
+            raise UserError(_('Cannot send to DGI: invoice has no product lines for e-factura items.'))
+        item_keys = self._hka_item_text_keys(move, lista_items, mode, groups=groups)
+        self._hka_apply_custom_item_texts(move, lista_items, item_keys)
+        hka_total = (
+            move.currency_id.round(move.amount_total)
+            if merged_items
+            else move.currency_id.round(move.amount_untaxed + total_itbms + total_isc)
+        )
+        return {
+            'items': lista_items,
+            # Merge group behind each row, None for a single invoice line.
+            'item_keys': item_keys,
+            'mode': mode,
+            'strategy': self._hka_merge_strategy(move),
+            # Some merge groups were split so the tax matches the invoice.
+            'merge_split': bool(merged_items) and merge_split,
+            'total_itbms': total_itbms,
+            'total_isc': total_isc,
+            'hka_total': hka_total,
+            'invoice_line_count': len(product_lines),
+        }
+
+    @api.model
     def prepare(self, move):
         """Prepare document data for HKA API Enviar method"""
         move.ensure_one()
@@ -779,34 +1087,11 @@ class L10nPaEdiPayload(models.AbstractModel):
         interes = self._prepare_dgi_informacion_interes(move)
         if interes:
             datos_transaccion['informacionInteres'] = interes
-        product_lines = move.invoice_line_ids.filtered(lambda l: l.display_type == 'product')
-        item_lines = product_lines.filtered(lambda l: l.quantity > 0)
-        consolidate_lines = product_lines.filtered(lambda l: self._hka_line_requires_consolidated_payload(l))
-        if consolidate_lines and (not item_lines):
-            raise UserError(_('Cannot send to DGI: invoice has no product line with positive quantity. At least one such line is required when other lines have negative quantity or negative subtotal.'))
-        tax_totals_dict = move.tax_totals if isinstance(move.tax_totals, dict) else {}
-        tax_parsed = self._hka_parse_tax_totals_for_hka(move, tax_totals_dict)
-        total_itbms = tax_parsed['total_itbms']
-        total_isc = tax_parsed['total_isc']
-        lista_items = []
-        merged_items = None
-        if move.hka_merge_same_dgi_code:
-            merged_items = self._hka_prepare_merged_items_by_dgi_code(move, product_lines)
-        if merged_items:
-            lista_items = merged_items
-            self._hka_validate_merged_items_match_books(move, lista_items, tax_parsed)
-        elif consolidate_lines:
-            lista_items = self._hka_prepare_consolidated_invoice_items(move, item_lines, tax_parsed)
-        else:
-            lista_items = [self._hka_prepare_line_item(move, line) for line in item_lines]
-            self._hka_reconcile_lista_items_itbms(move, lista_items, product_lines, total_itbms)
-        if not lista_items:
-            raise UserError(_('Cannot send to DGI: invoice has no product lines for e-factura items.'))
-        hka_total = (
-            move.currency_id.round(move.amount_total)
-            if merged_items
-            else move.currency_id.round(move.amount_untaxed + total_itbms + total_isc)
-        )
+        items_data = self._hka_prepare_lista_items(move)
+        lista_items = items_data['items']
+        total_itbms = items_data['total_itbms']
+        total_isc = items_data['total_isc']
+        hka_total = items_data['hka_total']
         tiempo_pago = '2' if move.hka_forma_pago == '01' else '1'
         plazos = (
             self._hka_prepare_lista_pago_plazo(move, hka_total)

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="dgi_items_preview_table" name="DGI Lines Preview">
+        <div class="o_l10n_pa_dgi_preview">
+            <div t-if="error" class="alert alert-danger" role="alert">
+                <p><strong>These lines cannot be sent to DGI yet</strong></p>
+                <p style="white-space: pre-line;" t-out="error"/>
+            </div>
+            <t t-else="">
+                <div class="alert alert-info" role="alert">
+                    <p>
+                        <strong>This is how the invoice lines will be sent to DGI.</strong>
+                        Save the invoice to refresh the preview after a change.
+                    </p>
+                    <p class="mb-0">
+                        <t t-if="mode == 'merged' and strategy == 'tax'">All lines with the same tax are merged into one line with quantity 1.</t>
+                        <t t-elif="mode == 'merged' and strategy == 'code_tax'">Lines with the same product DGI code and tax are merged into one line with quantity 1, whatever their unit.</t>
+                        <t t-elif="mode == 'merged'">Lines with the same product DGI code, tax and unit are merged into one line with quantity 1.</t>
+                        <t t-elif="mode == 'consolidated'">The invoice has a negative line, so the lines are grouped into one line per tax.</t>
+                        <t t-else="">Each invoice line is sent as its own line.</t>
+                        Invoice lines: <strong t-out="invoice_line_count"/> — DGI lines: <strong t-out="len(rows)"/>
+                    </p>
+                    <p t-if="rename" class="mb-0 mt-1">Type your own text on a merged line in the list below. Clear it to go back to the invoice line names. Lines that are not merged take their text from the invoice line.</p>
+                    <p t-if="merge_split" class="mb-0 mt-1">Some lines were kept apart so the tax on every line matches the invoice to the cent.</p>
+                </div>
+                <table t-if="not rename" class="table table-sm table-bordered">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Code</th>
+                            <th>Description</th>
+                            <th class="text-end">Quantity</th>
+                            <th>Unit</th>
+                            <th class="text-end">Unit Price</th>
+                            <th t-if="has_discount" class="text-end">Unit Discount</th>
+                            <th class="text-end">Net</th>
+                            <th class="text-end">ITBMS %</th>
+                            <th class="text-end">ITBMS</th>
+                            <th t-if="has_isc" class="text-end">ISC %</th>
+                            <th t-if="has_isc" class="text-end">ISC</th>
+                            <th class="text-end">Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="rows" t-as="row">
+                            <td t-out="row['number']"/>
+                            <td t-out="row['code']"/>
+                            <td style="white-space: pre-line;" t-out="row['description']"/>
+                            <td class="text-end" t-out="row['quantity']"/>
+                            <td t-out="row['uom']"/>
+                            <td class="text-end" t-out="row['price_unit']"/>
+                            <td t-if="has_discount" class="text-end" t-out="row['discount']"/>
+                            <td class="text-end" t-out="row['net']"/>
+                            <td class="text-end" t-out="row['itbms_rate']"/>
+                            <td class="text-end" t-out="row['itbms']"/>
+                            <td t-if="has_isc" class="text-end" t-out="row['isc_rate']"/>
+                            <td t-if="has_isc" class="text-end" t-out="row['isc']"/>
+                            <td class="text-end" t-out="row['total']"/>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr class="fw-bold">
+                            <td t-att-colspan="7 if has_discount else 6" class="text-end">Total</td>
+                            <td class="text-end" t-out="total_net"/>
+                            <td/>
+                            <td class="text-end" t-out="total_itbms"/>
+                            <td t-if="has_isc"/>
+                            <td t-if="has_isc" class="text-end" t-out="total_isc"/>
+                            <td class="text-end" t-out="total"/>
+                        </tr>
+                    </tfoot>
+                </table>
+            </t>
+        </div>
+    </template>
+</odoo>

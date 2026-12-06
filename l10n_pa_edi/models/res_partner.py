@@ -125,7 +125,16 @@ class ResPartner(models.Model):
         vals = dict(vals)
         vals.pop("dgi_ruc_validated", None)
         vals.pop("dgi_ruc_validation_date", None)
+        # Derived from the validation: writing "Contribuyente" directly
+        # would skip ConsultaRucDv.
+        vals.pop("dgi_tipo_cliente_fe", None)
+        vals.pop("dgi_tipo_contribuyente", None)
         return vals
+
+    @api.model
+    def default_get(self, fields_list):
+        # Only ConsultaRucDv sets the validation flags, not a context default.
+        return self._prepare_ruc_validation_vals(super().default_get(fields_list))
 
     @api.model_create_multi
     def create(self, vals_list):

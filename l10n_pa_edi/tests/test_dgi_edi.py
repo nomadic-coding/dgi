@@ -63,16 +63,20 @@ class TestL10nPaEdiFormat(L10nPaEdiTestCommon):
         self.assertEqual(action["res_model"], "dgi.anulacion.wizard")
         self.assertEqual(action["context"]["active_id"], invoice.id)
 
-    def test_request_edi_cancellation_button_is_hidden(self):
+    def test_request_edi_cancellation_button_hidden_on_dgi_journals_only(self):
+        """Other EDI formats keep their button; DGI uses Request Cancel."""
         from lxml import etree
 
-        arch = etree.fromstring(self.env.ref("l10n_pa_edi.view_move_form_dgi").arch_db)
-        hidden = arch.xpath(
-            "//xpath[contains(@expr, 'button_cancel_posted_moves')]"
-            "/attribute[@name='invisible']"
+        view = self.env["account.move"].get_view(
+            self.env.ref("account.view_move_form").id, "form"
         )
-        self.assertTrue(hidden)
-        self.assertEqual((hidden[0].text or "").strip(), "1")
+        button = etree.fromstring(view["arch"]).xpath(
+            "//button[@name='button_cancel_posted_moves']"
+        )[0]
+        self.assertEqual(
+            button.get("invisible"),
+            "not edi_show_cancel_button or use_dgi_electronic_invoicing",
+        )
 
 
 @tagged("post_install_l10n", "post_install", "-at_install")

@@ -1,27 +1,45 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <record id="view_account_invoice_filter_dgi" model="ir.ui.view">
+        <field name="name">account.invoice.select.dgi</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_account_invoice_filter" />
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='late']" position="after">
+                <filter name="dgi_not_sent" string="Not Sent to DGI"
+                        domain="[('state', '=', 'posted'), ('dgi_sent', '=', False),
+                                 ('move_type', 'in', ('out_invoice', 'out_refund')),
+                                 ('journal_id.use_dgi_electronic_invoicing', '=', True)]" />
+            </xpath>
+        </field>
+    </record>
+
     <record id="view_move_form_dgi" model="ir.ui.view">
         <field name="name">account.move.form.dgi</field>
         <field name="model">account.move</field>
         <field name="inherit_id" ref="account.view_move_form" />
         <field name="priority">20</field>
         <field name="arch" type="xml">
-            <!-- Make form readonly when canceled in DGI -->
-            <xpath expr="//form" position="attributes">
-                <attribute name="readonly">dgi_status == 'anulado'</attribute>
-            </xpath>
-
             <xpath expr="//form/header" position="inside">
+                <field name="dgi_manual_send_pending" invisible="1" />
+                <field name="use_dgi_electronic_invoicing" invisible="1" />
+                <button name="action_send_to_dgi" string="Send to DGI" type="object"
+                        class="btn-primary" invisible="not dgi_manual_send_pending"
+                        groups="account.group_account_invoice"
+                        help="Send this invoice to DGI now" />
                 <button name="action_download_efactura" string="Download E-Factura (PDF)" type="object"
                         class="btn-secondary" invisible="dgi_status != 'procesado'"
+                        groups="account.group_account_invoice"
                         help="Download the electronic invoice PDF from DGI" />
                 <button name="action_download_efactura_xml" string="Download XML" type="object" class="btn-secondary"
+                        groups="account.group_account_invoice"
                         invisible="dgi_status != 'procesado'" help="Download the electronic invoice XML from DGI" />
             </xpath>
 
-            <!-- Use standard Request Cancel; HKA motivo is collected there. -->
+            <!-- DGI journals use the standard Request Cancel, where the HKA
+                 motivo is collected. Other EDI formats keep their button. -->
             <xpath expr="//button[@name='button_cancel_posted_moves']" position="attributes">
-                <attribute name="invisible">1</attribute>
+                <attribute name="invisible">not edi_show_cancel_button or use_dgi_electronic_invoicing</attribute>
             </xpath>
 
             <!-- Hide credit note button when invoice is sent to DGI -->
@@ -57,7 +75,7 @@
             <!-- Add DGI tab -->
             <xpath expr="//notebook" position="inside">
                 <page string="Electronic Invoice (DGI)" name="dgi_electronic"
-                      invisible="move_type not in ('out_invoice', 'out_refund')">
+                      invisible="move_type not in ('out_invoice', 'out_refund') or not use_dgi_electronic_invoicing">
 
                     <group string="Document Settings">
                         <group>
@@ -102,6 +120,9 @@
                                    required="hka_is_sale_document"
                                    readonly="dgi_sent" />
                             <field name="hka_merge_same_dgi_code" readonly="dgi_sent" />
+                            <field name="hka_merge_strategy" readonly="dgi_sent"
+                                   invisible="not hka_merge_same_dgi_code"
+                                   required="hka_merge_same_dgi_code" />
                         </group>
                         <group>
                             <field name="hka_tipo_sucursal" readonly="dgi_sent" />
@@ -149,15 +170,46 @@
                         <p>This document was canceled (anulado) in DGI Panama and cannot be modified.</p>
                     </div>
 
-                    <div class="alert alert-info" role="alert" invisible="dgi_sent or state != 'posted'">
+                    <div class="alert alert-info" role="alert"
+                         invisible="dgi_sent or state != 'posted' or dgi_manual_send_pending or dgi_error_message">
                         <p><strong>Ready to Send</strong></p>
                         <p>This invoice is queued for DGI. Use Process now or wait for the electronic invoicing cron.</p>
                     </div>
 
-                    <div class="alert alert-warning" role="alert" invisible="state == 'posted'">
+                    <div class="alert alert-info" role="alert" invisible="not dgi_manual_send_pending">
+                        <p><strong>Not Sent to DGI Yet</strong></p>
+                        <p>This company sends invoices to DGI manually. Click Send to DGI to send this invoice.</p>
+                    </div>
+
+                    <div class="alert alert-warning" role="alert" invisible="state != 'draft'">
                         <p><strong>Invoice Not Posted</strong></p>
                         <p>Post the invoice before sending it to DGI.</p>
                     </div>
+                </page>
+                <page string="DGI Lines" name="dgi_lines_preview"
+                      invisible="not dgi_items_preview">
+                    <group>
+                        <field name="hka_rename_merged_lines" readonly="dgi_sent" />
+                    </group>
+                    <field name="dgi_items_preview" nolabel="1" readonly="1" />
+                    <field name="dgi_line_ids" nolabel="1"
+                           invisible="not hka_rename_merged_lines" readonly="dgi_sent">
+                        <list editable="bottom" create="0" delete="0" no_open="1"
+                              decoration-muted="not is_merged">
+                            <field name="is_merged" column_invisible="1" />
+                            <field name="is_renamed" column_invisible="1" />
+                            <field name="sequence" string="#" readonly="1" />
+                            <field name="text" widget="text" readonly="not is_merged"
+                                   decoration-bf="is_renamed" />
+                            <field name="quantity" />
+                            <field name="uom" />
+                            <field name="currency_id" column_invisible="1" />
+                            <field name="amount_net" sum="Net" />
+                            <field name="itbms_rate" />
+                            <field name="amount_itbms" sum="ITBMS" />
+                            <field name="amount_total" sum="Total" />
+                        </list>
+                    </field>
                 </page>
             </xpath>
         </field>
@@ -170,7 +222,7 @@
         <field name="inherit_id" ref="account.view_invoice_tree" />
         <field name="arch" type="xml">
             <xpath expr="//field[@name='status_in_payment']" position="after">
-                <field name="dgi_status" string="DGI Status" widget="badge"
+                <field name="dgi_status" string="DGI Status" widget="badge" optional="show"
                        decoration-success="dgi_status == 'procesado'" decoration-danger="dgi_status == 'rechazado'"
                        decoration-warning="dgi_status and dgi_status not in ['procesado', 'rechazado', 'anulado']"
                        decoration-muted="dgi_status == 'anulado'" />

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     "name": "Panama - Electronic Invoicing",
-    "version": "18.0.1.3.0",
+    "version": "18.0.1.6.0",
     "category": "Accounting/Localizations/EDI",
     "summary": "Panama Electronic Invoicing with HKA API",
     "description": """
@@ -50,6 +50,7 @@ API Documentation: https://felwiki.thefactoryhka.com.pa/
         "views/account_tax_views.xml",
         "views/account_move_views.xml",
         "views/dgi_anulacion_wizard_views.xml",
+        "views/dgi_items_preview_templates.xml",
         "views/hka_api_log_views.xml",
     ],
     "external_dependencies": {

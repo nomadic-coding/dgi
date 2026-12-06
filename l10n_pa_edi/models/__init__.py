@@ -6,6 +6,7 @@ from . import (
     account_journal,
     account_move,
     account_move_dgi,
+    account_move_dgi_line,
     account_move_send,
     account_tax,
     account_tax_isc,

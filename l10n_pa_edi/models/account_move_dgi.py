@@ -1,9 +1,17 @@
 # -*- coding: utf-8 -*-
 
 import base64
+import logging
 
-from odoo import _, fields, models
+import psycopg2
+
+from odoo import _, api, fields, models
 from odoo.exceptions import UserError
+from odoo.tools.misc import formatLang
+
+from odoo.addons.l10n_pa_edi.models.dgi_payload import HKA_ITBMS_RATES
+
+_logger = logging.getLogger(__name__)
 
 
 class AccountMoveDgi(models.Model):
@@ -83,18 +91,229 @@ class AccountMoveDgi(models.Model):
         return result
 
     def action_send_to_dgi(self):
-        """Process the HKA EDI document now (manual trigger / tests)."""
+        """Send the queued HKA EDI document now (Send to DGI button)."""
         self.ensure_one()
         if self.state != "posted":
             raise UserError(_("Only posted invoices can be sent to DGI"))
         if self.dgi_sent:
             raise UserError(_("This document has already been sent to DGI"))
-        if not self._l10n_pa_hka_edi_documents().filtered(lambda doc: doc.state == "to_send"):
+        documents = self._l10n_pa_hka_edi_documents().filtered(
+            lambda doc: doc.state == "to_send"
+        )
+        if not documents:
             raise UserError(
                 _("DGI Electronic Invoicing is not enabled for this journal")
             )
+        # The user asked for the send: from here on the document behaves like
+        # any queued one, so a failed attempt can use the standard Retry.
+        held = documents.filtered("dgi_manual_send")
+        if held:
+            # Fail fast on a double click instead of queueing behind the first
+            # request for the whole HKA call.
+            try:
+                with self.env.cr.savepoint(flush=False):
+                    self.env.cr.execute(
+                        "SELECT id FROM account_edi_document WHERE id IN %s "
+                        "FOR UPDATE NOWAIT",
+                        [tuple(held.ids)],
+                    )
+            except psycopg2.errors.LockNotAvailable:
+                raise UserError(
+                    _("This document is being sent by another process already.")
+                ) from None
+            held.sudo().dgi_manual_send = False
         self.action_process_edi_web_services(with_commit=False)
         return True
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        moves = super().create(vals_list)
+        moves._dgi_sync_lines()
+        return moves
+
+    # Changes that can alter the DGI lines of an invoice.
+    _DGI_LINES_SOURCE_FIELDS = frozenset({
+        "invoice_line_ids",
+        "line_ids",
+        "partner_id",
+        "currency_id",
+        "journal_id",
+        "fiscal_position_id",
+        "hka_rename_merged_lines",
+        "hka_merge_same_dgi_code",
+        "hka_merge_strategy",
+    })
+
+    def write(self, vals):
+        res = super().write(vals)
+        if self._DGI_LINES_SOURCE_FIELDS & set(vals):
+            self._dgi_sync_lines()
+        return res
+
+    def _dgi_line_values(self):
+        """Values of the DGI lines of this invoice, without custom texts."""
+        self.ensure_one()
+        data = self.env["l10n.pa.edi.payload"].with_context(
+            dgi_default_texts=True
+        )._hka_prepare_lista_items(self)
+        rows = []
+        for sequence, (item, key) in enumerate(
+            zip(data["items"], data["item_keys"]), start=1
+        ):
+            rate = HKA_ITBMS_RATES.get(item.get("tasaITBMS") or "00", 0.0)
+            rows.append({
+                "sequence": sequence,
+                "group_key": key or False,
+                "is_merged": bool(key),
+                "default_text": (item.get("descripcion") or "").replace(
+                    "\u2028", "\n"
+                ),
+                "quantity": item.get("cantidad") or "",
+                "uom": item.get("unidadMedida") or "",
+                "amount_net": float(item.get("precioItem") or 0.0),
+                "itbms_rate": "%g%%" % (rate * 100.0),
+                "amount_itbms": float(item.get("valorITBMS") or 0.0),
+                "amount_total": float(item.get("valorTotal") or 0.0),
+            })
+        return rows
+
+    def _dgi_sync_lines(self):
+        """Rebuild the editable DGI lines of invoices that rename merged lines.
+
+        Runs when such an invoice is saved. A custom text is carried over to
+        the row with the same merge group; texts of groups that no longer
+        exist are dropped. Invoices with the option off are left alone, so
+        texts typed earlier come back if it is switched on again.
+        """
+        # Derived rows: whoever may save the invoice gets them rebuilt.
+        Line = self.env["account.move.dgi.line"].sudo()
+        for move in self:
+            if not (
+                move.hka_rename_merged_lines
+                and move.move_type in ("out_invoice", "out_refund")
+                and move.journal_id.use_dgi_electronic_invoicing
+                and move.state != "cancel"
+                and not move.dgi_sent
+            ):
+                continue
+            try:
+                rows = move._dgi_line_values()
+            except UserError:
+                # The preview shows why; keep the texts until it builds again.
+                continue
+            except psycopg2.Error:
+                # Never hide a database error: the transaction is unusable.
+                raise
+            except Exception:  # pylint: disable=broad-except
+                _logger.warning(
+                    "DGI lines could not be built for move %s", move.id, exc_info=True
+                )
+                continue
+            existing = move.sudo().dgi_line_ids.sorted("sequence")
+            custom = {
+                line.group_key: line.custom_text
+                for line in existing
+                if line.group_key and line.custom_text
+            }
+            for row in rows:
+                row["custom_text"] = custom.get(row["group_key"]) or False
+            keys = list(rows[0]) if rows else []
+            current = [{key: line[key] for key in keys} for line in existing]
+            if rows == current:
+                continue
+            existing.unlink()
+            Line.create([dict(row, move_id=move.id) for row in rows])
+
+    def _dgi_items_preview_values(self):
+        """Rendering values for the DGI lines preview of one saved invoice."""
+        self.ensure_one()
+        currency = self.currency_id
+
+        def money(amount):
+            return formatLang(self.env, amount, currency_obj=currency)
+
+        try:
+            data = self.env["l10n.pa.edi.payload"]._hka_prepare_lista_items(self)
+        except UserError as err:
+            return {"error": str(err)}
+        except Exception:  # pylint: disable=broad-except
+            # Display only: a draft with half-entered data must still open.
+            _logger.warning(
+                "DGI lines preview failed for move %s", self.id, exc_info=True
+            )
+            return {"error": _("The DGI lines cannot be built for this invoice yet.")}
+
+        rows = []
+        totals = {"net": 0.0, "itbms": 0.0, "isc": 0.0, "total": 0.0}
+        for number, item in enumerate(data["items"], start=1):
+            net = float(item.get("precioItem") or 0.0)
+            itbms = float(item.get("valorITBMS") or 0.0)
+            isc = float(item.get("valorISC") or 0.0)
+            total = float(item.get("valorTotal") or 0.0)
+            discount = float(item.get("precioUnitarioDescuento") or 0.0)
+            totals["net"] += net
+            totals["itbms"] += itbms
+            totals["isc"] += isc
+            totals["total"] += total
+            rate = HKA_ITBMS_RATES.get(item.get("tasaITBMS") or "00", 0.0)
+            rows.append({
+                "number": number,
+                "code": item.get("codigo") or "",
+                # HKA joins merged names with U+2028; show one name per row.
+                "description": (item.get("descripcion") or "").replace(
+                    "\u2028", "\n"
+                ),
+                "quantity": item.get("cantidad") or "",
+                "uom": item.get("unidadMedida") or "",
+                "price_unit": money(float(item.get("precioUnitario") or 0.0)),
+                "discount": money(discount) if discount else "",
+                "net": money(net),
+                "itbms_rate": "%g%%" % (rate * 100.0),
+                "itbms": money(itbms),
+                "isc_rate": item.get("tasaISC") or "",
+                "isc": money(isc) if item.get("valorISC") else "",
+                "total": money(total),
+            })
+        return {
+            "error": False,
+            "mode": data["mode"],
+            "strategy": data["strategy"],
+            "merge_split": data["merge_split"],
+            "rename": self.hka_rename_merged_lines,
+            "invoice_line_count": data["invoice_line_count"],
+            "rows": rows,
+            "has_discount": any(row["discount"] for row in rows),
+            "has_isc": any(row["isc"] for row in rows),
+            "total_net": money(totals["net"]),
+            "total_itbms": money(totals["itbms"]),
+            "total_isc": money(totals["isc"]),
+            "total": money(totals["total"]),
+        }
+
+    def _compute_dgi_items_preview(self):
+        """HTML table of the e-factura lines as they will be sent to DGI.
+
+        Built from the saved invoice with the same code that builds the HKA
+        payload, so unsaved edits show up after saving. Empty when nothing
+        will be sent: other journals, already sent, or no product line yet.
+        """
+        for move in self:
+            saved = move._origin
+            if (
+                not saved
+                or saved.move_type not in ("out_invoice", "out_refund")
+                or not saved.journal_id.use_dgi_electronic_invoicing
+                or saved.dgi_sent
+                or not saved.invoice_line_ids.filtered(
+                    lambda line: line.display_type == "product"
+                )
+            ):
+                move.dgi_items_preview = False
+                continue
+            move.dgi_items_preview = self.env["ir.qweb"]._render(
+                "l10n_pa_edi.dgi_items_preview_table",
+                saved._dgi_items_preview_values(),
+            )
 
     def _need_cancel_request(self):
         """Block direct cancel of a procesado e-factura; allow it after DGI anulación."""
@@ -159,14 +378,43 @@ class AccountMoveDgi(models.Model):
                 raise UserError(
                     _(
                         "Cannot cancel: Invoice %s is processed in DGI. "
-                        "Use Cancel Invoice in DGI first."
+                        "Use Request Cancel on the invoice first."
                     )
                     % move.display_name
                 )
         return super().button_force_cancel()
 
+    def _dgi_check_not_held_by_hka(self):
+        """Refuse to take back an invoice HKA holds, or may hold, while Odoo
+        has no CUFE for it: an Enviar was accepted but its transaction was
+        lost, or the reply never arrived. Sending again settles it."""
+        Log = self.env["hka.api.log"]
+        for move in self:
+            if (
+                move.dgi_cufe
+                or not move.name
+                or move.name == "/"
+                or move.move_type not in ("out_invoice", "out_refund")
+                or not move.journal_id.use_dgi_electronic_invoicing
+            ):
+                continue
+            log = Log._enviar_outcome_unknown(
+                move.company_id, Log._document_key_from_move(move)
+            )
+            if log:
+                raise UserError(
+                    _(
+                        "Invoice %(invoice)s may already be registered in DGI: "
+                        "HKA API log #%(log)s shows a send that was accepted "
+                        "or got no answer. Send it to DGI again first; Odoo "
+                        "then takes over the result from HKA."
+                    )
+                    % {"invoice": move.display_name, "log": log.id}
+                )
+
     def button_draft(self):
         """Block reset to draft after DGI anulación, except the EDI cancel postprocess."""
+        self._dgi_check_not_held_by_hka()
         for move in self:
             if not move._is_dgi_anulado():
                 continue
@@ -182,12 +430,13 @@ class AccountMoveDgi(models.Model):
 
     def button_cancel(self):
         """Block cancel of a live DGI invoice; allow Odoo cancel after DGI anulación."""
+        self._dgi_check_not_held_by_hka()
         for move in self:
             if move.dgi_sent and move._dgi_status_is("procesado"):
                 raise UserError(
                     _(
                         "Cannot cancel: Invoice %s is processed in DGI. "
-                        "Use Cancel Invoice in DGI first."
+                        "Use Request Cancel on the invoice first."
                     )
                     % move.display_name
                 )
@@ -275,7 +524,29 @@ class AccountMoveDgi(models.Model):
         for move in self.filtered(lambda move: move._dgi_requires_product_line_taxes()):
             move._check_dgi_product_line_taxes()
             move._check_dgi_credit_payment()
-        return super()._post(soft=soft)
+        posted = super()._post(soft=soft)
+        posted._dgi_apply_send_mode()
+        return posted
+
+    def _dgi_apply_send_mode(self):
+        """Stamp the company send mode on the HKA documents queued by this post.
+
+        The mode is stored per document, so switching the company setting later
+        neither holds nor releases invoices that are already confirmed.
+        """
+        held = released = self.env["account.edi.document"]
+        for move in self:
+            documents = move._l10n_pa_hka_edi_documents().filtered(
+                lambda doc: doc.state == "to_send"
+            )
+            # A re-posted invoice that already has a CUFE is not sent again; it
+            # only needs the EDI run to mark its document as sent.
+            if move.company_id.dgi_send_mode == "manual" and not move.dgi_cufe:
+                held |= documents
+            else:
+                released |= documents
+        held.filtered(lambda doc: not doc.dgi_manual_send).sudo().dgi_manual_send = True
+        released.filtered("dgi_manual_send").sudo().dgi_manual_send = False
 
     def _set_next_sequence(self):
         """Override to use DGI sequence for electronic invoices."""

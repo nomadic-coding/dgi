@@ -73,6 +73,14 @@ HKA_TIPO_OPERACION_BY_DOCUMENT = {
 HKA_TIPO_VENTA_DOCUMENTS = frozenset({"01", "03", "08", "09", "10"})
 HKA_CONTINGENCY_EMISSION = frozenset({"02"})
 HKA_POSTERIOR_EMISSION = frozenset({"03", "04"})
+# How invoice lines are grouped when line merging is on.
+HKA_MERGE_STRATEGY_SELECTION = [
+    ("code_tax_unit", "Same product DGI code, same tax and same unit"),
+    ("code_tax", "Same product DGI code and same tax, any unit"),
+    ("tax", "Everything with the same tax, any product or unit"),
+    ("none", "No merge, except invoices with negative lines"),
+]
+HKA_MERGE_STRATEGY_DEFAULT = "code_tax_unit"
 HKA_DGI_TAB_FIELDS = frozenset({
     "hka_tipo_emision",
     "hka_fecha_inicio_contingencia",
@@ -86,6 +94,9 @@ HKA_DGI_TAB_FIELDS = frozenset({
     "hka_desc_forma_pago",
     "hka_tipo_venta",
     "hka_merge_same_dgi_code",
+    "hka_merge_strategy",
+    "hka_rename_merged_lines",
+    "dgi_line_ids",
     "hka_tipo_sucursal",
     "hka_formato_cafe",
     "hka_entrega_cafe",

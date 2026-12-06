@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-09-05 20:00+0000\n"
-"PO-Revision-Date: 2026-09-05 20:00+0000\n"
+"PO-Revision-Date: 2026-12-05 00:00+0000\n"
 "Last-Translator: STARK LABS\n"
 "Language-Team: Spanish\n"
 "Language: es\n"
@@ -17,92 +17,556 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #. module: l10n_pa_edi
-#: model:ir.actions.act_window,name:l10n_pa_edi.action_hka_api_log
-#: model:ir.ui.menu,name:l10n_pa_edi.menu_hka_api_log
-msgid "HKA API Logs"
-msgstr "Registros API HKA"
+#: model:ir.model.fields.selection,name:l10n_pa_edi.selection__account_tax__hka_tax_code__00
+msgid "00 - 0% (Exento)"
+msgstr "00 - 0% (Exento)"
 
 #. module: l10n_pa_edi
-#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_move_form_dgi
-msgid "Send to DGI"
-msgstr "Enviar a DGI"
+#: model:ir.model.fields.selection,name:l10n_pa_edi.selection__res_partner__dgi_tipo_cliente_fe__01
+msgid "01 - Contribuyente (Taxpayer)"
+msgstr "01 - Contribuyente"
 
 #. module: l10n_pa_edi
-#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_partner_form_dgi
-msgid "Validate RUC"
-msgstr "Validar RUC"
+#: model:ir.model.fields.selection,name:l10n_pa_edi.selection__account_move__hka_forma_pago__01 model:ir.model.fields.selection,name:l10n_pa_edi.selection__res_company__hka_forma_pago__01
+msgid "01 - Crédito (Credit)"
+msgstr "01 - Crédito"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields.selection,name:l10n_pa_edi.selection__account_move__hka_tipo_documento__01
+msgid "01 - Internal Bill"
+msgstr "01 - Factura de operación interna"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields.selection,name:l10n_pa_edi.selection__res_partner__dgi_tipo_identificacion_extranjero__01
+msgid "01 - Pasaporte (Passport)"
+msgstr "01 - Pasaporte"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields.selection,name:l10n_pa_edi.selection__account_move__hka_tipo_emision__01
+msgid "01 - Prior Authorization, Normal"
+msgstr "01 - Autorización de uso previa, operación normal"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields.selection,name:l10n_pa_edi.selection__account_move__hka_naturaleza_operacion__01
+msgid "01 - Sale"
+msgstr "01 - Venta"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields.selection,name:l10n_pa_edi.selection__res_partner__dgi_tipo_cliente_fe__02
+msgid "02 - Consumidor Final (Final Consumer)"
+msgstr "02 - Consumidor final"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields.selection,name:l10n_pa_edi.selection__account_move__hka_forma_pago__02 model:ir.model.fields.selection,name:l10n_pa_edi.selection__res_company__hka_forma_pago__02
+msgid "02 - Efectivo (Cash)"
+msgstr "02 - Efectivo"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields.selection,name:l10n_pa_edi.selection__account_move__hka_naturaleza_operacion__02
+msgid "02 - Export"
+msgstr "02 - Exportación"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields.selection,name:l10n_pa_edi.selection__account_move__hka_tipo_documento__02
+msgid "02 - Import Bill"
+msgstr "02 - Factura de importación"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields.selection,name:l10n_pa_edi.selection__res_partner__dgi_tipo_identificacion_extranjero__02
+msgid "02 - Número Tributario (Tax Number)"
+msgstr "02 - Número tributario"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields.selection,name:l10n_pa_edi.selection__account_move__hka_tipo_emision__02
+msgid "02 - Prior Authorization, Contingency"
+msgstr "02 - Autorización de uso previa, operación en contingencia"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields.selection,name:l10n_pa_edi.selection__account_move__hka_tipo_documento__03
+msgid "03 - Export Bill"
+msgstr "03 - Factura de exportación"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields.selection,name:l10n_pa_edi.selection__res_partner__dgi_tipo_cliente_fe__03
+msgid "03 - Gobierno (Government)"
+msgstr "03 - Gobierno"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields.selection,name:l10n_pa_edi.selection__account_move__hka_naturaleza_operacion__03
+msgid "03 - Re-export"
+msgstr "03 - Reexportación"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields.selection,name:l10n_pa_edi.selection__account_move__hka_forma_pago__03 model:ir.model.fields.selection,name:l10n_pa_edi.selection__res_company__hka_forma_pago__03
+msgid "03 - Tarjeta Crédito (Credit Card)"
+msgstr "03 - Tarjeta de crédito"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields.selection,name:l10n_pa_edi.selection__account_move__hka_tipo_documento__04
+msgid "04 - Credit Note (E-bill)"
+msgstr "04 - Nota de crédito referente a una FE"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields.selection,name:l10n_pa_edi.selection__res_partner__dgi_tipo_cliente_fe__04
+msgid "04 - Extranjero (Foreign)"
+msgstr "04 - Extranjero"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields.selection,name:l10n_pa_edi.selection__account_move__hka_naturaleza_operacion__04
+msgid "04 - Foreign Source Sale"
+msgstr "04 - Venta de fuente extranjera"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields.selection,name:l10n_pa_edi.selection__account_tax__hka_tax_code__04
+msgid "04 - ISC"
+msgstr "04 - ISC"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields.selection,name:l10n_pa_edi.selection__account_move__hka_forma_pago__04 model:ir.model.fields.selection,name:l10n_pa_edi.selection__res_company__hka_forma_pago__04
+msgid "04 - Tarjeta Débito (Debit Card)"
+msgstr "04 - Tarjeta de débito"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields.selection,name:l10n_pa_edi.selection__account_move__hka_forma_pago__05 model:ir.model.fields.selection,name:l10n_pa_edi.selection__res_company__hka_forma_pago__05
+msgid "05 - Tarjeta Fidelización (Loyalty Card)"
+msgstr "05 - Tarjeta de fidelización"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields.selection,name:l10n_pa_edi.selection__account_move__hka_tipo_documento__06
+msgid "06 - Generic Credit Note"
+msgstr "06 - Nota de crédito genérica"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields.selection,name:l10n_pa_edi.selection__account_move__hka_forma_pago__06 model:ir.model.fields.selection,name:l10n_pa_edi.selection__res_company__hka_forma_pago__06
+msgid "06 - Vale (Voucher)"
+msgstr "06 - Vale"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields.selection,name:l10n_pa_edi.selection__account_move__hka_forma_pago__07 model:ir.model.fields.selection,name:l10n_pa_edi.selection__res_company__hka_forma_pago__07
+msgid "07 - Tarjeta de Regalo (Gift Card)"
+msgstr "07 - Tarjeta de regalo"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields.selection,name:l10n_pa_edi.selection__account_move__hka_tipo_documento__08
+msgid "08 - Free Zone Bill"
+msgstr "08 - Factura de zona franca"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields.selection,name:l10n_pa_edi.selection__account_move__hka_forma_pago__08 model:ir.model.fields.selection,name:l10n_pa_edi.selection__res_company__hka_forma_pago__08
+msgid "08 - Transf/Depósito cta. Bancaria (Bank Transfer/Deposit)"
+msgstr "08 - Transferencia/Depósito a cuenta bancaria"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields.selection,name:l10n_pa_edi.selection__account_move__hka_forma_pago__09 model:ir.model.fields.selection,name:l10n_pa_edi.selection__res_company__hka_forma_pago__09
+msgid "09 - Cheque (Check)"
+msgstr "09 - Cheque"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields.selection,name:l10n_pa_edi.selection__account_move__hka_tipo_documento__09
+msgid "09 - Reimbursement"
+msgstr "09 - Reembolso"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields.selection,name:l10n_pa_edi.selection__account_move__hka_tipo_venta__1
+msgid "1 - Business Sale"
+msgstr "1 - Venta del giro del negocio"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields.selection,name:l10n_pa_edi.selection__account_move__hka_tipo_operacion__1
+msgid "1 - Exit/Sale"
+msgstr "1 - Salida o venta"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields.selection,name:l10n_pa_edi.selection__res_partner__dgi_tipo_contribuyente__1
+msgid "1 - Natural (Individual)"
+msgstr "1 - Natural"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields.selection,name:l10n_pa_edi.selection__res_partner__dgi_tipo_ruc__01
+msgid "1 - Natural Person"
+msgstr "1 - Persona natural"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields.selection,name:l10n_pa_edi.selection__account_move__hka_entrega_cafe__1 model:ir.model.fields.selection,name:l10n_pa_edi.selection__account_move__hka_formato_cafe__1
+msgid "1 - No CAFE"
+msgstr "1 - Sin generación de CAFE"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields.selection,name:l10n_pa_edi.selection__account_move__hka_envio_contenedor__1
+msgid "1 - Normal"
+msgstr "1 - Normal"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields.selection,name:l10n_pa_edi.selection__account_move__hka_destino_operacion__1
+msgid "1 - Panama"
+msgstr "1 - Panamá"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields.selection,name:l10n_pa_edi.selection__account_move__hka_tipo_sucursal__1
+msgid "1 - Retail"
+msgstr "1 - Local comercial (retail)"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields.selection,name:l10n_pa_edi.selection__account_move__hka_proceso_generacion__1
+msgid "1 - Taxpayer System"
+msgstr "1 - Generación por sistema del contribuyente"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields.selection,name:l10n_pa_edi.selection__account_move__hka_tipo_documento__10
+msgid "10 - Foreign Operation Bill"
+msgstr "10 - Factura de operación extranjera"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields.selection,name:l10n_pa_edi.selection__account_move__hka_naturaleza_operacion__10
+msgid "10 - Transfer"
+msgstr "10 - Transferencia"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields.selection,name:l10n_pa_edi.selection__account_move__hka_naturaleza_operacion__11
+msgid "11 - Return"
+msgstr "11 - Devolución"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields.selection,name:l10n_pa_edi.selection__account_move__hka_naturaleza_operacion__12
+msgid "12 - Consignment"
+msgstr "12 - Consignación"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields.selection,name:l10n_pa_edi.selection__account_move__hka_naturaleza_operacion__13
+msgid "13 - Remittance"
+msgstr "13 - Remesa"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields.selection,name:l10n_pa_edi.selection__account_move__hka_naturaleza_operacion__14
+msgid "14 - Free Delivery"
+msgstr "14 - Entrega gratuita"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields.selection,name:l10n_pa_edi.selection__account_move__hka_tipo_sucursal__2
+msgid "2 - Business to Business"
+msgstr "2 - Entre empresas (B2B)"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields.selection,name:l10n_pa_edi.selection__account_move__hka_tipo_operacion__2
+msgid "2 - Entry/Purchase"
+msgstr "2 - Entrada o compra"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields.selection,name:l10n_pa_edi.selection__account_move__hka_tipo_venta__2
+msgid "2 - Fixed Asset Sale"
+msgstr "2 - Venta de activo fijo"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields.selection,name:l10n_pa_edi.selection__account_move__hka_destino_operacion__2
+msgid "2 - Foreign"
+msgstr "2 - Extranjero"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields.selection,name:l10n_pa_edi.selection__res_partner__dgi_tipo_ruc__02
+msgid "2 - Juridical Person"
+msgstr "2 - Persona jurídica"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields.selection,name:l10n_pa_edi.selection__res_partner__dgi_tipo_contribuyente__2
+msgid "2 - Jurídico (Legal Entity)"
+msgstr "2 - Jurídico"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields.selection,name:l10n_pa_edi.selection__account_move__hka_entrega_cafe__2
+msgid "2 - Paper"
+msgstr "2 - Papel"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields.selection,name:l10n_pa_edi.selection__account_move__hka_envio_contenedor__2
+msgid "2 - Receiver Exempts"
+msgstr "2 - El receptor exceptúa al emisor de la entrega del CAFE"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields.selection,name:l10n_pa_edi.selection__account_move__hka_formato_cafe__2
+msgid "2 - Ticket"
+msgstr "2 - Cinta de papel (ticket)"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields.selection,name:l10n_pa_edi.selection__account_move__hka_naturaleza_operacion__20
+msgid "20 - Purchase"
+msgstr "20 - Compra"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields.selection,name:l10n_pa_edi.selection__account_move__hka_naturaleza_operacion__21
+msgid "21 - Import"
+msgstr "21 - Importación"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields.selection,name:l10n_pa_edi.selection__account_move__hka_formato_cafe__3
+msgid "3 - 8½x11 Paper"
+msgstr "3 - Papel 8½x11"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields.selection,name:l10n_pa_edi.selection__account_move__hka_entrega_cafe__3
+msgid "3 - Electronic"
+msgstr "3 - Electrónico"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields.selection,name:l10n_pa_edi.selection__res_partner__dgi_tipo_ruc__03
+msgid "3 - Government Entity"
+msgstr "3 - Entidad gubernamental"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields.selection,name:l10n_pa_edi.selection__account_move__hka_tipo_venta__3
+msgid "3 - Real Estate Sale"
+msgstr "3 - Venta de bienes raíces"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields.selection,name:l10n_pa_edi.selection__res_partner__dgi_tipo_ruc__04
+msgid "4 - Foreign Entity"
+msgstr "4 - Entidad extranjera"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields.selection,name:l10n_pa_edi.selection__account_move__hka_tipo_venta__4
+msgid "4 - Service"
+msgstr "4 - Prestación de servicio"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields.selection,name:l10n_pa_edi.selection__account_move__hka_forma_pago__99 model:ir.model.fields.selection,name:l10n_pa_edi.selection__res_company__hka_forma_pago__99 model:ir.model.fields.selection,name:l10n_pa_edi.selection__res_partner__dgi_tipo_identificacion_extranjero__99
+msgid "99 - Otro (Other)"
+msgstr "99 - Otro"
 
 #. module: l10n_pa_edi
 #: model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_dgi_anulacion_wizard_form
-msgid "Cancel Invoice in DGI"
-msgstr "Anular factura en DGI"
+msgid "<small>Minimum 20 characters, maximum 500 characters</small>"
+msgstr "<small>Mínimo 20 caracteres, máximo 500 caracteres</small>"
 
 #. module: l10n_pa_edi
-#: model:ir.model.fields,field_description:l10n_pa_edi.field_res_partner__dgi_ruc_validated
-msgid "RUC Validated"
-msgstr "RUC validado"
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_move_form_dgi
+msgid "<strong>Canceled in DGI</strong>"
+msgstr "<strong>Anulada en DGI</strong>"
 
 #. module: l10n_pa_edi
-#: model:ir.model.fields,field_description:l10n_pa_edi.field_account_move__dgi_sent
-msgid "Sent to DGI"
-msgstr "Enviado a DGI"
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_partner_form_dgi
+msgid "<strong>Foreign Customer</strong>"
+msgstr "<strong>Cliente extranjero</strong>"
 
 #. module: l10n_pa_edi
-#: model:ir.model.fields,field_description:l10n_pa_edi.field_account_move__dgi_cufe
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_move_form_dgi
+msgid "<strong>Invoice Not Posted</strong>"
+msgstr "<strong>Factura no publicada</strong>"
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_move_form_dgi
+msgid "<strong>Not Sent to DGI Yet</strong>"
+msgstr "<strong>Aún no enviada a DGI</strong>"
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_partner_form_dgi
+msgid "<strong>RUC Validation Required</strong>"
+msgstr "<strong>Se requiere validar el RUC</strong>"
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_move_form_dgi
+msgid "<strong>Ready to Send</strong>"
+msgstr "<strong>Lista para enviar</strong>"
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.dgi_items_preview_table
+msgid "<strong>These lines cannot be sent to DGI yet</strong>"
+msgstr "<strong>Estas líneas aún no se pueden enviar a DGI</strong>"
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.dgi_items_preview_table
+msgid ""
+"<strong>This is how the invoice lines will be sent to DGI.</strong>\n"
+"                        Save the invoice to refresh the preview after a change."
+msgstr "<strong>Así se enviarán las líneas de la factura a DGI.</strong> Guarde la factura para actualizar la vista previa después de un cambio."
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_move_form_dgi
+msgid "<strong>✓ Document Sent Successfully</strong>"
+msgstr "<strong>✓ Documento enviado correctamente</strong>"
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_partner_form_dgi
+msgid "<strong>✓ RUC Validated</strong>"
+msgstr "<strong>✓ RUC validado</strong>"
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/account_edi_format.py:0
+msgid "A cancellation reason between 20 and 500 characters is required to cancel this invoice in DGI."
+msgstr "Se requiere un motivo de anulación de entre 20 y 500 caracteres para anular esta factura en DGI."
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_account_bank_statement_line__hka_api_log_count model:ir.model.fields,field_description:l10n_pa_edi.field_account_move__hka_api_log_count
+msgid "API Log Count"
+msgstr "Cantidad de registros API"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_hka_api_log__api_method model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_hka_api_log_search
+msgid "API Method"
+msgstr "Método API"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_res_company__hka_timeout model:ir.model.fields,field_description:l10n_pa_edi.field_res_config_settings__hka_timeout
+msgid "API Timeout (seconds)"
+msgstr "Tiempo de espera de la API (segundos)"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,help:l10n_pa_edi.field_hka_api_log__duration_ms
+msgid "API call duration in milliseconds"
+msgstr "Duración de la llamada API en milisegundos"
+
+#. module: l10n_pa_edi
+#: model:ir.model,name:l10n_pa_edi.model_account_move_reversal
+msgid "Account Move Reversal"
+msgstr "Reversión de asiento contable"
+
+#. module: l10n_pa_edi
+#: model:ir.model,name:l10n_pa_edi.model_account_move_send
+msgid "Account Move Send"
+msgstr "Envío de asiento contable"
+
+#. module: l10n_pa_edi
+#: model:ir.model,name:l10n_pa_edi.model_account_tax_isc
+msgid "Account Tax ISC"
+msgstr "ISC de impuesto contable"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_account_tax_isc__active
+msgid "Active"
+msgstr "Activo"
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.dgi_items_preview_table
+msgid "All lines with the same tax are merged into one line with quantity 1."
+msgstr "Todas las líneas con el mismo impuesto se combinan en una sola línea con cantidad 1."
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields.selection,name:l10n_pa_edi.selection__hka_api_log__api_method__anular
+msgid "Anular - Cancel Invoice"
+msgstr "Anular - Anular factura"
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_move_form_dgi
+msgid "At least 15 characters"
+msgstr "Al menos 15 caracteres"
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/hka_api.py:0
+msgid "Authentication successful but no valid JWT token received"
+msgstr "La autenticación fue exitosa pero no se recibió un token JWT válido"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_account_bank_statement_line__dgi_protocolo_autorizacion model:ir.model.fields,field_description:l10n_pa_edi.field_account_move__dgi_protocolo_autorizacion
+msgid "Authorization Protocol"
+msgstr "Protocolo de autorización"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields.selection,name:l10n_pa_edi.selection__res_company__dgi_send_mode__auto
+msgid "Automatically when the invoice is confirmed"
+msgstr "Automáticamente al confirmar la factura"
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.res_config_settings_view_form
+msgid ""
+"Automatically: every confirmed invoice of a DGI journal\n"
+"                                is sent to DGI. Manually: a confirmed invoice is only\n"
+"                                sent when a user clicks Send to DGI on it. Applies to\n"
+"                                invoices confirmed after the change."
+msgstr "Automáticamente: cada factura confirmada de un diario DGI se envía a DGI. Manualmente: una factura confirmada solo se envía cuando un usuario hace clic en Enviar a DGI. Se aplica a las facturas confirmadas después del cambio."
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,help:l10n_pa_edi.field_res_company__dgi_send_mode model:ir.model.fields,help:l10n_pa_edi.field_res_config_settings__dgi_send_mode
+msgid "Automatically: every confirmed invoice of a DGI journal is queued and sent by the electronic invoicing cron. Manually: confirmed invoices wait until a user clicks Send to DGI on the invoice. Changing this only affects invoices confirmed afterwards."
+msgstr "Automáticamente: cada factura confirmada de un diario DGI se pone en cola y la envía el cron de facturación electrónica. Manualmente: las facturas confirmadas esperan hasta que un usuario haga clic en Enviar a DGI en la factura. El cambio solo afecta a las facturas confirmadas después."
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,help:l10n_pa_edi.field_account_journal__dgi_punto_facturacion_fiscal
+msgid "Billing point for DGI Panama (3 digits, e.g. '001')"
+msgstr "Punto de facturación para DGI Panamá (3 dígitos, p. ej. '001')"
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/account_journal.py:0
+msgid "Branch '%(branch)s' with fiscal point '%(point)s' is already used by journal '%(journal)s'."
+msgstr "La sucursal '%(branch)s' con el punto de facturación '%(point)s' ya está en uso en el diario '%(journal)s'."
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_account_journal__dgi_codigo_sucursal_emisor model:ir.model.fields,field_description:l10n_pa_edi.field_dgi_anulacion_wizard__codigo_sucursal_emisor
+msgid "Branch Code"
+msgstr "Código de sucursal"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_account_bank_statement_line__hka_tipo_sucursal model:ir.model.fields,field_description:l10n_pa_edi.field_account_move__hka_tipo_sucursal
+msgid "Branch Type"
+msgstr "Tipo de sucursal"
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/account_journal.py:0
+msgid "Branch code must be exactly %(length)d digits (e.g. '0000'). Current value: '%(value)s'"
+msgstr "El código de sucursal debe tener exactamente %(length)d dígitos (p. ej. '0000'). Valor actual: '%(value)s'"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,help:l10n_pa_edi.field_account_journal__dgi_codigo_sucursal_emisor
+msgid "Branch/Office code for DGI Panama (4 digits, e.g. '0000')"
+msgstr "Código de sucursal/oficina para DGI Panamá (4 dígitos, p. ej. '0000')"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_account_bank_statement_line__hka_entrega_cafe model:ir.model.fields,field_description:l10n_pa_edi.field_account_move__hka_entrega_cafe
+msgid "CAFE Delivery"
+msgstr "Entrega del CAFE"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_account_bank_statement_line__hka_formato_cafe model:ir.model.fields,field_description:l10n_pa_edi.field_account_move__hka_formato_cafe
+msgid "CAFE Format"
+msgstr "Formato del CAFE"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_account_bank_statement_line__dgi_cufe model:ir.model.fields,field_description:l10n_pa_edi.field_account_move__dgi_cufe model:ir.model.fields,field_description:l10n_pa_edi.field_hka_api_log__dgi_cufe
 msgid "CUFE"
 msgstr "CUFE"
 
 #. module: l10n_pa_edi
-#: model:ir.model.fields,field_description:l10n_pa_edi.field_account_journal__use_dgi_electronic_invoicing
-msgid "Use DGI Electronic Invoicing"
-msgstr "Usar facturación electrónica DGI"
+#: model:ir.model.fields,help:l10n_pa_edi.field_hka_api_log__dgi_cufe
+msgid "CUFE returned by HKA for an accepted Enviar. Kept so the invoice can recover it after a lost transaction (HKA code 102)."
+msgstr "CUFE devuelto por HKA para un Enviar aceptado. Se conserva para que la factura pueda recuperarlo tras una transacción perdida (código HKA 102)."
 
 #. module: l10n_pa_edi
-#: model:ir.model.fields,field_description:l10n_pa_edi.field_account_journal__dgi_auto_send_on_post
-msgid "Auto-Send to DGI on Confirm"
-msgstr "Enviar automáticamente a DGI al confirmar"
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_move_form_dgi
+msgid "CUFE:"
+msgstr "CUFE:"
 
 #. module: l10n_pa_edi
-#. odoo-python
-#: code:addons/l10n_pa_edi/models/res_partner.py:0
-msgid "Please enter a RUC number first"
-msgstr "Primero ingrese un número de RUC"
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_hka_api_log_form
+msgid "Call Date/Time"
+msgstr "Fecha/hora de la llamada"
 
 #. module: l10n_pa_edi
-#. odoo-python
-#: code:addons/l10n_pa_edi/models/res_partner.py:0
-msgid "Please select a valid Tipo RUC (01=Natural Person, 02=Juridical Person)"
-msgstr "Seleccione un tipo de RUC válido (01=Persona natural, 02=Persona jurídica)"
-
-#. module: l10n_pa_edi
-#. odoo-python
-#: code:addons/l10n_pa_edi/models/account_move.py:0
-msgid "This document has already been sent to DGI"
-msgstr "Este documento ya fue enviado a DGI"
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_dgi_anulacion_wizard_form
+msgid "Cancel"
+msgstr "Cancelar"
 
 #. module: l10n_pa_edi
 #. odoo-python
-#: code:addons/l10n_pa_edi/models/account_move.py:0
-msgid "Only posted invoices can be sent to DGI"
-msgstr "Solo las facturas publicadas se pueden enviar a DGI"
+#: code:addons/l10n_pa_edi/models/account_move_dgi.py:0
+msgid "Cancel DGI invoices one at a time so each can have its own reason."
+msgstr "Anule las facturas DGI una por una para que cada una tenga su propio motivo."
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_dgi_anulacion_wizard_form
+msgid "Cancel Invoice"
+msgstr "Anular factura"
 
 #. module: l10n_pa_edi
 #. odoo-python
-#: code:addons/l10n_pa_edi/models/account_move.py:0
-msgid "DGI Electronic Invoicing is not enabled for this journal"
-msgstr "La facturación electrónica DGI no está habilitada en este diario"
+#: code:addons/l10n_pa_edi/models/account_move_dgi.py:0 model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_dgi_anulacion_wizard_form
+msgid "Cancel Invoice in DGI"
+msgstr "Anular factura en DGI"
 
 #. module: l10n_pa_edi
-#. odoo-python
-#: code:addons/l10n_pa_edi/wizard/dgi_anulacion_wizard.py:0
-msgid "This invoice has not been sent to DGI yet."
-msgstr "Esta factura aún no ha sido enviada a DGI."
-
-#. module: l10n_pa_edi
-#. odoo-python
-#: code:addons/l10n_pa_edi/wizard/dgi_anulacion_wizard.py:0
-msgid "Please provide a cancellation reason."
-msgstr "Indique el motivo de anulación."
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_dgi_anulacion_wizard__motivo_anulacion
+msgid "Cancellation Reason"
+msgstr "Motivo de anulación"
 
 #. module: l10n_pa_edi
 #. odoo-python
@@ -118,100 +582,394 @@ msgstr "El motivo de anulación no debe superar 500 caracteres. Longitud actual:
 
 #. module: l10n_pa_edi
 #. odoo-python
-#: code:addons/l10n_pa_edi/wizard/dgi_anulacion_wizard.py:0
-msgid "Failed to cancel the invoice in DGI: %s. The invoice was not canceled in Odoo."
-msgstr "No se pudo anular la factura en DGI: %s. La factura no se canceló en Odoo."
+#: code:addons/l10n_pa_edi/models/dgi_payload.py:0
+msgid ""
+"Cannot build HKA payload — fix tax mapping:\n"
+"%s"
+msgstr ""
+"No se puede generar el envío a HKA — corrija el mapeo de impuestos:\n"
+"%s"
 
 #. module: l10n_pa_edi
 #. odoo-python
-#: code:addons/l10n_pa_edi/models/account_tax.py:0
-msgid "If HKA Tax Code is '04' (ISC), you must also set the HKA ISC rate."
-msgstr "Si el código de impuesto HKA es '04' (ISC), también debe configurar la tasa ISC HKA."
+#: code:addons/l10n_pa_edi/models/dgi_payload.py:0
+msgid "Cannot build HKA payload: line '%s' has taxes but none have an HKA tax code."
+msgstr "No se puede generar el envío a HKA: la línea '%s' tiene impuestos, pero ninguno tiene un código de impuesto HKA."
 
 #. module: l10n_pa_edi
 #. odoo-python
-#: code:addons/l10n_pa_edi/models/account_move.py:0
-msgid "Product DGI/CPBS code is required when the receiver is a government entity (%s)."
-msgstr "El código DGI/CPBS del producto es obligatorio cuando el receptor es una entidad de gobierno (%s)."
+#: code:addons/l10n_pa_edi/models/account_edi_format.py:0 code:addons/l10n_pa_edi/models/account_move_dgi.py:0 code:addons/l10n_pa_edi/wizard/dgi_anulacion_wizard.py:0
+msgid "Cannot cancel invoice: CUFE not available. The invoice may not have been successfully sent to DGI."
+msgstr "No se puede anular la factura: CUFE no disponible. Es posible que la factura no se haya enviado correctamente a DGI."
 
 #. module: l10n_pa_edi
-#: model:ir.model.fields,field_description:l10n_pa_edi.field_account_move__hka_merge_same_dgi_code
-#: model:ir.model.fields,field_description:l10n_pa_edi.field_res_company__hka_merge_same_dgi_code
-#: model:ir.model.fields,field_description:l10n_pa_edi.field_res_config_settings__hka_merge_same_dgi_code
-msgid "Sale Type"
-msgstr "Tipo de venta"
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/account_move_dgi.py:0
+msgid "Cannot create credit note: Invoice %s has been canceled in DGI and cannot be modified."
+msgstr "No se puede crear la nota de crédito: la factura %s fue anulada en DGI y no se puede modificar."
 
 #. module: l10n_pa_edi
-#: model:ir.model.fields,field_description:l10n_pa_edi.field_account_move__hka_merge_same_dgi_code
-#: model:ir.model.fields,field_description:l10n_pa_edi.field_res_company__hka_merge_same_dgi_code
-#: model:ir.model.fields,field_description:l10n_pa_edi.field_res_config_settings__hka_merge_same_dgi_code
-msgid "Merge Same DGI Code Lines"
-msgstr "Combinar líneas con el mismo código DGI"
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/account_move_dgi.py:0
+msgid "Cannot download e-factura: CUFE not available"
+msgstr "No se puede descargar la e-factura: CUFE no disponible"
 
 #. module: l10n_pa_edi
-#: model:ir.model.fields,field_description:l10n_pa_edi.field_res_company__hka_forma_pago
-#: model:ir.model.fields,field_description:l10n_pa_edi.field_res_config_settings__hka_forma_pago
-msgid "Default Payment Method"
-msgstr "Forma de pago predeterminada"
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/account_move_dgi.py:0
+msgid "Cannot download e-factura: Document number not available"
+msgstr "No se puede descargar la e-factura: número de documento no disponible"
 
 #. module: l10n_pa_edi
-#: model:ir.model.fields,help:l10n_pa_edi.field_res_company__hka_forma_pago
-#: model:ir.model.fields,help:l10n_pa_edi.field_res_config_settings__hka_forma_pago
-msgid "Default DGI payment method for new invoices. Credit (01) means the sale is on account; plazos come from the payment term."
-msgstr "Forma de pago DGI predeterminada para facturas nuevas. Crédito (01) significa venta a plazo; los vencimientos salen del plazo de pago."
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/account_move_dgi.py:0
+msgid "Cannot reset to draft: Invoice %s has been canceled in DGI and cannot be modified."
+msgstr "No se puede restablecer a borrador: la factura %s fue anulada en DGI y no se puede modificar."
 
 #. module: l10n_pa_edi
-#: model:ir.model.fields,help:l10n_pa_edi.field_account_move__hka_merge_same_dgi_code
-msgid "Group e-factura lines that share the same DGI product/service code (and the same ITBMS/ISC) into one line sent as quantity 1 with the net total as unit price. Defaults from the company setting."
-msgstr "Agrupa en una sola línea de e-factura las líneas que comparten el mismo código DGI de producto/servicio (y el mismo ITBMS/ISC), enviada con cantidad 1 y el total neto como precio unitario. El valor inicial sale de la configuración de la compañía."
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/dgi_payload.py:0
+msgid "Cannot send credit note: Original invoice date is missing for invoice %s"
+msgstr "No se puede enviar la nota de crédito: falta la fecha de la factura original %s"
 
 #. module: l10n_pa_edi
-#: model:ir.model.fields,help:l10n_pa_edi.field_res_company__hka_merge_same_dgi_code
-#: model:ir.model.fields,help:l10n_pa_edi.field_res_config_settings__hka_merge_same_dgi_code
-msgid "Default for new invoices: group e-factura lines that share the same DGI product/service code (and the same ITBMS/ISC) into one line sent as quantity 1 with the net total as unit price."
-msgstr "Valor predeterminado para facturas nuevas: agrupa en una sola línea de e-factura las líneas que comparten el mismo código DGI de producto/servicio (y el mismo ITBMS/ISC), enviada con cantidad 1 y el total neto como precio unitario."
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/dgi_payload.py:0
+msgid "Cannot send credit note: referenced CUFE must be 66 characters (HKA cufeFEReferenciada). Current length: %s"
+msgstr "No se puede enviar la nota de crédito: el CUFE referenciado debe tener 66 caracteres (HKA cufeFEReferenciada). Longitud actual: %s"
 
 #. module: l10n_pa_edi
-#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.res_config_settings_view_form
-msgid "E-Factura Lines"
-msgstr "Líneas de e-factura"
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/dgi_payload.py:0
+msgid ""
+"Cannot send invoice to DGI. Please fix the following issues:\n"
+"- %s"
+msgstr ""
+"No se puede enviar la factura a DGI. Corrija los siguientes problemas:\n"
+"- %s"
 
 #. module: l10n_pa_edi
-#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.res_config_settings_view_form
-msgid "Default for new invoices: send one e-factura line per DGI product/service code (same ITBMS/ISC) as quantity 1 with the net total as unit price. Can be overridden on each invoice."
-msgstr "Valor predeterminado para facturas nuevas: enviar una línea de e-factura por código DGI de producto/servicio (mismo ITBMS/ISC) con cantidad 1 y el total neto como precio unitario. Se puede cambiar en cada factura."
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/dgi_payload.py:0
+msgid "Cannot send this customer invoice to DGI: consolidated detail has negative net amount (%(amt).2f). Check down payment / tax lines."
+msgstr "No se puede enviar esta factura de cliente a DGI: el detalle consolidado tiene un importe neto negativo (%(amt).2f). Revise las líneas de anticipo / impuestos."
 
 #. module: l10n_pa_edi
-#: model:ir.model.fields,field_description:l10n_pa_edi.field_account_move__hka_desc_forma_pago
-msgid "Payment Method Description"
-msgstr "Descripción de la forma de pago"
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/dgi_payload.py:0
+msgid "Cannot send to DGI: consolidated invoice has no line items."
+msgstr "No se puede enviar a DGI: la factura consolidada no tiene líneas."
 
 #. module: l10n_pa_edi
-#: model:ir.model.fields,field_description:l10n_pa_edi.field_account_move__hka_fecha_inicio_contingencia
-msgid "Contingency Start"
-msgstr "Inicio de contingencia"
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/dgi_payload.py:0
+msgid "Cannot send to DGI: invoice has no product line with positive quantity. At least one such line is required when other lines have negative quantity or negative subtotal."
+msgstr "No se puede enviar a DGI: la factura no tiene ninguna línea de producto con cantidad positiva. Se requiere al menos una cuando otras líneas tienen cantidad negativa o subtotal negativo."
 
 #. module: l10n_pa_edi
-#: model:ir.model.fields,field_description:l10n_pa_edi.field_account_move__hka_motivo_contingencia
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/dgi_payload.py:0
+msgid "Cannot send to DGI: invoice has no product lines for e-factura items."
+msgstr "No se puede enviar a DGI: la factura no tiene líneas de producto para los ítems de la e-factura."
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/dgi_payload.py:0
+msgid "Cannot send to DGI: merged invoice has no line items."
+msgstr "No se puede enviar a DGI: la factura combinada no tiene líneas."
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.dgi_items_preview_table
+msgid "Code"
+msgstr "Código"
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/hka_api.py:0
+msgid "Code: 102, Message: %(mensaje)s"
+msgstr "Código: 102, Mensaje: %(mensaje)s"
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/hka_api.py:0
+msgid "Code: 200, Message: %(mensaje)s. HKA accepted the request but did not return a CUFE."
+msgstr "Código: 200, Mensaje: %(mensaje)s. HKA aceptó la solicitud pero no devolvió un CUFE."
+
+#. module: l10n_pa_edi
+#: model:ir.model,name:l10n_pa_edi.model_res_company
+msgid "Companies"
+msgstr "Compañías"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_account_move_dgi_line__company_id model:ir.model.fields,field_description:l10n_pa_edi.field_hka_api_log__company_id
+msgid "Company"
+msgstr "Compañía"
+
+#. module: l10n_pa_edi
+#: model:ir.model,name:l10n_pa_edi.model_res_config_settings
+msgid "Config Settings"
+msgstr "Ajustes de configuración"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields.selection,name:l10n_pa_edi.selection__hka_api_log__api_method__consulta_ruc_dv
+msgid "ConsultaRucDv - RUC Validation"
+msgstr "ConsultaRucDv - Validación de RUC"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields.selection,name:l10n_pa_edi.selection__hka_api_log__api_method__consultar
+msgid "Consultar - Query Invoice"
+msgstr "Consultar - Consultar factura"
+
+#. module: l10n_pa_edi
+#: model:ir.model,name:l10n_pa_edi.model_res_partner
+msgid "Contact"
+msgstr "Contacto"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_account_bank_statement_line__hka_envio_contenedor model:ir.model.fields,field_description:l10n_pa_edi.field_account_move__hka_envio_contenedor
+msgid "Container Shipping"
+msgstr "Envío de contenedor"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_account_bank_statement_line__hka_motivo_contingencia model:ir.model.fields,field_description:l10n_pa_edi.field_account_move__hka_motivo_contingencia
 msgid "Contingency Reason"
 msgstr "Motivo de contingencia"
 
 #. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/account_move.py:0
+msgid "Contingency Reason must be at least %(min)s characters when Emission Type is 02."
+msgstr "El motivo de contingencia debe tener al menos %(min)s caracteres cuando el tipo de emisión es 02."
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_account_bank_statement_line__hka_fecha_inicio_contingencia model:ir.model.fields,field_description:l10n_pa_edi.field_account_move__hka_fecha_inicio_contingencia
+msgid "Contingency Start"
+msgstr "Inicio de contingencia"
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/account_move.py:0
+msgid "Contingency Start is required when Emission Type is 02."
+msgstr "El inicio de contingencia es obligatorio cuando el tipo de emisión es 02."
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/account_move_dgi.py:0
+msgid "Could not generate invoice number from DGI sequence '%(sequence)s'. Please check the sequence configuration."
+msgstr "No se pudo generar el número de factura con la secuencia DGI '%(sequence)s'. Revise la configuración de la secuencia."
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/dgi_payload.py:0
+msgid "Country DGI code is not set for country %s"
+msgstr "El código DGI de país no está definido para el país %s"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_account_move_dgi_line__create_uid model:ir.model.fields,field_description:l10n_pa_edi.field_account_tax_isc__create_uid model:ir.model.fields,field_description:l10n_pa_edi.field_dgi_anulacion_wizard__create_uid model:ir.model.fields,field_description:l10n_pa_edi.field_hka_api_log__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_account_move_dgi_line__create_date model:ir.model.fields,field_description:l10n_pa_edi.field_account_tax_isc__create_date model:ir.model.fields,field_description:l10n_pa_edi.field_dgi_anulacion_wizard__create_date model:ir.model.fields,field_description:l10n_pa_edi.field_hka_api_log__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/dgi_payload.py:0
+msgid "Credit note total %(credit).2f exceeds referenced invoice %(origin)s total %(origin_total).2f."
+msgstr "El total de la nota de crédito %(credit).2f supera el total %(origin_total).2f de la factura referenciada %(origin)s."
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/dgi_payload.py:0
+msgid "Currency DGI code is not set for currency %s"
+msgstr "El código DGI de moneda no está definido para la moneda %s"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_res_company__dgi_codigo_sucursal_emisor
+msgid "Código Sucursal Emisor"
+msgstr "Código Sucursal Emisor"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,help:l10n_pa_edi.field_hka_api_log__api_method
+msgid "DGI API endpoint called"
+msgstr "Endpoint de la API de DGI llamado"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_account_bank_statement_line__hka_motivo_anulacion model:ir.model.fields,field_description:l10n_pa_edi.field_account_move__hka_motivo_anulacion
+msgid "DGI Cancellation Reason"
+msgstr "Motivo de anulación DGI"
+
+#. module: l10n_pa_edi
+#: model:ir.model,name:l10n_pa_edi.model_dgi_anulacion_wizard
+msgid "DGI Cancellation Wizard"
+msgstr "Asistente de anulación DGI"
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/account_move_dgi.py:0 code:addons/l10n_pa_edi/models/dgi_payload.py:0
+msgid "DGI Electronic Invoicing is not enabled for this journal"
+msgstr "La facturación electrónica DGI no está habilitada en este diario"
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/account_edi_format.py:0
+msgid "DGI Error: %s"
+msgstr "Error de DGI: %s"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_account_journal__dgi_sequence_id
+msgid "DGI Invoice Sequence"
+msgstr "Secuencia de facturas DGI"
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/account_journal.py:0
+msgid "DGI Invoice Sequence '%(sequence)s' of journal '%(journal)s' is not valid for numeroDocumentoFiscal: %(problems)s."
+msgstr "La secuencia de facturas DGI '%(sequence)s' del diario '%(journal)s' no es válida para numeroDocumentoFiscal: %(problems)s."
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/account_journal.py:0
+msgid "DGI Invoice Sequence is required when DGI electronic invoicing is enabled. Please configure a sequence for journal '%(journal)s'."
+msgstr "La secuencia de facturas DGI es obligatoria cuando la facturación electrónica DGI está activada. Configure una secuencia para el diario '%(journal)s'."
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_account_bank_statement_line__dgi_items_preview model:ir.model.fields,field_description:l10n_pa_edi.field_account_move__dgi_items_preview
+msgid "DGI Lines Preview"
+msgstr "Vista previa de líneas DGI"
+
+#. module: l10n_pa_edi
 #: model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_move_form_dgi
-msgid "At least 15 characters"
-msgstr "Al menos 15 caracteres"
+msgid "DGI Logs"
+msgstr "Registros DGI"
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_account_journal_form_dgi model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_partner_form_dgi
+msgid "DGI Panama"
+msgstr "DGI Panamá"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_account_bank_statement_line__dgi_fecha_recepcion model:ir.model.fields,field_description:l10n_pa_edi.field_account_move__dgi_fecha_recepcion
+msgid "DGI Reception Date"
+msgstr "Fecha de recepción DGI"
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_move_form_dgi
+msgid "DGI Response"
+msgstr "Respuesta de DGI"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_account_bank_statement_line__dgi_status model:ir.model.fields,field_description:l10n_pa_edi.field_account_move__dgi_status model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_invoice_tree_dgi model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_move_form_dgi
+msgid "DGI Status"
+msgstr "Estado DGI"
 
 #. module: l10n_pa_edi
 #. odoo-python
 #: code:addons/l10n_pa_edi/models/account_move.py:0
-msgid "Document Type %(doc)s is not valid for this invoice and receiver."
-msgstr "El tipo de documento %(doc)s no es válido para esta factura y este receptor."
+msgid "DGI does not allow cancellation more than %(hours)s hours after the invoice date (%(date)s)."
+msgstr "DGI no permite la anulación más de %(hours)s horas después de la fecha de la factura (%(date)s)."
 
 #. module: l10n_pa_edi
 #. odoo-python
-#: code:addons/l10n_pa_edi/models/account_move.py:0
-msgid "Nature of Operation %(nature)s is not valid for Document Type %(doc)s."
-msgstr "La naturaleza de la operación %(nature)s no es válida para el tipo de documento %(doc)s."
+#: code:addons/l10n_pa_edi/models/account_move.py:0 code:addons/l10n_pa_edi/models/account_move_dgi_line.py:0
+msgid "DGI settings cannot be changed after the invoice is sent."
+msgstr "Los datos DGI no se pueden cambiar después de enviar la factura."
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,help:l10n_pa_edi.field_res_company__hka_generic_uom_id model:ir.model.fields,help:l10n_pa_edi.field_res_config_settings__hka_generic_uom_id
+msgid "DGI unit sent on lines merged with an 'any unit' strategy. Empty: und (Unidad)."
+msgstr "Unidad DGI que se envía en las líneas combinadas con una estrategia de 'cualquier unidad'. Vacío: und (Unidad)."
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_partner_form_dgi
+msgid "DV"
+msgstr "DV"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_res_partner__dgi_dv model:ir.model.fields,field_description:l10n_pa_edi.field_res_users__dgi_dv
+msgid "DV (Dígito Verificador)"
+msgstr "DV (Dígito Verificador)"
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_hka_api_log_search
+msgid "Date"
+msgstr "Fecha"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,help:l10n_pa_edi.field_res_partner__dgi_ruc_validation_date model:ir.model.fields,help:l10n_pa_edi.field_res_users__dgi_ruc_validation_date
+msgid "Date when RUC was validated with DGI"
+msgstr "Fecha en que el RUC fue validado con DGI"
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_hka_api_log_list
+msgid "Date/Time"
+msgstr "Fecha/hora"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,help:l10n_pa_edi.field_account_journal__dgi_sequence_id
+msgid "Dedicated sequence for DGI electronic invoices. This will be used instead of the standard journal sequence for outgoing invoices when DGI electronic invoicing is enabled."
+msgstr "Secuencia dedicada para las facturas electrónicas DGI. Se usa en lugar de la secuencia estándar del diario para las facturas emitidas cuando la facturación electrónica DGI está activada."
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,help:l10n_pa_edi.field_res_company__hka_forma_pago model:ir.model.fields,help:l10n_pa_edi.field_res_config_settings__hka_forma_pago
+msgid "Default DGI payment method for new invoices. Credit (01) means the sale is on account; plazos come from the payment term."
+msgstr "Forma de pago DGI predeterminada para facturas nuevas. Crédito (01) significa venta a plazo; los vencimientos salen del plazo de pago."
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_res_company__hka_forma_pago model:ir.model.fields,field_description:l10n_pa_edi.field_res_config_settings__hka_forma_pago
+msgid "Default Payment Method"
+msgstr "Forma de pago predeterminada"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,help:l10n_pa_edi.field_res_company__dgi_codigo_sucursal_emisor
+msgid "Default branch code for DGI Panama (0000=Main, 0001+=Branch). Journals keep their own sucursal / punto pair; this is only a company default."
+msgstr "Código de sucursal predeterminado para DGI Panamá (0000=Principal, 0001+=Sucursal). Cada diario mantiene su propio par sucursal / punto; este es solo un valor predeterminado de la compañía."
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.res_config_settings_view_form
+msgid ""
+"Default for new invoices. Credit (01) means the sale is\n"
+"                                on account; due dates are sent as DGI plazos. Use cash,\n"
+"                                card, or transfer only when that payment happens at\n"
+"                                invoicing. Can be overridden on each invoice."
+msgstr "Valor predeterminado para facturas nuevas. Crédito (01) significa que la venta es a cuenta; las fechas de vencimiento se envían como plazos DGI. Use efectivo, tarjeta o transferencia solo cuando ese pago ocurre al facturar. Se puede cambiar en cada factura."
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,help:l10n_pa_edi.field_res_company__hka_merge_same_dgi_code model:ir.model.fields,help:l10n_pa_edi.field_res_config_settings__hka_merge_same_dgi_code
+msgid "Default for new invoices: merge invoice lines into fewer e-factura lines, grouped as chosen in Merge Strategy. A merged line is sent as quantity 1 with the net total as unit price."
+msgstr "Valor predeterminado para facturas nuevas: combinar las líneas de la factura en menos líneas de e-factura, agrupadas según la estrategia de combinación. Una línea combinada se envía con cantidad 1 y el total neto como precio unitario."
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.res_config_settings_view_form
+msgid "Default for new invoices: merge invoice lines into fewer e-factura lines, sent as quantity 1 with the net total as unit price. Can be overridden on each invoice."
+msgstr "Valor predeterminado para facturas nuevas: combinar las líneas de la factura en menos líneas de e-factura, enviadas con cantidad 1 y el total neto como precio unitario. Se puede cambiar en cada factura."
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,help:l10n_pa_edi.field_res_company__hka_merge_strategy model:ir.model.fields,help:l10n_pa_edi.field_res_config_settings__hka_merge_strategy
+msgid "Default for new invoices: which lines are merged into one e-factura line when line merging is on. A merged line is always sent as quantity 1 with the net total as unit price. The two 'any unit' strategies send merged lines with the generic unit."
+msgstr "Valor predeterminado para facturas nuevas: qué líneas se combinan en una sola línea de e-factura cuando la combinación de líneas está activada. Una línea combinada siempre se envía con cantidad 1 y el total neto como precio unitario. Las dos estrategias de 'cualquier unidad' envían las líneas combinadas con la unidad genérica."
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.res_config_settings_view_form
+msgid "Default for new invoices: which lines are merged into one e-factura line. Can be overridden on each invoice."
+msgstr "Valor predeterminado para facturas nuevas: qué líneas se combinan en una sola línea de e-factura. Se puede cambiar en cada factura."
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields.selection,name:l10n_pa_edi.selection__hka_api_log__api_method__descarga
+msgid "Descarga - Download Invoice"
+msgstr "Descarga - Descargar factura"
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.dgi_items_preview_table
+msgid "Description"
+msgstr "Descripción"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_account_bank_statement_line__hka_destino_operacion model:ir.model.fields,field_description:l10n_pa_edi.field_account_move__hka_destino_operacion
+msgid "Destination"
+msgstr "Destino"
 
 #. module: l10n_pa_edi
 #. odoo-python
@@ -222,8 +980,985 @@ msgstr "El destino %(dest)s no es válido para el tipo de documento %(doc)s."
 #. module: l10n_pa_edi
 #. odoo-python
 #: code:addons/l10n_pa_edi/models/account_move.py:0
+msgid "Destination Foreign cannot be used when the receiver country is PA."
+msgstr "El destino Extranjero no se puede usar cuando el código de país del receptor es PA."
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/account_move.py:0
+msgid "Destination Panama requires a receiver country code PA, not %s."
+msgstr "El destino Panamá requiere el código de país del receptor PA, no %s."
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/dgi_payload.py:0
+msgid "Destination is Foreign but the receiver country code is PA. Set Destination to Panama or use a foreign partner."
+msgstr "El destino es Extranjero pero el código de país del receptor es PA. Cambie el destino a Panamá o use un contacto extranjero."
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/dgi_payload.py:0
+msgid "Destination is Panama but the receiver country code is %s. Set Destination to Foreign or use a Panama partner."
+msgstr "El destino es Panamá pero el código de país del receptor es %s. Cambie el destino a Extranjero o use un contacto de Panamá."
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_res_partner__dgi_allowed_tipo_ruc model:ir.model.fields,field_description:l10n_pa_edi.field_res_users__dgi_allowed_tipo_ruc
+msgid "Dgi Allowed Tipo Ruc"
+msgstr "Tipos de RUC permitidos DGI"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_account_move_dgi_line__display_name model:ir.model.fields,field_description:l10n_pa_edi.field_account_tax_isc__display_name model:ir.model.fields,field_description:l10n_pa_edi.field_dgi_anulacion_wizard__display_name model:ir.model.fields,field_description:l10n_pa_edi.field_hka_api_log__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_hka_api_log__document_key
+msgid "Document Key"
+msgstr "Clave del documento"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_dgi_anulacion_wizard__numero_documento_fiscal model:ir.model.fields,field_description:l10n_pa_edi.field_hka_api_log__document_number model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_hka_api_log_search
+msgid "Document Number"
+msgstr "Número de documento"
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_move_form_dgi
+msgid "Document Settings"
+msgstr "Configuración del documento"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_account_bank_statement_line__hka_tipo_documento model:ir.model.fields,field_description:l10n_pa_edi.field_account_move__hka_tipo_documento model:ir.model.fields,field_description:l10n_pa_edi.field_dgi_anulacion_wizard__tipo_documento
+msgid "Document Type"
+msgstr "Tipo de documento"
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/account_move.py:0
+msgid "Document Type %(doc)s is not valid for this invoice and receiver."
+msgstr "El tipo de documento %(doc)s no es válido para esta factura y este receptor."
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/account_edi_format.py:0
+msgid "Document sent to DGI successfully. CUFE: %s"
+msgstr "Documento enviado a DGI correctamente. CUFE: %s"
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/dgi_payload.py:0
+msgid "Document type 04 requires the original e-factura. Create this credit note from the posted invoice."
+msgstr "El tipo de documento 04 requiere la e-factura original. Cree esta nota de crédito desde la factura publicada."
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_move_form_dgi
+msgid "Download E-Factura (PDF)"
+msgstr "Descargar e-factura (PDF)"
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_move_form_dgi
+msgid "Download XML"
+msgstr "Descargar XML"
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_move_form_dgi
+msgid "Download the electronic invoice PDF from DGI"
+msgstr "Descargar el PDF de la factura electrónica desde DGI"
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_move_form_dgi
+msgid "Download the electronic invoice XML from DGI"
+msgstr "Descargar el XML de la factura electrónica desde DGI"
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/dgi_payload.py:0
+msgid "Due-date installment."
+msgstr "Cuota a fecha de vencimiento."
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_hka_api_log__duration_ms
+msgid "Duration (ms)"
+msgstr "Duración (ms)"
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.res_config_settings_view_form
+msgid "E-Factura Defaults"
+msgstr "Valores predeterminados de e-factura"
+
+#. module: l10n_pa_edi
+#: model:ir.model,name:l10n_pa_edi.model_account_edi_format
+msgid "EDI format"
+msgstr "Formato EDI"
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/dgi_payload.py:0
+msgid "Each credit installment needs a due date when Payment Method is 01 (Credit)."
+msgstr "Cada cuota de crédito necesita una fecha de vencimiento cuando la forma de pago es 01 (Crédito)."
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.dgi_items_preview_table
+msgid "Each invoice line is sent as its own line."
+msgstr "Cada línea de la factura se envía como una línea propia."
+
+#. module: l10n_pa_edi
+#: model:ir.model,name:l10n_pa_edi.model_account_edi_document
+msgid "Electronic Document for an account.move"
+msgstr "Documento electrónico de un account.move"
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_move_form_dgi
+msgid "Electronic Invoice (DGI)"
+msgstr "Factura electrónica (DGI)"
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_partner_form_dgi
+msgid "Electronic Invoice Classification"
+msgstr "Clasificación de la factura electrónica"
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_account_journal_form_dgi
+msgid "Electronic Invoicing Configuration"
+msgstr "Configuración de facturación electrónica"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_account_bank_statement_line__hka_tipo_emision model:ir.model.fields,field_description:l10n_pa_edi.field_account_move__hka_tipo_emision model:ir.model.fields,field_description:l10n_pa_edi.field_dgi_anulacion_wizard__tipo_emision
+msgid "Emission Type"
+msgstr "Tipo de emisión"
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/account_move.py:0
+msgid "Emission Type 03/04 (post authorization) is not supported."
+msgstr "El tipo de emisión 03/04 (autorización posterior) no está soportado."
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,help:l10n_pa_edi.field_account_bank_statement_line__use_dgi_electronic_invoicing model:ir.model.fields,help:l10n_pa_edi.field_account_journal__use_dgi_electronic_invoicing model:ir.model.fields,help:l10n_pa_edi.field_account_move__use_dgi_electronic_invoicing
+msgid "Enable electronic invoicing for Panama DGI"
+msgstr "Activar la facturación electrónica para DGI Panamá"
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_partner_form_dgi
+msgid "Enter RUC number"
+msgstr "Ingrese el número de RUC"
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_partner_form_dgi
+msgid "Enter country name if not in catalog"
+msgstr "Ingrese el nombre del país si no está en el catálogo"
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_partner_form_dgi
+msgid "Enter the RUC number and tipo RUC, then click \"Validate RUC\" button to verify with DGI Panama."
+msgstr "Ingrese el número de RUC y el tipo de RUC, luego haga clic en el botón \"Validar RUC\" para verificarlo con DGI Panamá."
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_dgi_anulacion_wizard_form
+msgid "Enter the reason for canceling this invoice (minimum 20 characters, maximum 500 characters)..."
+msgstr "Ingrese el motivo de la anulación de esta factura (mínimo 20 caracteres, máximo 500 caracteres)..."
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields.selection,name:l10n_pa_edi.selection__hka_api_log__api_method__enviar
+msgid "Enviar - Send Invoice"
+msgstr "Enviar - Enviar factura"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields.selection,name:l10n_pa_edi.selection__hka_api_log__status__error model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_hka_api_log_form model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_hka_api_log_search
+msgid "Error"
+msgstr "Error"
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_move_form_dgi
+msgid "Error Information"
+msgstr "Información del error"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_account_bank_statement_line__dgi_error_message model:ir.model.fields,field_description:l10n_pa_edi.field_account_move__dgi_error_message model:ir.model.fields,field_description:l10n_pa_edi.field_hka_api_log__error_message
+msgid "Error Message"
+msgstr "Mensaje de error"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,help:l10n_pa_edi.field_hka_api_log__error_message
+msgid "Error details if the call failed"
+msgstr "Detalles del error si la llamada falló"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields.selection,name:l10n_pa_edi.selection__account_move__hka_merge_strategy__tax model:ir.model.fields.selection,name:l10n_pa_edi.selection__res_company__hka_merge_strategy__tax
+msgid "Everything with the same tax, any product or unit"
+msgstr "Todo lo que tenga el mismo impuesto, cualquier producto o unidad"
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/wizard/dgi_anulacion_wizard.py:0
+msgid "Failed to cancel the invoice in DGI: %s. The invoice was not canceled in Odoo."
+msgstr "No se pudo anular la factura en DGI: %s. La factura no se canceló en Odoo."
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/account_move_dgi.py:0
+msgid "Failed to download e-factura %(type)s: %(error)s"
+msgstr "No se pudo descargar la e-factura %(type)s: %(error)s"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_account_journal__dgi_punto_facturacion_fiscal model:ir.model.fields,field_description:l10n_pa_edi.field_dgi_anulacion_wizard__punto_facturacion_fiscal
+msgid "Fiscal Point"
+msgstr "Punto de facturación"
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/dgi_payload.py:0
+msgid "Fiscal document number must be exactly 10 digits (0000000001 to 9999999999). Current value: %s"
+msgstr "El número de documento fiscal debe tener exactamente 10 dígitos (0000000001 a 9999999999). Valor actual: %s"
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/account_journal.py:0
+msgid "Fiscal point cannot be zero. Use a value from 001 to 999."
+msgstr "El punto de facturación no puede ser cero. Use un valor de 001 a 999."
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/account_journal.py:0
+msgid "Fiscal point must be exactly %(length)d digits (e.g. '001'). Current value: '%(value)s'"
+msgstr "El punto de facturación debe tener exactamente %(length)d dígitos (p. ej. '001'). Valor actual: '%(value)s'"
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_partner_form_dgi
+msgid "Foreign Customer Information"
+msgstr "Información de cliente extranjero"
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/res_partner.py:0
+msgid "Foreign partners can only use Tipo RUC 04 (Foreign Entity)."
+msgstr "Los contactos extranjeros solo pueden usar el tipo de RUC 04 (Entidad extranjera)."
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,help:l10n_pa_edi.field_res_partner__dgi_pais_otro model:ir.model.fields,help:l10n_pa_edi.field_res_users__dgi_pais_otro
+msgid "Full country name if country code is ZZ (not in DGI catalog)"
+msgstr "Nombre completo del país si el código de país es ZZ (no está en el catálogo DGI)"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_account_bank_statement_line__hka_proceso_generacion model:ir.model.fields,field_description:l10n_pa_edi.field_account_move__hka_proceso_generacion
+msgid "Generation Process"
+msgstr "Proceso de generación"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_res_company__hka_generic_uom_id model:ir.model.fields,field_description:l10n_pa_edi.field_res_config_settings__hka_generic_uom_id
+msgid "Generic Unit for Merged Lines"
+msgstr "Unidad genérica para líneas combinadas"
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_hka_api_log_search
+msgid "Group By"
+msgstr "Agrupar por"
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/hka_api.py:0
+msgid "HKA 102 (duplicate): CUFE recovered from HKA API log #%s."
+msgstr "HKA 102 (duplicado): CUFE recuperado del registro API HKA n.º %s."
+
+#. module: l10n_pa_edi
+#: model:ir.model,name:l10n_pa_edi.model_hka_api_log
+msgid "HKA API Call Log"
+msgstr "Registro de llamadas API HKA"
+
+#. module: l10n_pa_edi
+#: model:ir.model,name:l10n_pa_edi.model_l10n_pa_edi_hka_api
+msgid "HKA API Client"
+msgstr "Cliente API HKA"
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.res_config_settings_view_form
+msgid "HKA API Configuration"
+msgstr "Configuración de la API HKA"
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_hka_api_log_form
+msgid "HKA API Log"
+msgstr "Registro API HKA"
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/account_move_dgi.py:0 model:ir.actions.act_window,name:l10n_pa_edi.action_hka_api_log model:ir.ui.menu,name:l10n_pa_edi.menu_hka_api_log model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_hka_api_log_list
+msgid "HKA API Logs"
+msgstr "Registros API HKA"
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/hka_api.py:0 model:ir.model.fields,field_description:l10n_pa_edi.field_res_company__hka_api_url model:ir.model.fields,field_description:l10n_pa_edi.field_res_config_settings__hka_api_url
+msgid "HKA API URL"
+msgstr "URL de la API HKA"
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.res_config_settings_view_form
+msgid "HKA API endpoint URL"
+msgstr "URL del endpoint de la API HKA"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,help:l10n_pa_edi.field_res_company__hka_clave model:ir.model.fields,help:l10n_pa_edi.field_res_config_settings__hka_clave model_terms:ir.ui.view,arch_db:l10n_pa_edi.res_config_settings_view_form
+msgid "HKA API password"
+msgstr "Contraseña de la API HKA"
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/hka_api.py:0
+msgid "HKA API request error: %s"
+msgstr "Error de solicitud a la API HKA: %s"
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/hka_api.py:0
+msgid "HKA API request failed (HTTP %s)"
+msgstr "La solicitud a la API HKA falló (HTTP %s)"
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.res_config_settings_view_form
+msgid "HKA API username/token"
+msgstr "Usuario/token de la API HKA"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,help:l10n_pa_edi.field_res_company__hka_usuario model:ir.model.fields,help:l10n_pa_edi.field_res_config_settings__hka_usuario
+msgid "HKA API username/user token"
+msgstr "Usuario/token de usuario de la API HKA"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_res_company__hka_auth_token
+msgid "HKA Auth Token"
+msgstr "Token de autenticación HKA"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_res_company__hka_auth_token_expiry
+msgid "HKA Auth Token Expiry"
+msgstr "Vencimiento del token de autenticación HKA"
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/hka_api.py:0
+msgid "HKA Authentication error: %s"
+msgstr "Error de autenticación HKA: %s"
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/hka_api.py:0
+msgid "HKA Authentication failed (HTTP %s)"
+msgstr "La autenticación HKA falló (HTTP %s)"
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/hka_api.py:0 model:ir.model.fields,field_description:l10n_pa_edi.field_res_company__hka_clave model:ir.model.fields,field_description:l10n_pa_edi.field_res_config_settings__hka_clave
+msgid "HKA Clave"
+msgstr "HKA Clave"
+
+#. module: l10n_pa_edi
+#. odoo-javascript
+#: code:addons/l10n_pa_edi/static/src/js/hka_filtered_selection.js:0
+msgid "HKA Filtered Selection"
+msgstr "Selección filtrada HKA"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_account_tax__hka_tax_isc_id
+msgid "HKA ISC"
+msgstr "HKA ISC"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_account_tax__hka_tax_code
+msgid "HKA Tax Code"
+msgstr "Código de impuesto HKA"
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/hka_api.py:0 model:ir.model.fields,field_description:l10n_pa_edi.field_res_company__hka_usuario model:ir.model.fields,field_description:l10n_pa_edi.field_res_config_settings__hka_usuario
+msgid "HKA Usuario"
+msgstr "HKA Usuario"
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/account_move_dgi.py:0
+msgid "HKA accepted the request but did not return a CUFE."
+msgstr "HKA aceptó la solicitud pero no devolvió un CUFE."
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/dgi_payload.py:0
+msgid "HKA consolidated payload does not match invoice %(label)s: payload=%(a).2f, move=%(b).2f"
+msgstr "El envío consolidado a HKA no coincide con %(label)s de la factura: envío=%(a).2f, factura=%(b).2f"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,help:l10n_pa_edi.field_hka_api_log__document_number
+msgid "HKA numeroDocumentoFiscal (10 digits)."
+msgstr "HKA numeroDocumentoFiscal (10 dígitos)."
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_hka_api_log__http_status_code
+msgid "HTTP Status Code"
+msgstr "Código de estado HTTP"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,help:l10n_pa_edi.field_hka_api_log__http_status_code
+msgid "HTTP response status code"
+msgstr "Código de estado de la respuesta HTTP"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_account_bank_statement_line__hka_allowed_destinos model:ir.model.fields,field_description:l10n_pa_edi.field_account_move__hka_allowed_destinos
+msgid "Hka Allowed Destinos"
+msgstr "Destinos permitidos HKA"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_account_bank_statement_line__hka_allowed_document_types model:ir.model.fields,field_description:l10n_pa_edi.field_account_move__hka_allowed_document_types
+msgid "Hka Allowed Document Types"
+msgstr "Tipos de documento permitidos HKA"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_account_bank_statement_line__hka_allowed_entrega_cafe model:ir.model.fields,field_description:l10n_pa_edi.field_account_move__hka_allowed_entrega_cafe
+msgid "Hka Allowed Entrega Cafe"
+msgstr "Entrega de CAFE permitida HKA"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_account_bank_statement_line__hka_allowed_naturalezas model:ir.model.fields,field_description:l10n_pa_edi.field_account_move__hka_allowed_naturalezas
+msgid "Hka Allowed Naturalezas"
+msgstr "Naturalezas permitidas HKA"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_account_bank_statement_line__hka_allowed_operation_types model:ir.model.fields,field_description:l10n_pa_edi.field_account_move__hka_allowed_operation_types
+msgid "Hka Allowed Operation Types"
+msgstr "Tipos de operación permitidos HKA"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_account_bank_statement_line__hka_is_sale_document model:ir.model.fields,field_description:l10n_pa_edi.field_account_move__hka_is_sale_document
+msgid "Hka Is Sale Document"
+msgstr "Es documento de venta HKA"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_account_bank_statement_line__hka_requires_contingency model:ir.model.fields,field_description:l10n_pa_edi.field_account_move__hka_requires_contingency
+msgid "Hka Requires Contingency"
+msgstr "Requiere contingencia HKA"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_account_move_dgi_line__id model:ir.model.fields,field_description:l10n_pa_edi.field_account_tax_isc__id model:ir.model.fields,field_description:l10n_pa_edi.field_dgi_anulacion_wizard__id model:ir.model.fields,field_description:l10n_pa_edi.field_hka_api_log__id
+msgid "ID"
+msgstr "ID"
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/dgi_payload.py:0 model_terms:ir.ui.view,arch_db:l10n_pa_edi.dgi_items_preview_table
+msgid "ISC"
+msgstr "ISC"
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.dgi_items_preview_table
+msgid "ISC %"
+msgstr "ISC %"
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/dgi_payload.py:0
+msgid "ISC %s"
+msgstr "ISC %s"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,help:l10n_pa_edi.field_account_tax__hka_tax_isc_id
+msgid "ISC for HKA electronic invoicing (Panama DGI)"
+msgstr "ISC para la facturación electrónica HKA (DGI Panamá)"
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/dgi_payload.py:0
+msgid "ISC tax '%s' is missing HKA ISC rate configuration"
+msgstr "Al impuesto ISC '%s' le falta la configuración de tasa ISC de HKA"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_res_partner__dgi_country_code model:ir.model.fields,field_description:l10n_pa_edi.field_res_users__dgi_country_code
+msgid "ISO Country Code"
+msgstr "Código ISO del país"
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/dgi_payload.py:0 model:ir.model.fields,field_description:l10n_pa_edi.field_account_move_dgi_line__amount_itbms model_terms:ir.ui.view,arch_db:l10n_pa_edi.dgi_items_preview_table model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_move_form_dgi
+msgid "ITBMS"
+msgstr "ITBMS"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_account_move_dgi_line__itbms_rate model_terms:ir.ui.view,arch_db:l10n_pa_edi.dgi_items_preview_table
+msgid "ITBMS %"
+msgstr "ITBMS %"
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/dgi_payload.py:0
+msgid "ITBMS %s"
+msgstr "ITBMS %s"
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_partner_form_dgi
+msgid "Identification Number"
+msgstr "Número de identificación"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,help:l10n_pa_edi.field_res_partner__dgi_tipo_cliente_fe model:ir.model.fields,help:l10n_pa_edi.field_res_users__dgi_tipo_cliente_fe
+msgid "Identifies the type of electronic invoice receiver"
+msgstr "Identifica el tipo de receptor de la factura electrónica"
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/account_tax.py:0
+msgid "If HKA Tax Code is '04' (ISC), you must also set the HKA ISC rate."
+msgstr "Si el código de impuesto HKA es '04' (ISC), también debe configurar la tasa ISC HKA."
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,help:l10n_pa_edi.field_account_bank_statement_line__hka_tipo_documento_manual model:ir.model.fields,help:l10n_pa_edi.field_account_move__hka_tipo_documento_manual
+msgid "If checked, the document type will not be auto-computed"
+msgstr "Si está marcado, el tipo de documento no se calculará automáticamente"
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_move_form_dgi
+msgid "If checked, the document type will not be auto-computed based on invoice type. Uncheck to enable auto-computation."
+msgstr "Si está marcado, el tipo de documento no se calculará automáticamente según el tipo de factura. Desmárquelo para activar el cálculo automático."
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/dgi_payload.py:0
+msgid "Incoterm DGI code is not set for incoterm %s"
+msgstr "El código DGI de incoterm no está definido para el incoterm %s"
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/dgi_payload.py:0
+msgid "Invalid document type for customer invoice: '%s'. Customer invoices must use document types 01, 03, 08, 09, or 10."
+msgstr "Tipo de documento no válido para factura de cliente: '%s'. Las facturas de cliente deben usar los tipos de documento 01, 03, 08, 09 o 10."
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/dgi_payload.py:0 model:ir.model.fields,field_description:l10n_pa_edi.field_account_move_dgi_line__move_id model:ir.model.fields,field_description:l10n_pa_edi.field_dgi_anulacion_wizard__move_id model:ir.model.fields,field_description:l10n_pa_edi.field_hka_api_log__move_id
+msgid "Invoice"
+msgstr "Factura"
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_account_journal_form_dgi
+msgid "Invoice Numbering"
+msgstr "Numeración de facturas"
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/dgi_payload.py:0
+msgid "Invoice date is required before sending to DGI"
+msgstr "Se requiere la fecha de la factura antes de enviarla a DGI"
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/account_move.py:0
+msgid "Invoice date is required to cancel this invoice in DGI."
+msgstr "Se requiere la fecha de la factura para anularla en DGI."
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/dgi_payload.py:0
+msgid "Invoice due date is required when Payment Method is 01 (Credit)."
+msgstr "La fecha de vencimiento es obligatoria cuando la forma de pago es 01 (Crédito)."
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.dgi_items_preview_table
+msgid "Invoice lines:"
+msgstr "Líneas de la factura:"
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/dgi_payload.py:0
+msgid "Invoice must have at least one line before sending to DGI"
+msgstr "La factura debe tener al menos una línea antes de enviarla a DGI"
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/wizard/dgi_anulacion_wizard.py:0
+msgid "Invoice successfully canceled in DGI. Reason: %s"
+msgstr "Factura anulada correctamente en DGI. Motivo: %s"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,help:l10n_pa_edi.field_hka_api_log__request_data
+msgid "JSON payload sent to DGI API"
+msgstr "Datos JSON enviados a la API de DGI"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,help:l10n_pa_edi.field_hka_api_log__response_data
+msgid "JSON response received from DGI API"
+msgstr "Respuesta JSON recibida de la API de DGI"
+
+#. module: l10n_pa_edi
+#: model:ir.model,name:l10n_pa_edi.model_account_journal
+msgid "Journal"
+msgstr "Diario"
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/dgi_payload.py:0
+msgid "Journal Branch Code is not configured for journal %s"
+msgstr "El código de sucursal no está configurado para el diario %s"
+
+#. module: l10n_pa_edi
+#: model:ir.model,name:l10n_pa_edi.model_account_move
+msgid "Journal Entry"
+msgstr "Asiento contable"
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/dgi_payload.py:0
+msgid "Journal Fiscal Point cannot be 000"
+msgstr "El punto de facturación del diario no puede ser 000"
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/dgi_payload.py:0
+msgid "Journal Fiscal Point is not configured for journal %s"
+msgstr "El punto de facturación no está configurado para el diario %s"
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_hka_api_log_search
+msgid "Last 30 Days"
+msgstr "Últimos 30 días"
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_hka_api_log_search
+msgid "Last 7 Days"
+msgstr "Últimos 7 días"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_account_move_dgi_line__write_uid model:ir.model.fields,field_description:l10n_pa_edi.field_account_tax_isc__write_uid model:ir.model.fields,field_description:l10n_pa_edi.field_dgi_anulacion_wizard__write_uid model:ir.model.fields,field_description:l10n_pa_edi.field_hka_api_log__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_account_move_dgi_line__write_date model:ir.model.fields,field_description:l10n_pa_edi.field_account_tax_isc__write_date model:ir.model.fields,field_description:l10n_pa_edi.field_dgi_anulacion_wizard__write_date model:ir.model.fields,field_description:l10n_pa_edi.field_hka_api_log__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/dgi_payload.py:0
+msgid "Line description must be at least 2 characters (HKA). Line: %s"
+msgstr "La descripción de la línea debe tener al menos 2 caracteres (HKA). Línea: %s"
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.dgi_items_preview_table
+msgid "Lines with the same product DGI code and tax are merged into one line with quantity 1, whatever their unit."
+msgstr "Las líneas con el mismo código DGI de producto e impuesto se combinan en una sola línea con cantidad 1, sea cual sea su unidad."
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.dgi_items_preview_table
+msgid "Lines with the same product DGI code, tax and unit are merged into one line with quantity 1."
+msgstr "Las líneas con el mismo código DGI de producto, impuesto y unidad se combinan en una sola línea con cantidad 1."
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_account_bank_statement_line__hka_tipo_documento_manual model:ir.model.fields,field_description:l10n_pa_edi.field_account_move__hka_tipo_documento_manual
+msgid "Manual Document Type"
+msgstr "Tipo de documento manual"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields.selection,name:l10n_pa_edi.selection__res_company__dgi_send_mode__manual
+msgid "Manually with the Send to DGI button"
+msgstr "Manualmente con el botón Enviar a DGI"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_account_bank_statement_line__hka_merge_same_dgi_code model:ir.model.fields,field_description:l10n_pa_edi.field_account_move__hka_merge_same_dgi_code model:ir.model.fields,field_description:l10n_pa_edi.field_res_company__hka_merge_same_dgi_code model:ir.model.fields,field_description:l10n_pa_edi.field_res_config_settings__hka_merge_same_dgi_code
+msgid "Merge DGI Lines"
+msgstr "Combinar líneas DGI"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_account_bank_statement_line__hka_merge_strategy model:ir.model.fields,field_description:l10n_pa_edi.field_account_move__hka_merge_strategy model:ir.model.fields,field_description:l10n_pa_edi.field_res_company__hka_merge_strategy model:ir.model.fields,field_description:l10n_pa_edi.field_res_config_settings__hka_merge_strategy
+msgid "Merge Strategy"
+msgstr "Estrategia de combinación"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,help:l10n_pa_edi.field_account_bank_statement_line__hka_merge_same_dgi_code model:ir.model.fields,help:l10n_pa_edi.field_account_move__hka_merge_same_dgi_code
+msgid "Merge invoice lines into fewer e-factura lines, grouped as chosen in Merge Strategy and sent as quantity 1 with the net total as unit price. Defaults from the company setting."
+msgstr "Combinar las líneas de la factura en menos líneas de e-factura, agrupadas según la estrategia de combinación y enviadas con cantidad 1 y el total neto como precio unitario. El valor predeterminado viene del ajuste de la compañía."
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/dgi_payload.py:0
+msgid "Merged HKA payload does not match invoice %(label)s: payload=%(payload).2f, move=%(move_amount).2f. Turn off Merge DGI Lines for this invoice."
+msgstr "El envío combinado a HKA no coincide con %(label)s de la factura: envío=%(payload).2f, factura=%(move_amount).2f. Desactive Combinar líneas DGI en esta factura."
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/hka_api_log.py:0
+msgid "N/A"
+msgstr "N/A"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_account_tax_isc__name
+msgid "Name"
+msgstr "Nombre"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_account_bank_statement_line__hka_naturaleza_operacion model:ir.model.fields,field_description:l10n_pa_edi.field_account_move__hka_naturaleza_operacion
+msgid "Nature of Operation"
+msgstr "Naturaleza de la operación"
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/account_move.py:0
+msgid "Nature of Operation %(nature)s is not valid for Document Type %(doc)s."
+msgstr "La naturaleza de la operación %(nature)s no es válida para el tipo de documento %(doc)s."
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_account_move_dgi_line__amount_net model_terms:ir.ui.view,arch_db:l10n_pa_edi.dgi_items_preview_table model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_move_form_dgi
+msgid "Net"
+msgstr "Neto"
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/account_move_dgi.py:0
+msgid "No DGI sequence configured for journal '%(journal)s'. Please configure one in the journal settings."
+msgstr "No hay una secuencia DGI configurada para el diario '%(journal)s'. Configure una en los ajustes del diario."
+
+#. module: l10n_pa_edi
+#: model_terms:ir.actions.act_window,help:l10n_pa_edi.action_hka_api_log
+msgid "No HKA API calls logged yet"
+msgstr "Aún no hay llamadas a la API HKA registradas"
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_account_invoice_filter_dgi
+msgid "Not Sent to DGI"
+msgstr "No enviadas a DGI"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,help:l10n_pa_edi.field_res_partner__dgi_razon_social model:ir.model.fields,help:l10n_pa_edi.field_res_users__dgi_razon_social
+msgid "Official business name from DGI"
+msgstr "Razón social oficial según DGI"
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/account_move_dgi.py:0 code:addons/l10n_pa_edi/wizard/dgi_anulacion_wizard.py:0
+msgid "Only accounting managers can cancel invoices in DGI."
+msgstr "Solo los administradores de contabilidad pueden anular facturas en DGI."
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/account_move_dgi.py:0
+msgid "Only accounting managers can open HKA API logs."
+msgstr "Solo los administradores de contabilidad pueden abrir los registros API HKA."
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/account_move_dgi.py:0 code:addons/l10n_pa_edi/models/dgi_payload.py:0
+msgid "Only posted invoices can be sent to DGI"
+msgstr "Solo las facturas publicadas se pueden enviar a DGI"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_account_bank_statement_line__hka_tipo_operacion model:ir.model.fields,field_description:l10n_pa_edi.field_account_move__hka_tipo_operacion
+msgid "Operation Type"
+msgstr "Tipo de operación"
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/account_move.py:0
 msgid "Operation Type %(op)s is not valid for Document Type %(doc)s."
 msgstr "El tipo de operación %(op)s no es válido para el tipo de documento %(doc)s."
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.res_config_settings_view_form
+msgid "Panama Electronic Invoicing"
+msgstr "Facturación electrónica de Panamá"
+
+#. module: l10n_pa_edi
+#: model:ir.model,name:l10n_pa_edi.model_l10n_pa_edi_payload
+msgid "Panama HKA Enviar payload"
+msgstr "Datos de envío HKA Enviar de Panamá"
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/res_partner.py:0
+msgid ""
+"Partner '%s' is missing required DGI fields:\n"
+"- %s\n"
+"\n"
+"Please complete these fields before sending invoices to DGI."
+msgstr ""
+"Al contacto '%s' le faltan campos DGI obligatorios:\n"
+"- %s\n"
+"\n"
+"Complete estos campos antes de enviar facturas a DGI."
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/dgi_payload.py:0
+msgid "Partner DGI Customer Type is not set for partner %s"
+msgstr "El tipo de cliente DGI no está definido para el contacto %s"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_account_bank_statement_line__hka_forma_pago model:ir.model.fields,field_description:l10n_pa_edi.field_account_move__hka_forma_pago
+msgid "Payment Method"
+msgstr "Forma de pago"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_account_bank_statement_line__hka_desc_forma_pago model:ir.model.fields,field_description:l10n_pa_edi.field_account_move__hka_desc_forma_pago
+msgid "Payment Method Description"
+msgstr "Descripción de la forma de pago"
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/account_move.py:0
+msgid "Payment Method Description is required when Payment Method is 99."
+msgstr "La descripción de la forma de pago es obligatoria cuando la forma de pago es 99."
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_res_partner__dgi_pais_otro model:ir.model.fields,field_description:l10n_pa_edi.field_res_users__dgi_pais_otro
+msgid "País Otro"
+msgstr "País Otro"
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/account_edi_format.py:0 model:ir.model.fields.selection,name:l10n_pa_edi.selection__hka_api_log__status__pending model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_hka_api_log_search
+msgid "Pending"
+msgstr "Pendiente"
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/res_partner.py:0
+msgid "Please enter a RUC number first"
+msgstr "Primero ingrese un número de RUC"
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/wizard/dgi_anulacion_wizard.py:0
+msgid "Please provide a cancellation reason."
+msgstr "Indique el motivo de anulación."
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/res_partner.py:0
+msgid "Please select a valid Tipo RUC (01=Natural Person, 02=Juridical Person, 03=Government)"
+msgstr "Seleccione un Tipo RUC válido (01=Persona natural, 02=Persona jurídica, 03=Gobierno)"
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_move_form_dgi
+msgid "Post the invoice before sending it to DGI."
+msgstr "Publique la factura antes de enviarla a DGI."
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/dgi_payload.py:0
+msgid "Product DGI/CPBS code is not set for product '%s' (line: %s). Required for government receivers."
+msgstr "El código DGI/CPBS de producto no está definido para el producto '%s' (línea: %s). Es obligatorio para receptores del gobierno."
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/dgi_payload.py:0
+msgid "Product DGI/CPBS code is required when the receiver is a government entity (%s)."
+msgstr "El código DGI/CPBS del producto es obligatorio cuando el receptor es una entidad de gobierno (%s)."
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_account_bank_statement_line__dgi_qr model:ir.model.fields,field_description:l10n_pa_edi.field_account_move__dgi_qr
+msgid "QR Code"
+msgstr "Código QR"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_account_move_dgi_line__quantity model_terms:ir.ui.view,arch_db:l10n_pa_edi.dgi_items_preview_table
+msgid "Quantity"
+msgstr "Cantidad"
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/res_partner.py:0
+msgid "RUC %s validated successfully. DV: %s"
+msgstr "RUC %s validado correctamente. DV: %s"
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_partner_form_dgi
+msgid "RUC Information"
+msgstr "Información del RUC"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_res_partner__dgi_ruc model:ir.model.fields,field_description:l10n_pa_edi.field_res_users__dgi_ruc
+msgid "RUC Number"
+msgstr "Número de RUC"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_res_partner__dgi_ruc_validated model:ir.model.fields,field_description:l10n_pa_edi.field_res_users__dgi_ruc_validated
+msgid "RUC Validated"
+msgstr "RUC validado"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,help:l10n_pa_edi.field_res_partner__dgi_ruc model:ir.model.fields,help:l10n_pa_edi.field_res_users__dgi_ruc
+msgid "RUC number for validation. Will be copied to VAT field after successful validation."
+msgstr "Número de RUC para la validación. Se copia al campo NIF después de una validación exitosa."
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/res_partner.py:0
+msgid "RUC validation failed: %s"
+msgstr "La validación del RUC falló: %s"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_account_tax_isc__rate
+msgid "Rate"
+msgstr "Tasa"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_res_partner__dgi_razon_social model:ir.model.fields,field_description:l10n_pa_edi.field_res_users__dgi_razon_social
+msgid "Razón Social"
+msgstr "Razón Social"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,help:l10n_pa_edi.field_dgi_anulacion_wizard__motivo_anulacion
+msgid "Reason for canceling this invoice (minimum 20 characters, maximum 500 characters)"
+msgstr "Motivo de la anulación de esta factura (mínimo 20 caracteres, máximo 500 caracteres)"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,help:l10n_pa_edi.field_account_bank_statement_line__hka_motivo_anulacion model:ir.model.fields,help:l10n_pa_edi.field_account_move__hka_motivo_anulacion
+msgid "Reason sent to HKA Anulación. Written by the cancellation wizard."
+msgstr "Motivo enviado a HKA Anulación. Lo escribe el asistente de anulación."
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,help:l10n_pa_edi.field_hka_api_log__move_id
+msgid "Related invoice/move for this API call"
+msgstr "Factura/asiento relacionado con esta llamada API"
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_hka_api_log_form
+msgid "Request"
+msgstr "Solicitud"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_hka_api_log__request_data
+msgid "Request Data"
+msgstr "Datos de la solicitud"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,help:l10n_pa_edi.field_account_bank_statement_line__hka_tipo_venta model:ir.model.fields,help:l10n_pa_edi.field_account_move__hka_tipo_venta
+msgid "Required on sales (HKA tipoVenta). Not sent on credit or debit notes."
+msgstr "Obligatorio en ventas (HKA tipoVenta). No se envía en notas de crédito ni de débito."
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,help:l10n_pa_edi.field_account_bank_statement_line__hka_fecha_inicio_contingencia model:ir.model.fields,help:l10n_pa_edi.field_account_move__hka_fecha_inicio_contingencia
+msgid "Required when Emission Type is 02 (HKA fechaInicioContingencia)."
+msgstr "Obligatorio cuando el tipo de emisión es 02 (HKA fechaInicioContingencia)."
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,help:l10n_pa_edi.field_account_bank_statement_line__hka_motivo_contingencia model:ir.model.fields,help:l10n_pa_edi.field_account_move__hka_motivo_contingencia
+msgid "Required when Emission Type is 02. Minimum 15 characters."
+msgstr "Obligatorio cuando el tipo de emisión es 02. Mínimo 15 caracteres."
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,help:l10n_pa_edi.field_account_bank_statement_line__hka_desc_forma_pago model:ir.model.fields,help:l10n_pa_edi.field_account_move__hka_desc_forma_pago
+msgid "Required when Payment Method is 99 (Other)."
+msgstr "Obligatorio cuando la forma de pago es 99 (Otro)."
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_hka_api_log_form
+msgid "Response"
+msgstr "Respuesta"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_hka_api_log__response_data
+msgid "Response Data"
+msgstr "Datos de la respuesta"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_account_bank_statement_line__hka_tipo_venta model:ir.model.fields,field_description:l10n_pa_edi.field_account_move__hka_tipo_venta
+msgid "Sale Type"
+msgstr "Tipo de venta"
 
 #. module: l10n_pa_edi
 #. odoo-python
@@ -238,136 +1973,155 @@ msgid "Sale Type must be empty when the document is not a sale."
 msgstr "El tipo de venta debe quedar vacío cuando el documento no es una venta."
 
 #. module: l10n_pa_edi
-#. odoo-python
-#: code:addons/l10n_pa_edi/models/account_move.py:0
-msgid "CAFE Delivery %(delivery)s is not valid for CAFE Format %(fmt)s."
-msgstr "La entrega de CAFE %(delivery)s no es válida para el formato CAFE %(fmt)s."
+#: model:ir.model.fields.selection,name:l10n_pa_edi.selection__account_move__hka_merge_strategy__code_tax model:ir.model.fields.selection,name:l10n_pa_edi.selection__res_company__hka_merge_strategy__code_tax
+msgid "Same product DGI code and same tax, any unit"
+msgstr "Mismo código DGI de producto y mismo impuesto, cualquier unidad"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields.selection,name:l10n_pa_edi.selection__account_move__hka_merge_strategy__code_tax_unit model:ir.model.fields.selection,name:l10n_pa_edi.selection__res_company__hka_merge_strategy__code_tax_unit
+msgid "Same product DGI code, same tax and same unit"
+msgstr "Mismo código DGI de producto, mismo impuesto y misma unidad"
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_hka_api_log_search
+msgid "Search HKA API Logs"
+msgstr "Buscar registros API HKA"
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_tax_form_hka
+msgid "Select HKA ISC rate for electronic invoicing"
+msgstr "Seleccione la tasa ISC de HKA para la facturación electrónica"
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_tax_form_hka
+msgid "Select HKA tax code for electronic invoicing"
+msgstr "Seleccione el código de impuesto HKA para la facturación electrónica"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_res_company__dgi_send_mode model:ir.model.fields,field_description:l10n_pa_edi.field_res_config_settings__dgi_send_mode
+msgid "Send Invoices to DGI"
+msgstr "Enviar facturas a DGI"
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_move_form_dgi
+msgid "Send this invoice to DGI now"
+msgstr "Enviar esta factura a DGI ahora"
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_move_form_dgi
+msgid "Send to DGI"
+msgstr "Enviar a DGI"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_account_bank_statement_line__dgi_sent_date model:ir.model.fields,field_description:l10n_pa_edi.field_account_move__dgi_sent_date
+msgid "Sent Date"
+msgstr "Fecha de envío"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_account_bank_statement_line__dgi_sent model:ir.model.fields,field_description:l10n_pa_edi.field_account_move__dgi_sent
+msgid "Sent to DGI"
+msgstr "Enviado a DGI"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,help:l10n_pa_edi.field_res_partner__dgi_ruc_validated model:ir.model.fields,help:l10n_pa_edi.field_res_users__dgi_ruc_validated
+msgid "Set only after a successful DGI RUC validation. Cannot be checked by hand."
+msgstr "Solo se marca después de una validación exitosa del RUC con DGI. No se puede marcar manualmente."
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,help:l10n_pa_edi.field_account_edi_document__dgi_manual_send
+msgid "Set when the invoice was confirmed while the company sends to DGI manually. The cron and Process now skip the document until a user clicks Send to DGI on the invoice."
+msgstr "Se marca cuando la factura se confirmó mientras la compañía envía a DGI manualmente. El cron y Procesar ahora omiten el documento hasta que un usuario haga clic en Enviar a DGI en la factura."
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_account_bank_statement_line__show_credit_note_button model:ir.model.fields,field_description:l10n_pa_edi.field_account_move__show_credit_note_button
+msgid "Show Credit Note Button"
+msgstr "Mostrar botón de nota de crédito"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_hka_api_log__status model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_hka_api_log_search
+msgid "Status"
+msgstr "Estado"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,help:l10n_pa_edi.field_account_bank_statement_line__dgi_status model:ir.model.fields,help:l10n_pa_edi.field_account_move__dgi_status
+msgid "Status from DGI (e.g., 'procesado', 'rechazado')"
+msgstr "Estado según DGI (p. ej. 'procesado', 'rechazado')"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,help:l10n_pa_edi.field_res_partner__dgi_taxpayer_status model:ir.model.fields,help:l10n_pa_edi.field_res_users__dgi_taxpayer_status
+msgid "Status from DGI (e.g., Afiliado FE)"
+msgstr "Estado según DGI (p. ej. Afiliado FE)"
 
 #. module: l10n_pa_edi
 #. odoo-python
-#: code:addons/l10n_pa_edi/models/account_move.py:0
-msgid "Contingency Start is required when Emission Type is 02."
-msgstr "El inicio de contingencia es obligatorio cuando el tipo de emisión es 02."
+#: code:addons/l10n_pa_edi/models/res_partner.py:0 model:ir.model.fields.selection,name:l10n_pa_edi.selection__hka_api_log__status__success model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_hka_api_log_form model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_hka_api_log_search
+msgid "Success"
+msgstr "Éxito"
+
+#. module: l10n_pa_edi
+#: model:ir.model,name:l10n_pa_edi.model_account_tax
+msgid "Tax"
+msgstr "Impuesto"
 
 #. module: l10n_pa_edi
 #. odoo-python
-#: code:addons/l10n_pa_edi/models/account_move.py:0
-msgid "Contingency Reason must be at least %(min)s characters when Emission Type is 02."
-msgstr "El motivo de contingencia debe tener al menos %(min)s caracteres cuando el tipo de emisión es 02."
-
-#. module: l10n_pa_edi
-#. odoo-python
-#: code:addons/l10n_pa_edi/models/account_move.py:0
-msgid "Payment Method Description is required when Payment Method is 99."
-msgstr "La descripción de la forma de pago es obligatoria cuando la forma de pago es 99."
-
-#. module: l10n_pa_edi
-#. odoo-python
-#: code:addons/l10n_pa_edi/models/res_partner.py:0
-msgid "Foreign partners can only use Tipo RUC 04 (Foreign Entity)."
-msgstr "Los contactos extranjeros solo pueden usar el tipo de RUC 04 (Entidad extranjera)."
-
-#. module: l10n_pa_edi
-#. odoo-python
-#: code:addons/l10n_pa_edi/models/res_partner.py:0
-msgid "Tipo RUC 04 (Foreign Entity) cannot be used for a Panama partner."
-msgstr "El tipo de RUC 04 (Entidad extranjera) no se puede usar en un contacto de Panamá."
-
-#. module: l10n_pa_edi
-#. odoo-python
-#: code:addons/l10n_pa_edi/models/account_move.py:0
-msgid "Tax is required on invoice line '%s'. Use a 0%% tax for exempt lines."
-msgstr "El impuesto es obligatorio en la línea de factura '%s'. Use un impuesto de 0%% para líneas exentas."
-
-#. module: l10n_pa_edi
-#. odoo-python
-#: code:addons/l10n_pa_edi/models/account_move.py:0
-msgid "Every product line must have a tax before confirming a DGI invoice. Use a 0%% tax for exempt lines."
-msgstr "Cada línea de producto debe tener un impuesto antes de confirmar una factura DGI. Use un impuesto de 0%% para líneas exentas."
-
-#. module: l10n_pa_edi
-#. odoo-python
-#: code:addons/l10n_pa_edi/models/account_move.py:0
-msgid "Tax '%s' has no HKA tax code. Map it to 00, 01, 02, 03, or 04 before confirming a DGI invoice."
-msgstr "El impuesto '%s' no tiene código HKA. Asígnelo a 00, 01, 02, 03 o 04 antes de confirmar una factura DGI."
-
-#. module: l10n_pa_edi
-#. odoo-python
-#: code:addons/l10n_pa_edi/models/account_move.py:0
+#: code:addons/l10n_pa_edi/models/dgi_payload.py:0
 msgid "Tax '%(tax)s' is HKA code %(code)s (%(expected)g%%) but its Odoo rate is %(actual)g%%."
 msgstr "El impuesto '%(tax)s' es código HKA %(code)s (%(expected)g%%) pero su tasa en Odoo es %(actual)g%%."
 
 #. module: l10n_pa_edi
 #. odoo-python
-#: code:addons/l10n_pa_edi/models/account_move.py:0
+#: code:addons/l10n_pa_edi/models/dgi_payload.py:0
+msgid "Tax '%s' has no HKA tax code. Map it to 00, 01, 02, 03, or 04 before confirming a DGI invoice."
+msgstr "El impuesto '%s' no tiene código HKA. Asígnelo a 00, 01, 02, 03 o 04 antes de confirmar una factura DGI."
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/dgi_payload.py:0
 msgid "Tax '%s' is HKA ISC (04) but has no HKA ISC rate."
 msgstr "El impuesto '%s' es ISC HKA (04) pero no tiene tasa ISC HKA."
 
 #. module: l10n_pa_edi
 #. odoo-python
-#: code:addons/l10n_pa_edi/models/account_move.py:0
-msgid "Document type %s requires the original e-factura. Create this credit/debit note from the posted invoice."
-msgstr "El tipo de documento %s requiere la e-factura original. Cree esta nota de crédito/débito desde la factura publicada."
+#: code:addons/l10n_pa_edi/models/dgi_payload.py:0
+msgid "Tax '%s' uses unsupported HKA code '%s'"
+msgstr "El impuesto '%s' usa un código HKA no admitido '%s'"
 
 #. module: l10n_pa_edi
-#. odoo-python
-#: code:addons/l10n_pa_edi/models/account_move.py:0
-msgid "Cannot send credit/debit note: referenced CUFE must be 66 characters (HKA cufeFEReferenciada). Current length: %s"
-msgstr "No se puede enviar la nota de crédito/débito: el CUFE referenciado debe tener 66 caracteres (HKA cufeFEReferenciada). Longitud actual: %s"
-
-#. module: l10n_pa_edi
-#. odoo-python
-#: code:addons/l10n_pa_edi/models/account_move.py:0
-msgid "Cannot send credit note: Original invoice date is missing for invoice %s"
-msgstr "No se puede enviar la nota de crédito: falta la fecha de la factura original %s"
-
-#. module: l10n_pa_edi
-#. odoo-python
-#: code:addons/l10n_pa_edi/models/hka_api.py:0
-msgid "Code: 102, Message: %(mensaje)s"
-msgstr "Código: 102, Mensaje: %(mensaje)s"
-
-#. module: l10n_pa_edi
-#. odoo-python
-#: code:addons/l10n_pa_edi/models/account_move.py:0
-msgid "Emission Type 03/04 (post authorization) is not supported."
-msgstr "El tipo de emisión 03/04 (autorización posterior) no está soportado."
-
-#. module: l10n_pa_edi
-#. odoo-python
-#: code:addons/l10n_pa_edi/models/account_move.py:0
-msgid "DGI settings cannot be changed after the invoice is sent."
-msgstr "Los datos DGI no se pueden cambiar después de enviar la factura."
+#: model:ir.model.fields,help:l10n_pa_edi.field_account_tax__hka_tax_code
+msgid "Tax code for HKA electronic invoicing (Panama DGI)"
+msgstr "Código de impuesto para la facturación electrónica HKA (DGI Panamá)"
 
 #. module: l10n_pa_edi
 #. odoo-python
 #: code:addons/l10n_pa_edi/models/dgi_payload.py:0
-msgid "Invoice due date is required when Payment Method is 01 (Credit)."
-msgstr "La fecha de vencimiento es obligatoria cuando la forma de pago es 01 (Crédito)."
+msgid "Tax is required on invoice line '%s'. Use a 0%% tax for exempt lines."
+msgstr "El impuesto es obligatorio en la línea de factura '%s'. Use un impuesto de 0%% para líneas exentas."
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_res_partner__dgi_taxpayer_status model:ir.model.fields,field_description:l10n_pa_edi.field_res_users__dgi_taxpayer_status
+msgid "Taxpayer Status"
+msgstr "Estado del contribuyente"
 
 #. module: l10n_pa_edi
 #. odoo-python
-#: code:addons/l10n_pa_edi/models/dgi_payload.py:0
-msgid "Each credit installment needs a due date when Payment Method is 01 (Credit)."
-msgstr "Cada cuota de crédito necesita una fecha de vencimiento cuando la forma de pago es 01 (Crédito)."
+#: code:addons/l10n_pa_edi/models/account_move_dgi.py:0
+msgid "The DGI lines cannot be built for this invoice yet."
+msgstr "Las líneas DGI aún no se pueden generar para esta factura."
 
 #. module: l10n_pa_edi
-#. odoo-python
-#: code:addons/l10n_pa_edi/models/dgi_payload.py:0
-msgid "Due-date installment."
-msgstr "Cuota a fecha de vencimiento."
+#: model:ir.model.fields,help:l10n_pa_edi.field_res_company__hka_api_url model:ir.model.fields,help:l10n_pa_edi.field_res_config_settings__hka_api_url
+msgid "The Factory HKA API endpoint URL. No default: pick the demo (https://demointegracion.thefactoryhka.com.pa) or the production endpoint explicitly so a new company never invoices against the wrong environment."
+msgstr "URL del endpoint de la API de The Factory HKA. Sin valor predeterminado: elija explícitamente el de demostración (https://demointegracion.thefactoryhka.com.pa) o el de producción para que una compañía nueva nunca facture contra el entorno equivocado."
 
 #. module: l10n_pa_edi
-#. odoo-python
-#: code:addons/l10n_pa_edi/models/account_move.py:0
-msgid "DGI does not allow cancellation more than %(hours)s hours after the invoice date (%(date)s)."
-msgstr "DGI no permite la anulación más de %(hours)s horas después de la fecha de la factura (%(date)s)."
-
-#. module: l10n_pa_edi
-#. odoo-python
-#: code:addons/l10n_pa_edi/models/dgi_payload.py:0
-msgid "Credit note total %(credit).2f exceeds referenced invoice %(origin)s total %(origin_total).2f."
-msgstr "El total de la nota de crédito %(credit).2f supera el total %(origin_total).2f de la factura referenciada %(origin)s."
+#: model:ir.model.fields,help:l10n_pa_edi.field_res_partner__dgi_country_code model:ir.model.fields,help:l10n_pa_edi.field_res_users__dgi_country_code
+msgid ""
+"The ISO country code in two chars. \n"
+"You can use this field for quick search."
+msgstr ""
+"El código ISO del país en dos caracteres.\n"
+"Puede usar este campo para una búsqueda rápida."
 
 #. module: l10n_pa_edi
 #. odoo-python
@@ -376,13 +2130,509 @@ msgid "The document is duplicated"
 msgstr "El documento está duplicado"
 
 #. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.dgi_items_preview_table
+msgid "The invoice has a negative line, so the lines are grouped into one line per tax."
+msgstr "La factura tiene una línea negativa, por lo que las líneas se agrupan en una línea por impuesto."
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_move_form_dgi
+msgid "This company sends invoices to DGI manually. Click Send to DGI to send this invoice."
+msgstr "Esta compañía envía las facturas a DGI manualmente. Haga clic en Enviar a DGI para enviar esta factura."
+
+#. module: l10n_pa_edi
 #. odoo-python
-#: code:addons/l10n_pa_edi/models/account_move.py:0
-msgid "DGI"
-msgstr "DGI"
+#: code:addons/l10n_pa_edi/models/account_move_dgi.py:0 code:addons/l10n_pa_edi/models/dgi_payload.py:0
+msgid "This document has already been sent to DGI"
+msgstr "Este documento ya fue enviado a DGI"
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_move_form_dgi
+msgid "This document has been successfully sent to DGI Panama."
+msgstr "Este documento se envió correctamente a DGI Panamá."
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/account_move_dgi.py:0
+msgid "This document is being sent by another process already."
+msgstr "Este documento ya está siendo enviado por otro proceso."
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_move_form_dgi
+msgid "This document was canceled (anulado) in DGI Panama and cannot be modified."
+msgstr "Este documento fue anulado en DGI Panamá y no se puede modificar."
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/account_move_dgi.py:0
+msgid "This invoice has already been canceled in DGI and cannot be modified."
+msgstr "Esta factura ya fue anulada en DGI y no se puede modificar."
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/wizard/dgi_anulacion_wizard.py:0
+msgid "This invoice has no HKA electronic document to cancel."
+msgstr "Esta factura no tiene un documento electrónico HKA para anular."
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/account_move_dgi.py:0 code:addons/l10n_pa_edi/wizard/dgi_anulacion_wizard.py:0
+msgid "This invoice has not been sent to DGI yet."
+msgstr "Esta factura aún no ha sido enviada a DGI."
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_move_form_dgi
+msgid "This invoice is queued for DGI. Use Process now or wait for the electronic invoicing cron."
+msgstr "Esta factura está en cola para DGI. Use Procesar ahora o espere al cron de facturación electrónica."
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_partner_form_dgi
+msgid "This partner is classified as a foreign customer. Please ensure identification type and number are provided."
+msgstr "Este contacto está clasificado como cliente extranjero. Asegúrese de indicar el tipo y el número de identificación."
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_partner_form_dgi
+msgid "This partner's RUC has been validated with DGI Panama."
+msgstr "El RUC de este contacto fue validado con DGI Panamá."
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_account_journal_form_dgi
+msgid ""
+"This sequence will be used for customer invoices and credit notes\n"
+"                                when DGI electronic invoicing is enabled."
+msgstr "Esta secuencia se usará para las facturas de cliente y las notas de crédito cuando la facturación electrónica DGI esté activada."
+
+#. module: l10n_pa_edi
+#: model_terms:ir.actions.act_window,help:l10n_pa_edi.action_hka_api_log
+msgid ""
+"This view shows all API calls made to The Factory HKA for Panama DGI electronic invoicing.\n"
+"                Each entry includes request/response data, status, and timing information."
+msgstr "Esta vista muestra todas las llamadas API hechas a The Factory HKA para la facturación electrónica de DGI Panamá. Cada entrada incluye los datos de solicitud/respuesta, el estado y la duración."
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_res_partner__dgi_tipo_cliente_fe model:ir.model.fields,field_description:l10n_pa_edi.field_res_users__dgi_tipo_cliente_fe
+msgid "Tipo Cliente FE"
+msgstr "Tipo Cliente FE"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_res_partner__dgi_tipo_contribuyente model:ir.model.fields,field_description:l10n_pa_edi.field_res_users__dgi_tipo_contribuyente
+msgid "Tipo Contribuyente"
+msgstr "Tipo Contribuyente"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_res_partner__dgi_tipo_identificacion_extranjero model:ir.model.fields,field_description:l10n_pa_edi.field_res_users__dgi_tipo_identificacion_extranjero
+msgid "Tipo Identificación Extranjero"
+msgstr "Tipo Identificación Extranjero"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_res_partner__dgi_tipo_ruc model:ir.model.fields,field_description:l10n_pa_edi.field_res_users__dgi_tipo_ruc
+msgid "Tipo RUC"
+msgstr "Tipo RUC"
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/res_partner.py:0
+msgid "Tipo RUC 04 (Foreign Entity) cannot be used for a Panama partner."
+msgstr "El tipo de RUC 04 (Entidad extranjera) no se puede usar en un contacto de Panamá."
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_hka_api_log_search
+msgid "Today"
+msgstr "Hoy"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_account_move_dgi_line__amount_total model_terms:ir.ui.view,arch_db:l10n_pa_edi.dgi_items_preview_table model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_move_form_dgi
+msgid "Total"
+msgstr "Total"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,help:l10n_pa_edi.field_res_partner__dgi_tipo_ruc model:ir.model.fields,help:l10n_pa_edi.field_res_users__dgi_tipo_ruc
+msgid "Type of RUC for DGI Panama"
+msgstr "Tipo de RUC para DGI Panamá"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,help:l10n_pa_edi.field_account_bank_statement_line__hka_tipo_documento model:ir.model.fields,help:l10n_pa_edi.field_account_move__hka_tipo_documento
+msgid "Type of fiscal document (computed from invoice type, can be overridden). Not copied: a duplicate or a credit note recomputes it from its own move type and receiver."
+msgstr "Tipo de documento fiscal (calculado según el tipo de factura, se puede cambiar). No se copia: un duplicado o una nota de crédito lo recalcula según su propio tipo de asiento y receptor."
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,help:l10n_pa_edi.field_res_partner__dgi_tipo_identificacion_extranjero model:ir.model.fields,help:l10n_pa_edi.field_res_users__dgi_tipo_identificacion_extranjero
+msgid "Type of identification for foreign customers"
+msgstr "Tipo de identificación para clientes extranjeros"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,help:l10n_pa_edi.field_res_partner__dgi_tipo_contribuyente model:ir.model.fields,help:l10n_pa_edi.field_res_users__dgi_tipo_contribuyente
+msgid "Type of taxpayer (not sent if foreign)"
+msgstr "Tipo de contribuyente (no se envía si es extranjero)"
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/dgi_payload.py:0
+msgid "UOM DGI code is not set for UOM '%s' (line: %s)"
+msgstr "El código DGI de unidad de medida no está definido para la unidad '%s' (línea: %s)"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,help:l10n_pa_edi.field_account_bank_statement_line__dgi_cufe model:ir.model.fields,help:l10n_pa_edi.field_account_move__dgi_cufe
+msgid "Unique Electronic Invoice Code"
+msgstr "Código Único de Factura Electrónica"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_account_move_dgi_line__uom model_terms:ir.ui.view,arch_db:l10n_pa_edi.dgi_items_preview_table
+msgid "Unit"
+msgstr "Unidad"
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.dgi_items_preview_table
+msgid "Unit Discount"
+msgstr "Descuento unitario"
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.dgi_items_preview_table
+msgid "Unit Price"
+msgstr "Precio unitario"
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.res_config_settings_view_form
+msgid "Unit sent on lines merged with an \"any unit\" strategy. It must be a unit of the DGI catalog."
+msgstr "Unidad que se envía en las líneas combinadas con una estrategia de \"cualquier unidad\". Debe ser una unidad del catálogo DGI."
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/dgi_payload.py:0
+msgid "Unknown"
+msgstr "Desconocido"
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/account_edi_format.py:0 code:addons/l10n_pa_edi/wizard/dgi_anulacion_wizard.py:0
+msgid "Unknown error"
+msgstr "Error desconocido"
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/dgi_payload.py:0
+msgid "Unknown product"
+msgstr "Producto desconocido"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_account_journal__use_dgi_electronic_invoicing
+msgid "Use DGI Electronic Invoicing"
+msgstr "Usar facturación electrónica DGI"
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_partner_form_dgi
+msgid "VAT/Tax ID"
+msgstr "NIF/RUC"
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_partner_form_dgi
+msgid "Validate RUC"
+msgstr "Validar RUC"
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_partner_form_dgi
+msgid "Validate RUC with DGI Panama"
+msgstr "Validar RUC con DGI Panamá"
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_partner_form_dgi
+msgid "Validated Information"
+msgstr "Información validada"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_res_partner__dgi_ruc_validation_date model:ir.model.fields,field_description:l10n_pa_edi.field_res_users__dgi_ruc_validation_date
+msgid "Validation Date"
+msgstr "Fecha de validación"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,help:l10n_pa_edi.field_res_partner__dgi_dv model:ir.model.fields,help:l10n_pa_edi.field_res_users__dgi_dv
+msgid "Verification digit for RUC"
+msgstr "Dígito verificador del RUC"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_res_company__hka_verify_ssl model:ir.model.fields,field_description:l10n_pa_edi.field_res_config_settings__hka_verify_ssl
+msgid "Verify SSL"
+msgstr "Verificar SSL"
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.res_config_settings_view_form
+msgid "Verify SSL certificates"
+msgstr "Verificar certificados SSL"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_account_edi_document__dgi_manual_send
+msgid "Wait for Manual Send to DGI"
+msgstr "Esperar envío manual a DGI"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_account_bank_statement_line__dgi_manual_send_pending model:ir.model.fields,field_description:l10n_pa_edi.field_account_move__dgi_manual_send_pending
+msgid "Waiting for Manual Send to DGI"
+msgstr "Esperando envío manual a DGI"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,help:l10n_pa_edi.field_account_bank_statement_line__hka_merge_strategy model:ir.model.fields,help:l10n_pa_edi.field_account_move__hka_merge_strategy
+msgid "Which lines are merged into one e-factura line when line merging is on. Defaults from the company setting."
+msgstr "Qué líneas se combinan en una sola línea de e-factura cuando la combinación de líneas está activada. El valor predeterminado viene del ajuste de la compañía."
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/hka_api.py:0
+msgid "You need invoicing rights to call the HKA electronic invoice API."
+msgstr "Necesita permisos de facturación para llamar a la API de factura electrónica HKA."
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.res_config_settings_view_form
+msgid "[und] Unidad"
+msgstr "[und] Unidad"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,help:l10n_pa_edi.field_hka_api_log__document_key
+msgid "codigoSucursalEmisor|puntoFacturacionFiscal|tipoDocumento|numeroDocumentoFiscal of the HKA document this call concerns."
+msgstr "codigoSucursalEmisor|puntoFacturacionFiscal|tipoDocumento|numeroDocumentoFiscal del documento HKA al que se refiere esta llamada."
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.res_config_settings_view_form
+msgid "https://demointegracion.thefactoryhka.com.pa"
+msgstr "https://demointegracion.thefactoryhka.com.pa"
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/account_journal.py:0
+msgid "implementation must be 'No gap' (DGI numbers are consecutive)"
+msgstr "la implementación debe ser 'Sin hueco' (los números DGI son consecutivos)"
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/account_journal.py:0
+msgid "prefix and suffix must be empty (digits only)"
+msgstr "el prefijo y el sufijo deben estar vacíos (solo dígitos)"
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/account_journal.py:0
+msgid "sequence size must be %(size)d digits"
+msgstr "el tamaño de la secuencia debe ser de %(size)d dígitos"
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/account_journal.py:0
+msgid "subsequences per date range must be off"
+msgstr "las subsecuencias por rango de fechas deben estar desactivadas"
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/dgi_payload.py:0
+msgid "total with tax"
+msgstr "total con impuestos"
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/dgi_payload.py:0
+msgid "untaxed total"
+msgstr "total sin impuestos"
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.dgi_items_preview_table
+msgid "— DGI lines:"
+msgstr "— Líneas DGI:"
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/hka_api.py:0
+msgid "HKA 102 (duplicate): HKA already holds this document from the unanswered attempt in HKA API log #%s. CUFE taken from the duplicate reply."
+msgstr "HKA 102 (duplicado): HKA ya tiene este documento del intento sin respuesta del registro API HKA n.º %s. CUFE tomado de la respuesta de duplicado."
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/account_edi_format.py:0
+msgid "DGI had already canceled this invoice (HKA API log #%s). Cancellation completed in Odoo."
+msgstr "DGI ya había anulado esta factura (registro API HKA n.º %s). Anulación completada en Odoo."
 
 #. module: l10n_pa_edi
 #. odoo-python
 #: code:addons/l10n_pa_edi/models/account_move.py:0
-msgid "DGI Error"
-msgstr "Error DGI"
+msgid "Odoo cannot cancel invoice %(invoice)s, so nothing was sent to DGI. Fix this first: %(reason)s"
+msgstr "Odoo no puede cancelar la factura %(invoice)s, por lo que no se envió nada a DGI. Corrija esto primero: %(reason)s"
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.dgi_items_preview_table
+msgid "Some lines were kept apart so the tax on every line matches the invoice to the cent."
+msgstr "Algunas líneas se mantuvieron separadas para que el impuesto de cada línea coincida con la factura al centavo."
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields.selection,name:l10n_pa_edi.selection__account_move__hka_merge_strategy__none model:ir.model.fields.selection,name:l10n_pa_edi.selection__res_company__hka_merge_strategy__none
+msgid "No merge, except invoices with negative lines"
+msgstr "Sin combinar, excepto facturas con líneas negativas"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_account_move_dgi_line__currency_id
+msgid "Currency"
+msgstr "Moneda"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_account_move_dgi_line__custom_text
+msgid "Custom Text"
+msgstr "Texto personalizado"
+
+#. module: l10n_pa_edi
+#: model:ir.model,name:l10n_pa_edi.model_account_move_dgi_line
+msgid "DGI Line of an Invoice"
+msgstr "Línea DGI de una factura"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_account_bank_statement_line__dgi_line_ids model:ir.model.fields,field_description:l10n_pa_edi.field_account_move__dgi_line_ids model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_move_form_dgi
+msgid "DGI Lines"
+msgstr "Líneas DGI"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,help:l10n_pa_edi.field_res_company__hka_rename_merged_lines model:ir.model.fields,help:l10n_pa_edi.field_res_config_settings__hka_rename_merged_lines
+msgid "Default for new invoices: let the user replace the text of each merged e-factura line, which is otherwise the names of its invoice lines, in the DGI Lines tab of the invoice."
+msgstr "Valor predeterminado para facturas nuevas: permite al usuario reemplazar el texto de cada línea combinada de la e-factura, que de otro modo son los nombres de sus líneas de factura, en la pestaña Líneas DGI de la factura."
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.res_config_settings_view_form
+msgid "Default for new invoices: type your own text for each merged e-factura line in the DGI Lines tab, instead of the names of its invoice lines. Can be switched on or off on each invoice."
+msgstr "Valor predeterminado para facturas nuevas: escriba su propio texto para cada línea combinada de la e-factura en la pestaña Líneas DGI, en lugar de los nombres de sus líneas de factura. Se puede activar o desactivar en cada factura."
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,help:l10n_pa_edi.field_account_move_dgi_line__text
+msgid "Description of this line on the e-factura. Editable on merged lines; clear it to go back to the invoice line names."
+msgstr "Descripción de esta línea en la e-factura. Editable en las líneas combinadas; bórrela para volver a los nombres de las líneas de factura."
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,help:l10n_pa_edi.field_account_move_dgi_line__group_key
+msgid "Identifies the merged line this text belongs to. Empty for a line that is not merged."
+msgstr "Identifica la línea combinada a la que pertenece este texto. Vacío para una línea que no está combinada."
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_account_move_dgi_line__is_renamed
+msgid "Is Renamed"
+msgstr "Renombrada"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_account_move_dgi_line__default_text
+msgid "Line Names"
+msgstr "Nombres de las líneas"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_account_move_dgi_line__group_key
+msgid "Merge Group"
+msgstr "Grupo de combinación"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_account_move_dgi_line__is_merged
+msgid "Merged"
+msgstr "Combinada"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_account_bank_statement_line__hka_rename_merged_lines model:ir.model.fields,field_description:l10n_pa_edi.field_account_move__hka_rename_merged_lines model:ir.model.fields,field_description:l10n_pa_edi.field_res_company__hka_rename_merged_lines model:ir.model.fields,field_description:l10n_pa_edi.field_res_config_settings__hka_rename_merged_lines
+msgid "Rename Merged Lines"
+msgstr "Renombrar líneas combinadas"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,help:l10n_pa_edi.field_account_bank_statement_line__hka_rename_merged_lines model:ir.model.fields,help:l10n_pa_edi.field_account_move__hka_rename_merged_lines
+msgid "Replace the text of each merged e-factura line, which is otherwise the names of its invoice lines, with a text of your own. Edit it in the DGI Lines tab after saving the invoice."
+msgstr "Reemplace el texto de cada línea combinada de la e-factura, que de otro modo son los nombres de sus líneas de factura, por un texto propio. Edítelo en la pestaña Líneas DGI después de guardar la factura."
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_account_move_dgi_line__text
+msgid "Text Sent to DGI"
+msgstr "Texto enviado a DGI"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,help:l10n_pa_edi.field_account_move_dgi_line__default_text
+msgid "Text sent when no text is entered: the names of the invoice lines behind this DGI line."
+msgstr "Texto que se envía cuando no se escribe ninguno: los nombres de las líneas de factura que forman esta línea DGI."
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/account_move_dgi_line.py:0
+msgid "The text of a DGI line must have between %(min)s and %(max)s characters. Current length: %(length)s."
+msgstr "El texto de una línea DGI debe tener entre %(min)s y %(max)s caracteres. Longitud actual: %(length)s."
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.dgi_items_preview_table
+msgid "Type your own text on a merged line in the list below. Clear it to go back to the invoice line names. Lines that are not merged take their text from the invoice line."
+msgstr "Escriba su propio texto en una línea combinada de la lista inferior. Bórrelo para volver a los nombres de las líneas de factura. Las líneas que no están combinadas toman su texto de la línea de factura."
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/wizard/dgi_anulacion_wizard.py:0
+msgid "%(user)s confirmed from the HKA portal that DGI canceled this invoice (unanswered request: HKA API log #%(log)s)."
+msgstr "%(user)s confirmó en el portal de HKA que la DGI anuló esta factura (solicitud sin respuesta: registro de API HKA n.º %(log)s)."
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_dgi_anulacion_wizard_form
+msgid ""
+"An earlier cancellation request for this invoice got no answer from HKA,\n"
+"                    so DGI may already have canceled it. Check the document in the HKA portal.\n"
+"                    If it is canceled there, tick the box below and Odoo finishes the\n"
+"                    cancellation without calling HKA again. Otherwise leave it empty and\n"
+"                    the request is sent again."
+msgstr "Una solicitud de anulación anterior de esta factura no recibió respuesta de HKA, por lo que la DGI puede haberla anulado ya. Revise el documento en el portal de HKA. Si allí aparece anulado, marque la casilla inferior y Odoo termina la anulación sin volver a llamar a HKA. De lo contrario déjela vacía y la solicitud se envía de nuevo."
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,help:l10n_pa_edi.field_dgi_anulacion_wizard__confirmed_in_dgi
+msgid "An earlier cancellation request got no answer from HKA. Tick this only after checking in the HKA portal that the document is canceled: Odoo then cancels the invoice without calling HKA again."
+msgstr "Una solicitud de anulación anterior no recibió respuesta de HKA. Márquela solo después de comprobar en el portal de HKA que el documento está anulado: Odoo cancela entonces la factura sin volver a llamar a HKA."
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/account_move_dgi.py:0
+msgid "Cannot cancel: Invoice %s is processed in DGI. Use Request Cancel on the invoice first."
+msgstr "No se puede cancelar: la factura %s está procesada en la DGI. Use primero Solicitar cancelación en la factura."
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_dgi_anulacion_wizard__confirmed_in_dgi
+msgid "DGI already shows this invoice as canceled"
+msgstr "La DGI ya muestra esta factura como anulada"
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_dgi_anulacion_wizard__anulacion_unanswered
+msgid "Earlier Request Unanswered"
+msgstr "Solicitud anterior sin respuesta"
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/hka_api.py:0
+msgid "HKA electronic invoicing is not configured for company %(company)s. Missing: %(fields)s. Set them under Settings > Panama Electronic Invoicing."
+msgstr "La facturación electrónica HKA no está configurada para la compañía %(company)s. Falta: %(fields)s. Configúrelo en Ajustes > Facturación electrónica de Panamá."
+
+#. module: l10n_pa_edi
+#: model:ir.model.fields,field_description:l10n_pa_edi.field_account_bank_statement_line__use_dgi_electronic_invoicing model:ir.model.fields,field_description:l10n_pa_edi.field_account_move__use_dgi_electronic_invoicing
+msgid "Journal Sends to DGI"
+msgstr "El diario envía a la DGI"
+
+#. module: l10n_pa_edi
+#: model_terms:ir.ui.view,arch_db:l10n_pa_edi.view_hka_api_log_form
+msgid "No Answer"
+msgstr "Sin respuesta"
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/dgi_payload.py:0
+msgid "Tax '%(tax)s' has no HKA code (base=%(base).2f, tax=%(amount).2f)"
+msgstr "El impuesto '%(tax)s' no tiene código HKA (base=%(base).2f, impuesto=%(amount).2f)"
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/wizard/dgi_anulacion_wizard.py:0
+msgid "There is no unanswered cancellation request for this invoice, so the cancellation has to be sent to DGI."
+msgstr "No hay ninguna solicitud de anulación sin respuesta para esta factura, por lo que la anulación debe enviarse a la DGI."
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/dgi_payload.py:0
+msgid "Cannot send to DGI: this invoice has a negative line and a line that carries both ISC and ITBMS. Replace the negative line by a discount on the invoice lines, or put it on a credit note."
+msgstr "No se puede enviar a la DGI: esta factura tiene una línea negativa y una línea que lleva ISC e ITBMS a la vez. Sustituya la línea negativa por un descuento en las líneas de la factura, o pásela a una nota de crédito."
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/account_move_dgi.py:0
+msgid "Invoice %(invoice)s may already be registered in DGI: HKA API log #%(log)s shows a send that was accepted or got no answer. Send it to DGI again first; Odoo then takes over the result from HKA."
+msgstr "La factura %(invoice)s puede estar ya registrada en la DGI: el registro de API HKA n.º %(log)s muestra un envío aceptado o sin respuesta. Envíela primero de nuevo a la DGI; Odoo toma entonces el resultado de HKA."
+
+#. module: l10n_pa_edi
+#. odoo-python
+#: code:addons/l10n_pa_edi/models/dgi_payload.py:0
+msgid "The e-factura lines do not add up to the invoice %(label)s: lines=%(payload).2f, invoice=%(move_amount).2f."
+msgstr "Las líneas de la e-factura no suman el %(label)s de la factura: líneas=%(payload).2f, factura=%(move_amount).2f."

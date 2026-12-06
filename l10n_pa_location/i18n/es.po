@@ -17,6 +17,277 @@ msgid "Number of Districts"
 msgstr "Número de distritos"
 
 #. module: l10n_pa_location
+#. odoo-python
+#: code:addons/l10n_pa_location/models/l10n_pa_corregimiento.py:0
+msgid "CODIGO_UBICACION must be in format X-Y-Z (e.g., 8-8-1)"
+msgstr "CODIGO_UBICACION debe tener el formato X-Y-Z (p. ej., 8-8-1)"
+
+#. module: l10n_pa_location
+#: model_terms:ir.ui.view,arch_db:l10n_pa_location.view_l10n_pa_corregimiento_search
+msgid "Cabecera"
+msgstr "Cabecera"
+
+#. module: l10n_pa_location
+#: model_terms:ir.ui.view,arch_db:l10n_pa_location.view_l10n_pa_corregimiento_search
+msgid "Cabecera Only"
+msgstr "Solo cabeceras"
+
+#. module: l10n_pa_location
+#: model:ir.model.fields,field_description:l10n_pa_location.field_res_partner__l10n_pa_location_display model:ir.model.fields,field_description:l10n_pa_location.field_res_users__l10n_pa_location_display
+msgid "Complete Location"
+msgstr "Ubicación completa"
+
+#. module: l10n_pa_location
+#: model:ir.model.fields,field_description:l10n_pa_location.field_l10n_pa_corregimiento__complete_name model:ir.model.fields,field_description:l10n_pa_location.field_l10n_pa_distrito__complete_name
+msgid "Complete Name"
+msgstr "Nombre completo"
+
+#. module: l10n_pa_location
+#: model:ir.model.fields,help:l10n_pa_location.field_res_partner__l10n_pa_location_display model:ir.model.fields,help:l10n_pa_location.field_res_users__l10n_pa_location_display
+msgid "Complete Panama location hierarchy for display"
+msgstr "Jerarquía completa de la ubicación en Panamá, para mostrar"
+
+#. module: l10n_pa_location
+#: model:ir.model.fields,help:l10n_pa_location.field_l10n_pa_corregimiento__codigo_ubicacion
+msgid "Complete location code in format: PROVINCIA-DISTRITO-CORREGIMIENTO (e.g., 8-8-1)"
+msgstr "Código de ubicación completo con el formato PROVINCIA-DISTRITO-CORREGIMIENTO (p. ej., 8-8-1)"
+
+#. module: l10n_pa_location
+#: model:ir.model,name:l10n_pa_location.model_res_partner
+msgid "Contact"
+msgstr "Contacto"
+
+#. module: l10n_pa_location
+#: model:ir.model.fields,field_description:l10n_pa_location.field_res_partner__l10n_pa_corregimiento_id model:ir.model.fields,field_description:l10n_pa_location.field_res_users__l10n_pa_corregimiento_id model_terms:ir.ui.view,arch_db:l10n_pa_location.view_l10n_pa_corregimiento_form model_terms:ir.ui.view,arch_db:l10n_pa_location.view_partner_form_l10n_pa
+msgid "Corregimiento"
+msgstr "Corregimiento"
+
+#. module: l10n_pa_location
+#: model:ir.model.fields,field_description:l10n_pa_location.field_l10n_pa_corregimiento__code
+msgid "Corregimiento Code"
+msgstr "Código del corregimiento"
+
+#. module: l10n_pa_location
+#: model:ir.model.fields,field_description:l10n_pa_location.field_l10n_pa_corregimiento__name
+msgid "Corregimiento Name"
+msgstr "Nombre del corregimiento"
+
+#. module: l10n_pa_location
+#: model:ir.model.fields,help:l10n_pa_location.field_l10n_pa_corregimiento__code
+msgid "Corregimiento code (third part of CODIGO_UBICACION: X-Y-Z)"
+msgstr "Código del corregimiento (tercera parte de CODIGO_UBICACION: X-Y-Z)"
+
+#. module: l10n_pa_location
+#: model:ir.model.fields,help:l10n_pa_location.field_res_partner__l10n_pa_corregimiento_id model:ir.model.fields,help:l10n_pa_location.field_res_users__l10n_pa_corregimiento_id
+msgid "Corregimiento within the selected district"
+msgstr "Corregimiento dentro del distrito seleccionado"
+
+#. module: l10n_pa_location
+#: model:ir.actions.act_window,name:l10n_pa_location.action_l10n_pa_corregimiento model:ir.model.fields,field_description:l10n_pa_location.field_l10n_pa_distrito__corregimiento_ids model:ir.ui.menu,name:l10n_pa_location.menu_l10n_pa_corregimiento model_terms:ir.ui.view,arch_db:l10n_pa_location.view_l10n_pa_corregimiento_tree model_terms:ir.ui.view,arch_db:l10n_pa_location.view_l10n_pa_distrito_form
+msgid "Corregimientos"
+msgstr "Corregimientos"
+
+#. module: l10n_pa_location
+#: model_terms:ir.actions.act_window,help:l10n_pa_location.action_l10n_pa_corregimiento
+msgid "Corregimientos are the third-level administrative divisions in Panama."
+msgstr "Los corregimientos son la división administrativa de tercer nivel en Panamá."
+
+#. module: l10n_pa_location
+#: model:ir.model.fields,help:l10n_pa_location.field_l10n_pa_distrito__corregimiento_ids
+msgid "Corregimientos within this district"
+msgstr "Corregimientos de este distrito"
+
+#. module: l10n_pa_location
+#: model:ir.model.fields,field_description:l10n_pa_location.field_l10n_pa_corregimiento__country_id model:ir.model.fields,field_description:l10n_pa_location.field_l10n_pa_distrito__country_id
+msgid "Country"
+msgstr "País"
+
+#. module: l10n_pa_location
+#: model:ir.model,name:l10n_pa_location.model_res_country_state
+msgid "Country state"
+msgstr "Provincia"
+
+#. module: l10n_pa_location
+#: model_terms:ir.actions.act_window,help:l10n_pa_location.action_l10n_pa_corregimiento
+msgid "Create a new corregimiento"
+msgstr "Crear un corregimiento"
+
+#. module: l10n_pa_location
+#: model_terms:ir.actions.act_window,help:l10n_pa_location.action_l10n_pa_distrito
+msgid "Create a new district"
+msgstr "Crear un distrito"
+
+#. module: l10n_pa_location
+#: model:ir.model.fields,field_description:l10n_pa_location.field_l10n_pa_corregimiento__create_uid model:ir.model.fields,field_description:l10n_pa_location.field_l10n_pa_distrito__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: l10n_pa_location
+#: model:ir.model.fields,field_description:l10n_pa_location.field_l10n_pa_corregimiento__create_date model:ir.model.fields,field_description:l10n_pa_location.field_l10n_pa_distrito__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: l10n_pa_location
+#: model:ir.model.fields,field_description:l10n_pa_location.field_l10n_pa_corregimiento__display_name model:ir.model.fields,field_description:l10n_pa_location.field_l10n_pa_distrito__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: l10n_pa_location
+#: model:ir.model.fields,field_description:l10n_pa_location.field_l10n_pa_corregimiento__distrito_id model_terms:ir.ui.view,arch_db:l10n_pa_location.view_l10n_pa_corregimiento_search model_terms:ir.ui.view,arch_db:l10n_pa_location.view_l10n_pa_distrito_form model_terms:ir.ui.view,arch_db:l10n_pa_location.view_partner_form_l10n_pa
+msgid "District"
+msgstr "Distrito"
+
+#. module: l10n_pa_location
+#: model:ir.model.fields,field_description:l10n_pa_location.field_res_partner__l10n_pa_distrito_id model:ir.model.fields,field_description:l10n_pa_location.field_res_users__l10n_pa_distrito_id
+msgid "District (Distrito)"
+msgstr "Distrito"
+
+#. module: l10n_pa_location
+#: model:ir.model.fields,help:l10n_pa_location.field_l10n_pa_corregimiento__distrito_id
+msgid "District (Distrito) this corregimiento belongs to"
+msgstr "Distrito al que pertenece este corregimiento"
+
+#. module: l10n_pa_location
+#: model:ir.model.fields,help:l10n_pa_location.field_res_partner__l10n_pa_distrito_id model:ir.model.fields,help:l10n_pa_location.field_res_users__l10n_pa_distrito_id
+msgid "District (Distrito) within the selected province"
+msgstr "Distrito dentro de la provincia seleccionada"
+
+#. module: l10n_pa_location
+#: model:ir.model.fields,field_description:l10n_pa_location.field_l10n_pa_distrito__code
+msgid "District Code"
+msgstr "Código del distrito"
+
+#. module: l10n_pa_location
 #: model:ir.model.fields,field_description:l10n_pa_location.field_l10n_pa_distrito__name
-msgid "Name"
-msgstr "Nombre"
+msgid "District Name"
+msgstr "Nombre del distrito"
+
+#. module: l10n_pa_location
+#: model:ir.model.fields,help:l10n_pa_location.field_l10n_pa_distrito__code
+msgid "District code (second part of CODIGO_UBICACION: X-Y-Z)"
+msgstr "Código del distrito (segunda parte de CODIGO_UBICACION: X-Y-Z)"
+
+#. module: l10n_pa_location
+#: model:ir.model.constraint,message:l10n_pa_location.constraint_l10n_pa_distrito_code_state_uniq
+msgid "District code must be unique per province!"
+msgstr "El código del distrito debe ser único por provincia."
+
+#. module: l10n_pa_location
+#: model:ir.actions.act_window,name:l10n_pa_location.action_l10n_pa_distrito model:ir.model.fields,field_description:l10n_pa_location.field_res_country_state__distrito_ids model:ir.ui.menu,name:l10n_pa_location.menu_l10n_pa_distrito model_terms:ir.ui.view,arch_db:l10n_pa_location.view_l10n_pa_distrito_tree
+msgid "Districts"
+msgstr "Distritos"
+
+#. module: l10n_pa_location
+#: model_terms:ir.actions.act_window,help:l10n_pa_location.action_l10n_pa_distrito
+msgid "Districts (Distritos) are the second-level administrative divisions in Panama."
+msgstr "Los distritos son la división administrativa de segundo nivel en Panamá."
+
+#. module: l10n_pa_location
+#: model:ir.model.fields,help:l10n_pa_location.field_res_country_state__distrito_ids
+msgid "Districts (Distritos) within this province"
+msgstr "Distritos de esta provincia"
+
+#. module: l10n_pa_location
+#: model_terms:ir.ui.view,arch_db:l10n_pa_location.view_l10n_pa_corregimiento_search model_terms:ir.ui.view,arch_db:l10n_pa_location.view_l10n_pa_distrito_search
+msgid "Group By"
+msgstr "Agrupar por"
+
+#. module: l10n_pa_location
+#: model:ir.model.fields,field_description:l10n_pa_location.field_l10n_pa_corregimiento__id model:ir.model.fields,field_description:l10n_pa_location.field_l10n_pa_distrito__id
+msgid "ID"
+msgstr "ID"
+
+#. module: l10n_pa_location
+#: model:ir.model.fields,help:l10n_pa_location.field_l10n_pa_corregimiento__is_cabecera
+msgid "Indicates if this is the district head (cabecera)"
+msgstr "Indica si es la cabecera del distrito"
+
+#. module: l10n_pa_location
+#: model:ir.model.fields,field_description:l10n_pa_location.field_l10n_pa_corregimiento__is_cabecera
+msgid "Is Cabecera"
+msgstr "Es cabecera"
+
+#. module: l10n_pa_location
+#: model:ir.model.fields,field_description:l10n_pa_location.field_l10n_pa_corregimiento__write_uid model:ir.model.fields,field_description:l10n_pa_location.field_l10n_pa_distrito__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: l10n_pa_location
+#: model:ir.model.fields,field_description:l10n_pa_location.field_l10n_pa_corregimiento__write_date model:ir.model.fields,field_description:l10n_pa_location.field_l10n_pa_distrito__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: l10n_pa_location
+#: model:ir.model.fields,field_description:l10n_pa_location.field_res_partner__l10n_pa_codigo_ubicacion model:ir.model.fields,field_description:l10n_pa_location.field_res_users__l10n_pa_codigo_ubicacion
+msgid "Location Code"
+msgstr "Código de ubicación"
+
+#. module: l10n_pa_location
+#: model:ir.model.fields,field_description:l10n_pa_location.field_l10n_pa_corregimiento__codigo_ubicacion
+msgid "Location Code (CODIGO_UBICACION)"
+msgstr "Código de ubicación (CODIGO_UBICACION)"
+
+#. module: l10n_pa_location
+#: model:ir.model.constraint,message:l10n_pa_location.constraint_l10n_pa_corregimiento_codigo_ubicacion_uniq
+msgid "Location code (CODIGO_UBICACION) must be unique!"
+msgstr "El código de ubicación (CODIGO_UBICACION) debe ser único."
+
+#. module: l10n_pa_location
+#: model:ir.model.fields,help:l10n_pa_location.field_l10n_pa_corregimiento__name
+msgid "Name of the corregimiento"
+msgstr "Nombre del corregimiento"
+
+#. module: l10n_pa_location
+#: model:ir.model.fields,help:l10n_pa_location.field_l10n_pa_distrito__name
+msgid "Name of the district (distrito)"
+msgstr "Nombre del distrito"
+
+#. module: l10n_pa_location
+#: model:ir.model.fields,field_description:l10n_pa_location.field_l10n_pa_distrito__corregimiento_count
+msgid "Number of Corregimientos"
+msgstr "Número de corregimientos"
+
+#. module: l10n_pa_location
+#: model:ir.model.fields,help:l10n_pa_location.field_res_partner__l10n_pa_codigo_ubicacion model:ir.model.fields,help:l10n_pa_location.field_res_users__l10n_pa_codigo_ubicacion
+msgid "Official location code (CODIGO_UBICACION) for DGI documents"
+msgstr "Código de ubicación oficial (CODIGO_UBICACION) para los documentos de la DGI"
+
+#. module: l10n_pa_location
+#: model:ir.model,name:l10n_pa_location.model_l10n_pa_corregimiento
+msgid "Panama Corregimiento"
+msgstr "Corregimiento de Panamá"
+
+#. module: l10n_pa_location
+#: model:ir.model,name:l10n_pa_location.model_l10n_pa_distrito
+msgid "Panama District"
+msgstr "Distrito de Panamá"
+
+#. module: l10n_pa_location
+#: model:ir.ui.menu,name:l10n_pa_location.menu_l10n_pa_location_root
+msgid "Panama Locations"
+msgstr "Ubicaciones de Panamá"
+
+#. module: l10n_pa_location
+#: model:ir.model.fields,field_description:l10n_pa_location.field_l10n_pa_corregimiento__state_id model:ir.model.fields,field_description:l10n_pa_location.field_l10n_pa_distrito__state_id model_terms:ir.ui.view,arch_db:l10n_pa_location.view_l10n_pa_corregimiento_search model_terms:ir.ui.view,arch_db:l10n_pa_location.view_l10n_pa_distrito_search
+msgid "Province"
+msgstr "Provincia"
+
+#. module: l10n_pa_location
+#: model:ir.model.fields,help:l10n_pa_location.field_l10n_pa_corregimiento__state_id
+msgid "Province (Provincia) this corregimiento belongs to"
+msgstr "Provincia a la que pertenece este corregimiento"
+
+#. module: l10n_pa_location
+#: model:ir.model.fields,help:l10n_pa_location.field_l10n_pa_distrito__state_id
+msgid "Province (Provincia) this district belongs to"
+msgstr "Provincia a la que pertenece este distrito"
+
+#. module: l10n_pa_location
+#: model_terms:ir.ui.view,arch_db:l10n_pa_location.view_l10n_pa_corregimiento_search
+msgid "Search Corregimientos"
+msgstr "Buscar corregimientos"
+
+#. module: l10n_pa_location
+#: model_terms:ir.ui.view,arch_db:l10n_pa_location.view_l10n_pa_distrito_search
+msgid "Search Districts"
+msgstr "Buscar distritos"
